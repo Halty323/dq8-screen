@@ -105,8 +105,42 @@ The one consistent positive, under both scoring functions: methyldopa outscores 
 of its measured-inactive close analogues. Ranking analogues around a known binder looks
 viable; screening a diverse library does not.
 
-Read `campaigns/dq8-pocket-validation/VALIDATION.md` and
-`campaigns/dq8-scoring-comparison/SCORING.md` before using anything here.
+### A third campaign settles it: the scoring function is not the variable
+
+Both failures above used scoring functions with no electrostatic term, while the published
+screen's did have one. A [third campaign](campaigns/dq8-electrostatics/ELECTROSTATICS.md)
+tested that explanation on a much better test set, after the supplementary tables of Ostrov
+et al. were recovered in full and put in [`data/`](data/README.md): all 181 compounds they
+screened and tested, with NSC numbers, PubChem CIDs, published scores and ranks.
+
+**AutoDock4's scoring function, which has explicit Coulombic and desolvation terms, fails
+too.** Four scoring functions across two engines now fail the same criteria on the same
+structure and pocket. The number that settles it: **TATD**, the only nanomolar compound in
+the published work, ranks **40th, 50th, 51st and 50th** of the 51–52 compounds, while
+quercetin — a decoy with no reported DQ8 activity — takes first place in three arms of four.
+
+Two things from the recovered data reframe the whole approach:
+
+- **The published screen was not size-driven and ours is.** Score versus heavy-atom count
+  on their own P6 numbers is **+0.05**, against −0.71 for ours.
+- **The published screen did not rank either.** TATD came 29th of their 34 P6 selections;
+  methyldopa came 24th of the 39 drugs they tested. 109 of 142 compounds blocked a T-cell
+  response. The hits came from measuring a top-N selection, not from the ranking — so
+  "rank the known binder at the top" is a criterion the precedent itself would fail, and it
+  has been replaced by criteria on chemotype enrichment, congeneric ordering, and limits on
+  both the size *and* charge confounders.
+
+The conclusion is not about tuning. A rigid-receptor docking score cannot rank ligands in
+this groove: methyldopa's 26 µM affinity sits inside docking's own 2–3 kcal/mol error bar,
+an open 25 Å channel buries too little of a 15-atom ligand for the usual terms to dominate,
+and the quantity that matters biologically is competition against a peptide anchored in four
+pockets at once with HLA-DM-catalysed exchange, which no single-ligand score represents.
+
+Read `campaigns/dq8-pocket-validation/VALIDATION.md`,
+`campaigns/dq8-scoring-comparison/SCORING.md` and
+`campaigns/dq8-electrostatics/ELECTROSTATICS.md` before using anything here. The short
+version: **do not use this to rank small molecules against HLA-DQ8.** The pipeline,
+pre-registration machinery and pose geometry are sound and reusable; the scoring is not.
 
 ## Design notes
 

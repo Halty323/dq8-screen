@@ -20,10 +20,31 @@ class LigandError(RuntimeError):
     pass
 
 
+def desalt(mol: Chem.Mol) -> tuple[Chem.Mol, list[str]]:
+    """Keep the largest covalent fragment; return the rest for the record.
+
+    Catalogue entries for charged compounds carry a counter-ion: the P6 hits of
+    Ostrov et al. are mostly quaternary ammonium chlorides, bromides and
+    iodides. The counter-ion is not the ligand and must not be docked, but
+    removing it silently would hide a real change to the input, so what was
+    dropped is reported. Single-fragment input is returned untouched, so every
+    earlier campaign reproduces exactly.
+    """
+    frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=True)
+    if len(frags) == 1:
+        return mol, []
+    keep = max(frags, key=lambda f: (f.GetNumHeavyAtoms(), Chem.MolToSmiles(f)))
+    dropped = sorted(
+        Chem.MolToSmiles(f) for f in frags if f is not keep
+    )
+    return keep, dropped
+
+
 def embed(smiles: str, seed: int = 42) -> Chem.Mol:
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         raise LigandError(f"unparseable SMILES: {smiles!r}")
+    mol, dropped = desalt(mol)
     mol = Chem.AddHs(mol)
     params = AllChem.ETKDGv3()
     params.randomSeed = seed
@@ -37,6 +58,7 @@ def embed(smiles: str, seed: int = 42) -> Chem.Mol:
     else:
         AllChem.UFFOptimizeMolecule(mol)
         mol.SetProp("_forcefield", "UFF")
+    mol.SetProp("_counter_ions_removed", ".".join(dropped))
     return mol
 
 
@@ -51,6 +73,7 @@ def to_pdbqt(smiles: str, dest: Path, seed: int = 42) -> dict:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text)
     heavy = mol.GetNumHeavyAtoms()
+    dropped = mol.GetProp("_counter_ions_removed")
     return {
         "canonical_smiles": Chem.MolToSmiles(Chem.RemoveHs(mol)),
         "heavy_atoms": heavy,
@@ -58,4 +81,8 @@ def to_pdbqt(smiles: str, dest: Path, seed: int = 42) -> dict:
             1 for line in text.splitlines() if line.startswith("BRANCH")
         ),
         "forcefield": mol.GetProp("_forcefield"),
+        # Recorded because a scoring function with an electrostatic term reads
+        # the charge column that Vina's does not.
+        "formal_charge": Chem.GetFormalCharge(Chem.RemoveHs(mol)),
+        "counter_ions_removed": dropped,
     }

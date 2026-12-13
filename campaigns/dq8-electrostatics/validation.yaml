@@ -1,0 +1,629 @@
+# Does a scoring function that can see charge rank the DQ8 P6 actives?
+#
+# Two earlier campaigns failed. dq8-pocket-validation showed the pocket was not
+# the problem: the published P6 site is right, and the best methyldopa pose
+# reproduces both published hydrogen bonds. dq8-scoring-comparison showed that
+# Vina and Vinardo both rank the test set by molecular size, r = -0.88 and
+# -0.70 against heavy-atom count, and that neither puts the one known binder
+# near the top.
+#
+# WHY THIS RUN EXISTS
+#
+# The supplementary tables of Ostrov et al. 2018 were recovered in full: all
+# 181 compounds they screened in silico and tested in vitro, with NSC numbers,
+# PubChem CIDs, published docking scores and ranks. Two things in that data
+# change what should be tested.
+#
+# 1. Their screen was not size-driven. Against heavy-atom count their own
+#    published scores give r = +0.05 in P6 and r = +0.15 pooled over all 142
+#    library hits. Ours gives -0.88. Their engine was DOCK 5.1.0 scored by an
+#    AMBER energy that includes a Coulombic term. Vina's and Vinardo's scoring
+#    functions have no electrostatic term and no desolvation term at all.
+#
+# 2. Thirteen of their 34 P6 selections are methenamine (tetraazaadamantane)
+#    cages, mostly permanent quaternary cations, and the only compound in the
+#    paper with nanomolar potency, TATD, is that scaffold. The paper states
+#    that 12 of the 34 share the tetraaza core; the structural definition used
+#    here, three or more ring N-CH2-N aminal bridges, selects 13 including TATD
+#    itself. Methyldopa is a zwitterion. The compounds that beat it in our runs
+#    were neutral aromatics.
+#
+# So the hypothesis is specific: this pocket's discrimination is electrostatic,
+# and we chose two scoring functions that are blind to charge. AutoDock4's
+# scoring function has an explicit Coulombic term and a desolvation term. The
+# earlier campaign could not test it because Vina's --scoring ad4 needs
+# precomputed AutoGrid maps; smina implements the same function without them.
+#
+# The partial charges were in the input files the whole time. The receptor
+# PDBQT carries Gasteiger charges summing to -15.000 and every ligand PDBQT
+# carries its own. Vina's scoring function simply does not read that column.
+#
+# WHAT WOULD FALSIFY THE HYPOTHESIS
+#
+# AD4 scoring failing these criteria. That is a real possibility and the result
+# is worth publishing either way: it would mean the failure is not about
+# electrostatics, and would point at the receptor conformation or at the
+# premise that a rigid docking score can rank this pocket at all.
+#
+# HOW THIS RUN IS CONTROLLED
+#
+# The engine is held constant and only the scoring function varies: smina runs
+# ad4_scoring, vina and vinardo over the identical set, so a difference cannot
+# be an engine difference. AutoDock Vina 1.2.5 is included as a fourth arm to
+# tie the numbers back to the two earlier campaigns.
+#
+# Scores from different functions are NOT comparable in magnitude. AD4 returns
+# a force-field energy on its own scale; a -22 from ad4_scoring is not better
+# than a -6 from vina. Only rankings within one function mean anything, and
+# every criterion below is a ranking criterion for that reason.
+#
+# A NOTE ON WHAT THESE COMPOUNDS PROBABLY ARE
+#
+# The aza-cage series should be read with care and is labelled `unknown` here
+# for that reason. Quaternary methenamine salts hydrolyse to release
+# formaldehyde, which is how methenamine works as a urinary antiseptic, and
+# several of these carry alkylating groups outright: an epoxide (NSC 177979),
+# a dibromopropenyl (NSC 168615), chloroallyl and chlorobutenyl halides. A
+# 77% hit rate at 100 uM across a set like that is consistent with reactive,
+# non-specific interference rather than reversible binding. If that is what
+# these compounds are, no docking score should be able to rank them, and this
+# campaign would be measuring the wrong thing. Ostrov et al. do report direct
+# binding of TATD to the peptide-DQ8 complex, which argues against pure
+# reactivity for TATD at least. This is flagged, not resolved, and wants a
+# medicinal chemist's eye before any of it is believed.
+
+name: dq8-electrostatics
+title: Does an electrostatics-aware scoring function rank the DQ8 P6 actives above its decoys
+target:
+  pdb_id: 1JK8
+  receptor_chains:
+  - A
+  - B
+  peptide_chain: C
+  core_register:
+    P1: 3
+    P4: 6
+    P6: 8
+    P9: 11
+pockets:
+- P6
+box_size:
+- 20.0
+- 20.0
+- 20.0
+register_corroboration:
+  residues:
+  - A:62
+  - B:30
+  expected_pocket: P6
+  max_distance_A: 3.0
+  source: Ostrov et al., JCI 2018, Figure 3G
+
+method:
+  engine: smina-and-vina
+  engine_version: 'smina sha256 ffe5e1e78c947f76b0df8805e2c54383d0bbaf2e827a633b643a708cf682a958; vina 1.2.5'
+  exhaustiveness: 16
+  num_modes: 9
+  seed: 42
+  # Each dock gets one core, so the worker count changes the wall-clock time
+  # and nothing else. It is recorded for completeness, not as a method choice.
+  workers: 4
+  ligand_prep:
+    protonation: rdkit addHs
+    conformer: ETKDGv3 MMFF94
+    seed: 42
+    desalt: largest covalent fragment, counter-ion recorded per compound
+
+scoring_functions:
+- smina:ad4_scoring
+- smina:vina
+- smina:vinardo
+- vina:vina
+
+scores:
+  primary: best_affinity_kcal_per_mol
+  also_report:
+  - ligand_efficiency
+  - formal_charge
+  - heavy_atoms
+
+# All five must hold. Declared before the run, and deliberately harder than the
+# previous campaign's two criteria: the point of adding a scoring function is
+# not to find one that passes a weaker test.
+pass_criteria:
+  # Legacy criteria, kept so this run is comparable with the two before it.
+  active_beats_all_labelled_inactives: true
+  active_in_top_fraction_of_decoys: 0.25
+  # Both measured actives must beat every measured inactive, not just the
+  # best-scoring active beating them.
+  every_active_beats_every_labelled_inactive: true
+  # Vina scored -0.88 here and Vinardo -0.70. A replacement that still tracks
+  # size has not fixed anything.
+  max_abs_size_correlation: 0.5
+  # And it must not simply have swapped one confounder for another.
+  max_abs_charge_correlation: 0.5
+  # The only chemotype in the paper with a potency claim should not be in the
+  # bottom half of the ranking.
+  chemotype_in_top_fraction:
+    chemotype: aza-cage
+    max_median_rank_fraction: 0.5
+
+pose_check:
+  ligand: methyldopa
+  pocket: P6
+  contacts:
+  - residue: A:62
+    residue_name: ASN
+    atoms:
+    - OD1
+    - ND2
+    ligand_group: hydroxyl
+    max_distance_A: 3.5
+  - residue: B:30
+    residue_name: TYR
+    atoms:
+    - OH
+    ligand_group: carboxylate
+    max_distance_A: 3.5
+  source: Ostrov et al., JCI 2018, Figure 3G
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true
+
+test_set:
+
+# --- the methyldopa congeneric series, Ostrov 2018 Supplemental Table 6 ---
+# Six compounds, each scored against two DQ8-restricted TCRs (clone 5, insulin
+# B:9-23; and 489, deamidated alpha-gliadin). Two inhibited both, four
+# inhibited neither. This replaces the four-compound series used in the earlier
+# campaigns, which included a des-carboxy analogue inferred from the text
+# rather than taken from the table.
+- id: methyldopa
+  smiles: C[C@](N)(Cc1ccc(O)c(O)c1)C(O)=O
+  label: active
+  chemotype: methyldopa-series
+  evidence: >-
+    Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM;
+    inhibits both clone 5 and 489 (Ostrov 2018, Table 1 and Suppl. Table 6)
+- id: methyldopa-ethyl-ester
+  smiles: CCOC(=O)[C@](C)(N)Cc1ccc(O)c(O)c1
+  label: active
+  chemotype: methyldopa-series
+  evidence: >-
+    alpha-methyldopa ethyl ester inhibited both clone 5 and 489 (Ostrov 2018,
+    Suppl. Table 6). The free acid is not required for activity, which the
+    earlier campaigns had assumed from the main text
+- id: alpha-methylnorepinephrine
+  smiles: C[C@@H](N)[C@H](O)c1ccc(O)c(O)c1
+  label: inactive
+  chemotype: methyldopa-series
+  evidence: >-
+    Methyldopa's own active metabolite as an antihypertensive; inhibited
+    neither clone 5 nor 489, and did not inhibit in vivo (Ostrov 2018)
+- id: alpha-methyl-phenylalanine
+  smiles: C[C@](N)(Cc1ccccc1)C(O)=O
+  label: inactive
+  chemotype: methyldopa-series
+  evidence: >-
+    Catechol hydroxyls removed; inhibited neither TCR (Ostrov 2018, Suppl. Table 6)
+- id: alpha-methyl-tyrosine
+  smiles: C[C@](N)(Cc1ccc(O)cc1)C(O)=O
+  label: inactive
+  chemotype: methyldopa-series
+  evidence: >-
+    One catechol hydroxyl removed; inhibited neither TCR (Ostrov 2018, Suppl.
+    Table 6). The closest inactive to methyldopa in the series, one oxygen apart
+- id: 3-o-methyl-methyldopa
+  smiles: C[C@](N)(Cc1ccc(O)c(OC)c1)C(O)=O
+  label: inactive
+  chemotype: methyldopa-series
+  evidence: >-
+    3-hydroxyl methylated, the major human metabolite; inhibited neither TCR
+    (Ostrov 2018, Suppl. Table 6)
+
+# --- decoys carried over unchanged from dq8-scoring-comparison ---
+# Same twelve compounds, same SMILES, so the decoy arm of this run is directly
+# comparable with the previous one.
+- id: caffeine
+  smiles: Cn1cnc2c1c(=O)n(C)c(=O)n2C
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: theophylline
+  smiles: Cn1c(=O)c2[nH]cnc2n(C)c1=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: aspirin
+  smiles: CC(=O)Oc1ccccc1C(O)=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: salicylic-acid
+  smiles: OC(=O)c1ccccc1O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: paracetamol
+  smiles: CC(=O)Nc1ccc(O)cc1
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: metformin
+  smiles: CN(C)C(=N)NC(N)=N
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: nicotine
+  smiles: CN1CCC[C@H]1c1cccnc1
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: ibuprofen
+  smiles: CC(C)Cc1ccc(cc1)C(C)C(O)=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: naproxen
+  smiles: COc1ccc2cc(ccc2c1)C(C)C(O)=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: quercetin
+  smiles: O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: l-tryptophan
+  smiles: N[C@@H](Cc1c[nH]c2ccccc12)C(O)=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+- id: l-phenylalanine
+  smiles: N[C@@H](Cc1ccccc1)C(O)=O
+  label: decoy
+  chemotype: decoy
+  evidence: no reported DQ8 activity
+
+- id: nsc177979-1-oxiran-2-yl-methyl-1-3-5-7-tetraazatri
+  smiles: C1OC1C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -40.3
+  published_rank: 2
+  nsc: '177979'
+  pubchem_cid: '24195292'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -40.3, rank 2 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc172971-cis-1-3-chloroallyl-3-5-7-triaza-1-azoni
+  smiles: Cl/C=C\C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -39.9
+  published_rank: 3
+  nsc: '172971'
+  pubchem_cid: '6435993'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -39.9, rank 3 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc168615-1-z-2-3-dibromoprop-2-enyl-3-5-7-triaza
+  smiles: Br/C=C(\Br)C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -39.2
+  published_rank: 5
+  nsc: '168615'
+  pubchem_cid: '54612368'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -39.2, rank 5 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc53040-2-3-6-7-10-11-hexahydrotriimidazo-1-2-a
+  smiles: C1CN2C(=N1)N1CCN=C1N1CCN=C21
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -39.2
+  published_rank: 6
+  nsc: '53040'
+  pubchem_cid: '243357'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -39.2, rank 6 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc10408-1-benzyl-1-3-5-7-tetraazatricyclo-3-3-1
+  smiles: c1ccc(C[N+]23CN4CN(CN(C4)C2)C3)cc1
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -38.9
+  published_rank: 7
+  nsc: '10408'
+  pubchem_cid: '12645659'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -38.9, rank 7 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc172855-1-2-chloroprop-2-enyl-3-5-7-triaza-1-azo
+  smiles: C=C(Cl)C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -38.6
+  published_rank: 8
+  nsc: '172855'
+  pubchem_cid: '59114'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -38.6, rank 8 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc667746-tetradecahydro-2-3-phenazinediamine
+  smiles: NC1CC2NC3CCCCC3NC2CC1N
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -38.0
+  published_rank: 9
+  nsc: '667746'
+  pubchem_cid: '381308'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -38.0, rank 9 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc30049-1-z-4-chlorobut-2-enyl-3-5-7-triaza-1-az
+  smiles: ClC/C=C\C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -38.0
+  published_rank: 10
+  nsc: '30049'
+  pubchem_cid: '10355477'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -38.0, rank 10 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc325014-bactobolin
+  smiles: C[C@H](N)C(=O)N[C@@H]1[C@H]2C(=C(O)C[C@@H](O)[C@@H]2O)C(=O)O[C@]1(C)C(Cl)Cl
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -37.8
+  published_rank: 11
+  nsc: '325014'
+  pubchem_cid: '54676871'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -37.8, rank 11 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc206142-3-5-7-triaza-1-azoniatricyclo-3-3-1-13-7
+  smiles: OCC[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -36.7
+  published_rank: 13
+  nsc: '206142'
+  pubchem_cid: '24195918'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -36.7, rank 13 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc203305-1-5-7-triaza-3-azoniatricyclo-3-3-1-13-7
+  smiles: C1N2CN3CN1C[NH+](C2)C3
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -36.5
+  published_rank: 14
+  nsc: '203305'
+  pubchem_cid: '24195881'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -36.5, rank 14 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc23429-1-1-3-benzodioxol-5-yl-propan-2-ylhydraz
+  smiles: CC(Cc1ccc2c(c1)OCO2)NN
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -36.5
+  published_rank: 15
+  nsc: '23429'
+  pubchem_cid: '54608325'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -36.5, rank 15 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc155877-3-7-triaza-1-azoniaadamantane-1-2-4-5-tr
+  smiles: Clc1cc(Cl)c(C[N+]23CN4CN(CN(C4)C2)C3)cc1Cl
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -36.4
+  published_rank: 16
+  nsc: '155877'
+  pubchem_cid: '21144519'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -36.4, rank 16 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc177977-1-2-oxopropyl-1-3-5-7-tetraazatricyclo-3
+  smiles: CC(=O)C[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -35.9
+  published_rank: 17
+  nsc: '177977'
+  pubchem_cid: '24195291'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.9, rank 17 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc5062-methenamine-allyl-iodide
+  smiles: C=CC[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -35.7
+  published_rank: 18
+  nsc: '5062'
+  pubchem_cid: '2827274'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.7, rank 18 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc130818-5-6-diamino-1-3-dimethyl-1-3-diazinane-2
+  smiles: CN1C(=O)C(N)C(N)N(C)C1=O
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -35.4
+  published_rank: 20
+  nsc: '130818'
+  pubchem_cid: '279615'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.4, rank 20 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc163897-phosphinic-acid-monosodium-salt
+  smiles: O=[P+](O)C(O)c1ccccc1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -35.4
+  published_rank: 21
+  nsc: '163897'
+  pubchem_cid: '54606769'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.4, rank 21 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc137877-1-2-dichloro-1-n-1-n-1-n-1-n-2-n-2-n-2-n
+  smiles: CN(C)C(Cl)(N(C)C)C(Cl)(N(C)C)N(C)C
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -35.3
+  published_rank: 22
+  nsc: '137877'
+  pubchem_cid: '283346'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.3, rank 22 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc100731-2-4-5-6-tetrachloro-1-3-benzenedimethana
+  smiles: NCc1c(Cl)c(Cl)c(Cl)c(CN)c1Cl
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -35.2
+  published_rank: 23
+  nsc: '100731'
+  pubchem_cid: '86889'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.2, rank 23 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc49716-trimethyl-2-methylsulfanyl-6-trimethylaz
+  smiles: CSc1nc([N+](C)(C)C)cc([N+](C)(C)C)n1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -35.1
+  published_rank: 24
+  nsc: '49716'
+  pubchem_cid: '54609783'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -35.1, rank 24 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc259711-ethyl-n-4-aza-1-azoniabicyclo-2-2-2-octa
+  smiles: CCOC(=O)N[N+]12CCN(CC1)CC2
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -34.7
+  published_rank: 25
+  nsc: '259711'
+  pubchem_cid: '429590'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -34.7, rank 25 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc302851-2-2-disulfanediylbis-3-aminopropanoic-ac
+  smiles: NCC(SSC(CN)C(=O)O)C(=O)O
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -34.4
+  published_rank: 26
+  nsc: '302851'
+  pubchem_cid: '327510'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -34.4, rank 26 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc404874-methyl-4-4-dichloro-2-piperazin-1-yl-but
+  smiles: COC(=O)C(C=C(Cl)Cl)N1CCNCC1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -34.4
+  published_rank: 27
+  nsc: '404874'
+  pubchem_cid: '346598'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -34.4, rank 27 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc83260-l-tyrosine-n-glycyl
+  smiles: NCC(=O)NC(Cc1ccc(O)cc1)C(=O)O
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -34.3
+  published_rank: 28
+  nsc: '83260'
+  pubchem_cid: '256410'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -34.3, rank 28 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc179805-1-3-dithiolo-4-5-b-quinoxaline-2-2-diami
+  smiles: NC1(N)Sc2nc3ccccc3nc2S1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.7
+  published_rank: 30
+  nsc: '179805'
+  pubchem_cid: '24195325'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.7, rank 30 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc7308-3-5-7-triaza-1-azoniatricyclo-3-3-1-13-7
+  smiles: CC[N+]12CN3CN(CN(C3)C1)C2
+  label: unknown
+  chemotype: aza-cage
+  published_dock_score: -33.7
+  published_rank: 31
+  nsc: '7308'
+  pubchem_cid: '64159'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.7, rank 31 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc621512-1-4-7-triazacyclotridecane
+  smiles: C1CCCNCCNCCNCC1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.7
+  published_rank: 32
+  nsc: '621512'
+  pubchem_cid: '359895'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.7, rank 32 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc372109-bis-3-5-dimethyl-5-hydroxymethyl-2-oxomo
+  smiles: CC1(CO)COC(=O)C(C)(C2(C)NC(C)(CO)COC2=O)N1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.6
+  published_rank: 33
+  nsc: '372109'
+  pubchem_cid: '127384'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.6, rank 33 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: tatd
+  smiles: C1CN2CN1CN1CCN(C1)C2
+  label: active
+  chemotype: aza-cage
+  published_dock_score: -33.6
+  published_rank: 34
+  nsc: '4436'
+  pubchem_cid: '87571'
+  evidence: >-
+    TATD, 1,3,6,8-tetraaza-tricyclo[4.4.1.1(3,8)]dodecane; nanomolar IC50 against DQ8-restricted insulin and gliadin TCRs, binds the peptide-DQ8 complex directly (Ostrov 2018, Fig 2B)
+- id: nsc193502-2-amino-2-sulfosulfanylmethyl-azetidine
+  smiles: NC1(CSS(=O)(=O)O)CCN1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.5
+  published_rank: 35
+  nsc: '193502'
+  pubchem_cid: '303819'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.5, rank 35 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc134695-4-4-cyclohexane-1-2-diyl-di-piperazine-2
+  smiles: O=C1CN(C2CCCCC2N2CC(=O)NC(=O)C2)CC(=O)N1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.5
+  published_rank: 36
+  nsc: '134695'
+  pubchem_cid: '281808'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.5, rank 36 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc170540-2-methylidene-3-phenyl-1-azabicyclo-2-2
+  smiles: C=C1N2CCC(CC2)C1(OC(=O)CC)c1ccccc1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.4
+  published_rank: 37
+  nsc: '170540'
+  pubchem_cid: '24194660'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.4, rank 37 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc35605-4-4-diamidinostilbene-dihydrochloride
+  smiles: N=C(N)c1ccc(/C=C/c2ccc(C(=N)N)cc2)cc1
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.4
+  published_rank: 38
+  nsc: '35605'
+  pubchem_cid: '54601068'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.4, rank 38 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)
+- id: nsc124145-1-acetyl-3-4-5-6-tetrahydro-1-h-spiro-in
+  smiles: CC(=O)N1C(=O)C2(NCCCN2)c2ccccc21
+  label: unknown
+  chemotype: other-p6-selection
+  published_dock_score: -33.4
+  published_rank: 39
+  nsc: '124145'
+  pubchem_cid: '276387'
+  evidence: >-
+    selected for P6 by DOCK 5.1.0/AMBER, score -33.4, rank 39 of 139,735; 109 of the 142 compounds tested across all four pockets blocked T-cell responses at 100 uM, but which 109 is not reported (Ostrov 2018, Suppl. Table 3)

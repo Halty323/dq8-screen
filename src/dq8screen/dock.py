@@ -40,6 +40,48 @@ def find_vina(explicit: str | Path | None = None) -> Path:
     )
 
 
+def find_smina(explicit: str | Path | None = None) -> Path:
+    """smina is a second engine, not a better one.
+
+    It is here for one reason: it implements AutoDock4's scoring function
+    without precomputed AutoGrid maps, and that function has an explicit
+    Coulombic term and a desolvation term. Vina's and Vinardo's do not. Holding
+    the engine constant and varying only the scoring function is how a
+    comparison between them means anything, so smina also provides its own
+    vina and vinardo implementations for the controls.
+    """
+    for candidate in (explicit, os.environ.get("SMINA_BINARY"), "smina", "smina.static"):
+        if not candidate:
+            continue
+        path = Path(candidate)
+        if path.exists():
+            return path
+        from shutil import which
+        found = which(str(candidate))
+        if found:
+            return Path(found)
+    raise CampaignError(
+        "smina not found. Run scripts/get_smina.sh, or set SMINA_BINARY."
+    )
+
+
+# An entry in a campaign's `scoring_functions` list is either a bare scoring
+# name, run by Vina, or "engine:scoring".
+ENGINES = {"vina": find_vina, "smina": find_smina}
+
+
+def resolve_scoring(entry: str) -> tuple[str, str]:
+    engine, _, scoring = entry.partition(":")
+    if not scoring:
+        return "vina", engine
+    if engine not in ENGINES:
+        raise CampaignError(
+            f"unknown docking engine {engine!r} in scoring function {entry!r}; "
+            f"known engines: {', '.join(sorted(ENGINES))}"
+        )
+    return engine, scoring
+
+
 def client_id() -> str:
     """Identifies the machine that produced a result. Not a secret and not a
     login: it exists so a bad client's results can be pulled out later."""
