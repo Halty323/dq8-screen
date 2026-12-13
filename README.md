@@ -1,14 +1,46 @@
 # dq8-screen
 
-One screening campaign against the HLA-DQ8 P1 pocket, run by hand, published openly.
+Eight pre-registered computational campaigns against HLA-DQ8, published openly, every one
+of them negative.
 
-This is step 1 of the build order in the project architecture: prove the science pipeline
-works end to end and produce something real to show a lab, before any server, volunteer
-client or game exists. The work-unit split is already here, so the same campaign can be
-handed to a distributed queue later without changing the science.
+## Status: parked, December 2026
+
+Work on this target stopped after the eighth campaign. It is parked rather than abandoned:
+the code runs, the campaigns reproduce, and every result is recorded below and in
+`campaigns/*/RESULT.md`. What stopped it was not a failure of the pipeline.
+
+**Four docking scoring functions could not rank small molecules against this groove.** The
+scores tracked molecular size (r = −0.42 to −0.88). The one nanomolar compound in the
+published screen ranked 40th, 50th, 51st and 50th of 51.
+
+**Four model classes could not beat twenty lines of counting at ranking peptides.** The
+most expressive of them — one network over all 49 class II alleles — ranked by
+hydrophobicity (r = +0.564) and placed the insulin B9-23 epitope below the median of its
+own composition-preserving scrambles.
+
+Both halves failed the same way: a model asked to optimise an aggregate ranking found a
+bulk physical property that correlates with the aggregate label, and missed the specific
+recognition event. Both times a confounder limit written down before the run is what
+caught it, and the headline metric did not.
+
+The binding constraint is measured data, and it sits upstream of computation. The
+small-molecule track had three measured actives. The peptide track has 2,216 clean DQ8
+training affinities, and the only genuinely parallel computation in the whole project —
+thirty independent networks — took twenty minutes on one container. Restarting this target
+means a laboratory measuring new affinities first, not more compute.
 
 **Nothing here has been tested in a laboratory.** Docking scores rank candidates; they do
-not measure binding. Read the pilot result below before trusting any number in this repo.
+not measure binding. No number in this repository is evidence that any compound or peptide
+blocks antigen presentation.
+
+---
+
+## How it started
+
+This was step 1 of the build order in the project architecture: prove the science pipeline
+works end to end and produce something real to show a lab, before any server, volunteer
+client or game exists. The work-unit split is here, so the same campaign could be handed to
+a distributed queue without changing the science.
 
 ---
 
