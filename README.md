@@ -95,7 +95,18 @@ One genuine positive came out of it: in the correct pocket, the best methyldopa 
 reproduces both hydrogen bonds from the published binding model, within 2.9 Å. The
 receptor setup and the docking geometry are sound. The scoring function is the problem.
 
-Read `campaigns/dq8-pocket-validation/VALIDATION.md` before using anything here.
+A [second follow-up](campaigns/dq8-scoring-comparison/SCORING.md) tested whether a
+different scoring function helps. It does not: Vinardo fails the same criteria and ranks
+the active slightly lower. Across the 19 compounds, Vina's score correlates with
+heavy-atom count at **r = −0.88**, so roughly three quarters of the ranking is explained
+by molecule size alone.
+
+The one consistent positive, under both scoring functions: methyldopa outscores all three
+of its measured-inactive close analogues. Ranking analogues around a known binder looks
+viable; screening a diverse library does not.
+
+Read `campaigns/dq8-pocket-validation/VALIDATION.md` and
+`campaigns/dq8-scoring-comparison/SCORING.md` before using anything here.
 
 ## Design notes
 

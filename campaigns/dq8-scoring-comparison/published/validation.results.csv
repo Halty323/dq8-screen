@@ -1,0 +1,39 @@
+pocket,scoring,id,label,status,best_affinity_kcal_per_mol,heavy_atoms,ligand_efficiency,evidence
+P6,vina,quercetin,decoy,ok,-7.46,22,0.3391,no reported DQ8 activity
+P6,vina,naproxen,decoy,ok,-6.591,17,0.3877,no reported DQ8 activity
+P6,vina,l-tryptophan,decoy,ok,-6.588,15,0.4392,no reported DQ8 activity
+P6,vina,carbidopa,unknown,ok,-6.079,16,0.3799,"structural relative, DQ8 activity not reported"
+P6,vina,ibuprofen,decoy,ok,-6.012,15,0.4008,no reported DQ8 activity
+P6,vina,levodopa,unknown,ok,-5.885,14,0.4204,"structural relative, DQ8 activity not reported"
+P6,vina,methyldopa,active,ok,-5.811,15,0.3874,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P6,vina,l-phenylalanine,decoy,ok,-5.674,12,0.4728,no reported DQ8 activity
+P6,vina,alpha-methyl-phenylalanine,inactive,ok,-5.618,13,0.4322,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P6,vina,nicotine,decoy,ok,-5.572,12,0.4643,no reported DQ8 activity
+P6,vina,methyldopa-des-carboxy,inactive,ok,-5.371,13,0.4132,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P6,vina,salicylic-acid,decoy,ok,-5.321,10,0.5321,no reported DQ8 activity
+P6,vina,alpha-methylnorepinephrine,inactive,ok,-5.304,13,0.408,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P6,vina,paracetamol,decoy,ok,-5.261,11,0.4783,no reported DQ8 activity
+P6,vina,theophylline,decoy,ok,-5.171,13,0.3978,no reported DQ8 activity
+P6,vina,aspirin,decoy,ok,-5.019,13,0.3861,no reported DQ8 activity
+P6,vina,caffeine,decoy,ok,-4.98,14,0.3557,no reported DQ8 activity
+P6,vina,dopamine,unknown,ok,-4.909,11,0.4463,"structural relative, DQ8 activity not reported"
+P6,vina,metformin,decoy,ok,-4.249,9,0.4721,no reported DQ8 activity
+P6,vinardo,quercetin,decoy,ok,-6.277,22,0.2853,no reported DQ8 activity
+P6,vinardo,naproxen,decoy,ok,-5.91,17,0.3476,no reported DQ8 activity
+P6,vinardo,l-tryptophan,decoy,ok,-5.747,15,0.3831,no reported DQ8 activity
+P6,vinardo,carbidopa,unknown,ok,-5.491,16,0.3432,"structural relative, DQ8 activity not reported"
+P6,vinardo,l-phenylalanine,decoy,ok,-5.162,12,0.4302,no reported DQ8 activity
+P6,vinardo,aspirin,decoy,ok,-5.143,13,0.3956,no reported DQ8 activity
+P6,vinardo,ibuprofen,decoy,ok,-5.038,15,0.3359,no reported DQ8 activity
+P6,vinardo,methyldopa,active,ok,-5.021,15,0.3347,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P6,vinardo,levodopa,unknown,ok,-4.992,14,0.3566,"structural relative, DQ8 activity not reported"
+P6,vinardo,methyldopa-des-carboxy,inactive,ok,-4.859,13,0.3738,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P6,vinardo,alpha-methylnorepinephrine,inactive,ok,-4.681,13,0.3601,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P6,vinardo,alpha-methyl-phenylalanine,inactive,ok,-4.678,13,0.3598,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P6,vinardo,paracetamol,decoy,ok,-4.442,11,0.4038,no reported DQ8 activity
+P6,vinardo,salicylic-acid,decoy,ok,-4.401,10,0.4401,no reported DQ8 activity
+P6,vinardo,dopamine,unknown,ok,-4.193,11,0.3812,"structural relative, DQ8 activity not reported"
+P6,vinardo,nicotine,decoy,ok,-4.068,12,0.339,no reported DQ8 activity
+P6,vinardo,theophylline,decoy,ok,-3.884,13,0.2988,no reported DQ8 activity
+P6,vinardo,metformin,decoy,ok,-3.788,9,0.4209,no reported DQ8 activity
+P6,vinardo,caffeine,decoy,ok,-3.038,14,0.217,no reported DQ8 activity

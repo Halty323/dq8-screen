@@ -239,12 +239,18 @@ def run(root: str | Path, *, vina_binary=None) -> dict:
     vina = find_vina(vina_binary)
     import subprocess
 
+    # One scoring function by default, so an older definition reproduces
+    # exactly. Listing more turns this into a scoring-function comparison.
+    scoring_functions = spec.get("scoring_functions", ["vina"])
+
     results: dict[str, list[dict]] = {}
     poses: dict[str, Path] = {}
     for pocket, centre in centres.items():
-        box = write_box(work / f"box_{pocket}.txt", centre, spec["box_size"])
-        out_dir = work / pocket
-        out_dir.mkdir(exist_ok=True)
+      box = write_box(work / f"box_{pocket}.txt", centre, spec["box_size"])
+      for scoring in scoring_functions:
+        group = pocket if len(scoring_functions) == 1 else f"{pocket}/{scoring}"
+        out_dir = work / group.replace("/", "_")
+        out_dir.mkdir(parents=True, exist_ok=True)
         rows: list[dict] = []
         for entry in spec["test_set"]:
             ident, smiles = entry["id"], entry["smiles"]
@@ -258,7 +264,7 @@ def run(root: str | Path, *, vina_binary=None) -> dict:
             docked = out_dir / f"{ident}.docked.pdbqt"
             proc = subprocess.run([
                 str(vina), "--receptor", str(receptor_pdbqt), "--ligand", str(lig),
-                "--config", str(box),
+                "--config", str(box), "--scoring", scoring,
                 "--exhaustiveness", str(spec["method"]["exhaustiveness"]),
                 "--num_modes", str(spec["method"]["num_modes"]),
                 "--seed", str(spec["method"]["seed"]), "--cpu", "1",
@@ -272,15 +278,16 @@ def run(root: str | Path, *, vina_binary=None) -> dict:
                 continue
             heavy = prep["heavy_atoms"]
             rows.append({
-                **entry, "pocket": pocket, "status": "ok",
+                **entry, "pocket": pocket, "scoring": scoring, "status": "ok",
                 "best_affinity_kcal_per_mol": scores[0],
                 "heavy_atoms": heavy,
                 "ligand_efficiency": round(-scores[0] / heavy, 4) if heavy else None,
             })
             if (ident == spec["pose_check"]["ligand"]
-                    and pocket == spec["pose_check"]["pocket"]):
+                    and pocket == spec["pose_check"]["pocket"]
+                    and scoring == scoring_functions[0]):
                 poses[pocket] = docked
-        results[pocket] = rows
+        results[group] = rows
 
     verdicts = {p: evaluate(rows, spec) for p, rows in results.items()}
 
@@ -302,6 +309,7 @@ def run(root: str | Path, *, vina_binary=None) -> dict:
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "structure_sha256": sha256(pdb),
         "pocket_centres": {p: c.round(3).tolist() for p, c in centres.items()},
+        "scoring_functions": scoring_functions,
         "register_corroboration": corroboration,
         "verdicts": verdicts,
         "pockets_passing": passing,
@@ -334,16 +342,17 @@ def _recommend(passing: list[str], verdicts: dict, spec: dict) -> str:
 
 def _write_rows_csv(path: Path, results: dict[str, list[dict]]) -> None:
     import csv
-    fields = ["pocket", "id", "label", "status", "best_affinity_kcal_per_mol",
-              "heavy_atoms", "ligand_efficiency", "evidence"]
+    fields = ["pocket", "scoring", "id", "label", "status",
+              "best_affinity_kcal_per_mol", "heavy_atoms", "ligand_efficiency",
+              "evidence"]
     with path.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
-        for pocket, rows in results.items():
+        for group, rows in results.items():
             for r in sorted(rows, key=lambda r: (
                     r.get("best_affinity_kcal_per_mol") is None,
                     r.get("best_affinity_kcal_per_mol") or 0)):
-                w.writerow({**r, "pocket": pocket})
+                w.writerow({**r, "pocket": r.get("pocket", group)})
 
 
 class _ShimCampaign:

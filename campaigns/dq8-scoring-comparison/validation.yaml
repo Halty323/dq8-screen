@@ -1,0 +1,159 @@
+# Follow-up to dq8-pocket-validation, which showed that the pocket was not the
+# problem: AutoDock Vina's default scoring failed to separate the active from
+# its measured inactives in every pocket, including the published one.
+#
+# Question: does a different scoring function, on the same structure and the
+# same labelled set, do any better in P6?
+#
+# Only P6 is screened here. The pocket question is settled; the scoring
+# question is open. AD4 scoring is excluded because it needs precomputed
+# AutoGrid maps this pipeline does not build.
+#
+# Same test set, same criteria, both declared before the run.
+
+name: dq8-scoring-comparison
+title: Does any available scoring function separate the DQ8 active from its measured inactives
+target:
+  pdb_id: 1JK8
+  receptor_chains:
+  - A
+  - B
+  peptide_chain: C
+  core_register:
+    P1: 3
+    P4: 6
+    P6: 8
+    P9: 11
+pockets:
+- P6
+box_size:
+- 20.0
+- 20.0
+- 20.0
+register_corroboration:
+  residues:
+  - A:62
+  - B:30
+  expected_pocket: P6
+  max_distance_A: 3.0
+  source: Ostrov et al., JCI 2018, Figure 3G
+test_set:
+- id: methyldopa
+  smiles: C[C@](N)(Cc1ccc(O)c(O)c1)C(O)=O
+  label: active
+  evidence: Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)
+- id: alpha-methylnorepinephrine
+  smiles: C[C@@H](N)[C@H](O)c1ccc(O)c(O)c1
+  label: inactive
+  evidence: Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov
+    2018)
+- id: methyldopa-des-carboxy
+  smiles: CC(C)(N)Cc1ccc(O)c(O)c1
+  label: inactive
+  evidence: Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)
+- id: alpha-methyl-phenylalanine
+  smiles: C[C@](N)(Cc1ccccc1)C(O)=O
+  label: inactive
+  evidence: Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)
+- id: levodopa
+  smiles: N[C@@H](Cc1ccc(O)c(O)c1)C(O)=O
+  label: unknown
+  evidence: structural relative, DQ8 activity not reported
+- id: carbidopa
+  smiles: C[C@](Cc1ccc(O)c(O)c1)(NN)C(O)=O
+  label: unknown
+  evidence: structural relative, DQ8 activity not reported
+- id: dopamine
+  smiles: NCCc1ccc(O)c(O)c1
+  label: unknown
+  evidence: structural relative, DQ8 activity not reported
+- id: caffeine
+  smiles: Cn1cnc2c1c(=O)n(C)c(=O)n2C
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: theophylline
+  smiles: Cn1c(=O)c2[nH]cnc2n(C)c1=O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: aspirin
+  smiles: CC(=O)Oc1ccccc1C(O)=O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: salicylic-acid
+  smiles: OC(=O)c1ccccc1O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: paracetamol
+  smiles: CC(=O)Nc1ccc(O)cc1
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: metformin
+  smiles: CN(C)C(=N)NC(N)=N
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: nicotine
+  smiles: CN1CCC[C@H]1c1cccnc1
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: ibuprofen
+  smiles: CC(C)Cc1ccc(cc1)C(C)C(O)=O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: naproxen
+  smiles: COc1ccc2cc(ccc2c1)C(C)C(O)=O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: quercetin
+  smiles: O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: l-tryptophan
+  smiles: N[C@@H](Cc1c[nH]c2ccccc12)C(O)=O
+  label: decoy
+  evidence: no reported DQ8 activity
+- id: l-phenylalanine
+  smiles: N[C@@H](Cc1ccccc1)C(O)=O
+  label: decoy
+  evidence: no reported DQ8 activity
+method:
+  engine: autodock-vina
+  engine_version: 1.2.5
+  exhaustiveness: 16
+  num_modes: 9
+  seed: 42
+  ligand_prep:
+    protonation: rdkit addHs
+    conformer: ETKDGv3 MMFF94
+    seed: 42
+pass_criteria:
+  active_beats_all_labelled_inactives: true
+  active_in_top_fraction_of_decoys: 0.25
+scores:
+  primary: best_affinity_kcal_per_mol
+  also_report:
+  - ligand_efficiency
+pose_check:
+  ligand: methyldopa
+  pocket: P6
+  contacts:
+  - residue: A:62
+    residue_name: ASN
+    atoms:
+    - OD1
+    - ND2
+    ligand_group: hydroxyl
+    max_distance_A: 3.5
+  - residue: B:30
+    residue_name: TYR
+    atoms:
+    - OH
+    ligand_group: carboxylate
+    max_distance_A: 3.5
+  source: Ostrov et al., JCI 2018, Figure 3G
+publishing:
+  license_code: MIT
+  license_data: CC-BY-4.0
+  publish_negatives: true
+scoring_functions:
+- vina
+- vinardo

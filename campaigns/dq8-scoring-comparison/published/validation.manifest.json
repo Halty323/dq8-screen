@@ -1,0 +1,105 @@
+{
+  "caveat": "One compound with measured binding and three measured inactives cannot establish enrichment. This is a falsification test: a pocket that fails here is not worth screening, but passing does not prove the method works.",
+  "definition_sha256": "629371905437b586b83c54732bba3226215596e2c82c1157b306ccfdb59439e9",
+  "pocket_centres": {
+    "P6": [
+      26.006,
+      2.854,
+      3.745
+    ]
+  },
+  "pockets_passing": [],
+  "pose_check": {
+    "all_satisfied": true,
+    "contacts": [
+      {
+        "atoms": [
+          "OD1",
+          "ND2"
+        ],
+        "max_distance_A": 3.5,
+        "observed_distance_A": 2.78,
+        "residue": "A:62",
+        "residue_name": "ASN",
+        "satisfied": true
+      },
+      {
+        "atoms": [
+          "OH"
+        ],
+        "max_distance_A": 3.5,
+        "observed_distance_A": 2.86,
+        "residue": "B:30",
+        "residue_name": "TYR",
+        "satisfied": true
+      }
+    ],
+    "ligand": "methyldopa",
+    "pocket": "P6",
+    "source": "Ostrov et al., JCI 2018, Figure 3G"
+  },
+  "recommendation": "No pocket separates the active from its measured inactives. Do not run a large screen with this scoring function; change the method, not the library.",
+  "register_corroboration": {
+    "distance_to_each_pocket_A": {
+      "P6": 1.43
+    },
+    "expected_pocket": "P6",
+    "midpoint": [
+      26.486,
+      1.726,
+      4.491
+    ],
+    "nearest_pocket": "P6",
+    "passed": true,
+    "residues": [
+      "A:62",
+      "B:30"
+    ],
+    "source": "Ostrov et al., JCI 2018, Figure 3G"
+  },
+  "run_utc": "2026-12-13T14:40:05+00:00",
+  "scoring_functions": [
+    "vina",
+    "vinardo"
+  ],
+  "structure_sha256": "15ef365cfd53b02c1e91498b449fbdb684ab2ebc19bb72430eddeddd251820d7",
+  "validation_id": "dq8-scoring-comparison-629371905437",
+  "verdicts": {
+    "P6/vina": {
+      "active": "methyldopa",
+      "active_beats_all_labelled_inactives": true,
+      "active_in_top_fraction_of_decoys": false,
+      "active_rank_overall": 7,
+      "active_score": -5.811,
+      "decoy_fraction_above_active": 0.333,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 4,
+      "decoys_total": 12,
+      "labelled_inactives": {
+        "alpha-methyl-phenylalanine": 0.193,
+        "alpha-methylnorepinephrine": 0.507,
+        "methyldopa-des-carboxy": 0.44
+      },
+      "n_scored": 19,
+      "passed": false
+    },
+    "P6/vinardo": {
+      "active": "methyldopa",
+      "active_beats_all_labelled_inactives": true,
+      "active_in_top_fraction_of_decoys": false,
+      "active_rank_overall": 8,
+      "active_score": -5.021,
+      "decoy_fraction_above_active": 0.5,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 6,
+      "decoys_total": 12,
+      "labelled_inactives": {
+        "alpha-methyl-phenylalanine": 0.343,
+        "alpha-methylnorepinephrine": 0.34,
+        "methyldopa-des-carboxy": 0.162
+      },
+      "n_scored": 19,
+      "passed": false
+    }
+  }
+}
