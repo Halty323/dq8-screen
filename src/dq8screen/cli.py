@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import dock, publish, receptor, verify
+from . import dock, publish, receptor, validate, verify
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -121,6 +121,37 @@ def cmd_publish(args) -> int:
     return 0
 
 
+def cmd_validate(args) -> int:
+    man = validate.run(args.campaign, vina_binary=args.vina)
+    corr = man["register_corroboration"]
+    print(f"validation:  {man['validation_id']}")
+    print(f"register:    midpoint of {corr['residues']} is nearest "
+          f"{corr['nearest_pocket']} "
+          f"({corr['distance_to_each_pocket_A'][corr['nearest_pocket']]} A) -- as expected\n")
+    for pocket, v in man["verdicts"].items():
+        if "reason" in v:
+            print(f"{pocket}: {v['reason']}")
+            continue
+        print(f"{pocket}:  {v['active']} {v['active_score']:+.2f} kcal/mol, "
+              f"rank {v['active_rank_overall']}/{v['n_scored']}")
+        for name, delta in sorted(v["labelled_inactives"].items()):
+            verdict = "beaten" if delta > 0 else "BEATS THE ACTIVE"
+            print(f"     vs {name:28s} {delta:+.2f}  {verdict}")
+        print(f"     decoys above the active: {v['decoys_scoring_better_than_active']}"
+              f"/{v['decoys_total']} (limit {v['decoy_fraction_limit']:.0%})")
+        print(f"     -> {'PASS' if v['passed'] else 'FAIL'}\n")
+    pc = man["pose_check"]
+    if pc:
+        print(f"pose check ({pc['ligand']} in {pc['pocket']}, {pc['source']}):")
+        for c in pc["contacts"]:
+            print(f"     {c['residue']} {c['residue_name']} {c['atoms']}: "
+                  f"{c['observed_distance_A']} A "
+                  f"(limit {c['max_distance_A']}) "
+                  f"{'ok' if c['satisfied'] else 'NOT MADE'}")
+    print(f"\nrecommendation: {man['recommendation']}")
+    return 0
+
+
 def cmd_status(args) -> int:
     c = _campaign(args)
     print(f"campaign:   {c.name}")
@@ -150,6 +181,7 @@ def main(argv: list[str] | None = None) -> int:
         ("run", cmd_run, "dock one unit, or all of them"),
         ("replicates", cmd_replicates, "compare units that ran on more than one client"),
         ("publish", cmd_publish, "write the public record"),
+        ("validate", cmd_validate, "retrospective validation across candidate pockets"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:

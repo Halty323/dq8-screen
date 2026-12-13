@@ -74,20 +74,28 @@ to bind DQ8. The top of the list is essentially sorted by molecular size, which 
 oldest failure mode in docking: raw affinity scores reward atom count.
 
 So this configuration does not enrich the known binder. Running it over a billion
-compounds would scale that failure, not fix it. Ligand efficiency reorders the list
-usefully, but one known binder is not enough to tune against.
+compounds would scale that failure, not fix it.
 
-### What that means for the next campaign
+### This has since been followed up, and the pilot had two separate problems
 
-Before any large screen, run a retrospective validation: a set of known DQ8 binders against
-property-matched decoys, scored for enrichment. If the method cannot rank known binders
-above decoys, the screen is not ready, whatever its throughput. That campaign is cheap,
-needs no volunteers, and is the obvious next thing to build.
+The [validation campaign](campaigns/dq8-pocket-validation/VALIDATION.md) ran the
+retrospective check and found both:
 
-Also open, and worth a structural biologist's opinion: whether P1 is the right pocket.
-Methyldopa's effect on presentation does not prove it occupies P1, and the box here was
-placed on the peptide's N-terminal anchor because that is where the structure put it, not
-because the mechanism demands it.
+1. **The pilot screened the wrong pocket.** The published methyldopa site is P6, 16.9 Å
+   from the box used here. Methyldopa was never predicted to bind P1, so this result was
+   over-determined.
+2. **The scoring does not discriminate in any pocket**, including the right one. The same
+   four large aromatic decoys outrank methyldopa everywhere.
+
+A correction to what this file first said: ligand efficiency does **not** rescue the
+ranking. Measured properly, methyldopa falls to 15th of 19 by score per heavy atom.
+Normalising for size trades a bias toward large compounds for a bias toward tiny ones.
+
+One genuine positive came out of it: in the correct pocket, the best methyldopa pose
+reproduces both hydrogen bonds from the published binding model, within 2.9 Å. The
+receptor setup and the docking geometry are sound. The scoring function is the problem.
+
+Read `campaigns/dq8-pocket-validation/VALIDATION.md` before using anything here.
 
 ## Design notes
 

@@ -1,0 +1,127 @@
+# Retrospective validation. Pre-registered the same way a screen is: this file
+# is frozen and hashed before anything runs.
+#
+# Question: before screening a large library, can this docking setup tell a
+# compound with measured DQ8 binding from close analogues that were tested and
+# found inactive? And which pocket should be screened at all?
+#
+# This is a method-selection experiment, not a screen. It produces no shortlist
+# and no candidates. It decides whether a screen is worth running.
+
+name: dq8-pocket-validation
+title: Which DQ8 pocket, and can the scoring tell an active from its inactive analogues
+
+# ---------------------------------------------------------------- target
+target:
+  pdb_id: 1JK8
+  receptor_chains: [A, B]
+  peptide_chain: C
+  # Insulin B:11-23 bound to DQ8. Peptide residue 1 = insulin B11.
+  # Core 9-mer occupies peptide residues 3-11 (insulin B13-B21), so the
+  # anchor pockets are the side-chain sites of residues 3, 6, 8 and 11.
+  core_register:
+    P1: 3     # Glu, insulin B13
+    P4: 6     # Tyr, insulin B16
+    P6: 8     # Val, insulin B18
+    P9: 11    # Glu, insulin B21
+
+# ---------------------------------------------------------------- pockets
+# Each box is the side-chain centroid of its anchor residue, computed from the
+# structure at run time. Nothing here is hand-placed.
+pockets: [P1, P4, P6, P9]
+box_size: [20.0, 20.0, 20.0]
+
+# The register above is checked against an independent published fact: Ostrov
+# et al. model methyldopa hydrogen-bonding to DQ-alpha Asn62 and DQ-beta Tyr30.
+# The midpoint of those two side chains must land in the pocket named below,
+# or the register is wrong and the run stops.
+register_corroboration:
+  residues: ["A:62", "B:30"]
+  expected_pocket: P6
+  max_distance_A: 3.0
+  source: "Ostrov et al., JCI 2018, Figure 3G"
+
+# -------------------------------------------------------------- test set
+# Labels come from measured results in the literature, not from docking.
+# `active` means measured binding or measured inhibition of DQ8 presentation.
+# `inactive` means tested and reported not to work. `unknown` compounds are
+# carried for context and excluded from every metric.
+test_set:
+  - id: methyldopa
+    smiles: "C[C@](N)(Cc1ccc(O)c(O)c1)C(O)=O"
+    label: active
+    evidence: "Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+
+  - id: alpha-methylnorepinephrine
+    smiles: "C[C@@H](N)[C@H](O)c1ccc(O)c(O)c1"
+    label: inactive
+    evidence: "Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)"
+
+  - id: methyldopa-des-carboxy
+    smiles: "CC(C)(N)Cc1ccc(O)c(O)c1"
+    label: inactive
+    evidence: "Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+
+  - id: alpha-methyl-phenylalanine
+    smiles: "C[C@](N)(Cc1ccccc1)C(O)=O"
+    label: inactive
+    evidence: "Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+
+  # Context only. No measured DQ8 result either way.
+  - {id: levodopa,        smiles: "N[C@@H](Cc1ccc(O)c(O)c1)C(O)=O", label: unknown, evidence: "structural relative, DQ8 activity not reported"}
+  - {id: carbidopa,       smiles: "C[C@](Cc1ccc(O)c(O)c1)(NN)C(O)=O", label: unknown, evidence: "structural relative, DQ8 activity not reported"}
+  - {id: dopamine,        smiles: "NCCc1ccc(O)c(O)c1", label: unknown, evidence: "structural relative, DQ8 activity not reported"}
+
+  # Decoys: no reported DQ8 activity, and no reason to expect any. Property
+  # spread is deliberate, so a scoring function that only ranks by size shows it.
+  - {id: caffeine,        smiles: "Cn1cnc2c1c(=O)n(C)c(=O)n2C", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: theophylline,    smiles: "Cn1c(=O)c2[nH]cnc2n(C)c1=O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: aspirin,         smiles: "CC(=O)Oc1ccccc1C(O)=O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: salicylic-acid,  smiles: "OC(=O)c1ccccc1O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: paracetamol,     smiles: "CC(=O)Nc1ccc(O)cc1", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: metformin,       smiles: "CN(C)C(=N)NC(N)=N", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: nicotine,        smiles: "CN1CCC[C@H]1c1cccnc1", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: ibuprofen,       smiles: "CC(C)Cc1ccc(cc1)C(C)C(O)=O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: naproxen,        smiles: "COc1ccc2cc(ccc2c1)C(C)C(O)=O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: quercetin,       smiles: "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: l-tryptophan,    smiles: "N[C@@H](Cc1c[nH]c2ccccc12)C(O)=O", label: decoy, evidence: "no reported DQ8 activity"}
+  - {id: l-phenylalanine, smiles: "N[C@@H](Cc1ccccc1)C(O)=O", label: decoy, evidence: "no reported DQ8 activity"}
+
+# ----------------------------------------------------------------- method
+method:
+  engine: autodock-vina
+  engine_version: "1.2.5"
+  exhaustiveness: 16
+  num_modes: 9
+  seed: 42
+  ligand_prep: {protonation: rdkit addHs, conformer: ETKDGv3 MMFF94, seed: 42}
+
+# ---------------------------------------------------------------- metrics
+# Declared before the run. A pocket passes only if it meets all of these.
+pass_criteria:
+  # The point of the whole exercise: separate the active from analogues that
+  # were measured and found inactive.
+  active_beats_all_labelled_inactives: true
+  # And from compounds with no reason to bind at all.
+  active_in_top_fraction_of_decoys: 0.25
+scores:
+  primary: best_affinity_kcal_per_mol
+  also_report: [ligand_efficiency]
+
+# ------------------------------------------------ structural falsification
+# Independent of ranking: in the pocket the paper proposes, does the best
+# methyldopa pose actually make the two hydrogen bonds the published model
+# claims? A pose that does not is evidence against the model, the docking,
+# or both.
+pose_check:
+  ligand: methyldopa
+  pocket: P6
+  contacts:
+    - {residue: "A:62", residue_name: ASN, atoms: [OD1, ND2], ligand_group: hydroxyl, max_distance_A: 3.5}
+    - {residue: "B:30", residue_name: TYR, atoms: [OH], ligand_group: carboxylate, max_distance_A: 3.5}
+  source: "Ostrov et al., JCI 2018, Figure 3G"
+
+publishing:
+  license_code: MIT
+  license_data: CC-BY-4.0
+  publish_negatives: true

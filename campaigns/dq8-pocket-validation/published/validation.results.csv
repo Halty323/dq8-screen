@@ -1,0 +1,77 @@
+pocket,id,label,status,best_affinity_kcal_per_mol,heavy_atoms,ligand_efficiency,evidence
+P1,quercetin,decoy,ok,-7.745,22,0.352,no reported DQ8 activity
+P1,naproxen,decoy,ok,-7.016,17,0.4127,no reported DQ8 activity
+P1,ibuprofen,decoy,ok,-6.335,15,0.4223,no reported DQ8 activity
+P1,l-tryptophan,decoy,ok,-6.126,15,0.4084,no reported DQ8 activity
+P1,carbidopa,unknown,ok,-6.046,16,0.3779,"structural relative, DQ8 activity not reported"
+P1,alpha-methyl-phenylalanine,inactive,ok,-5.746,13,0.442,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P1,methyldopa,active,ok,-5.703,15,0.3802,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P1,levodopa,unknown,ok,-5.637,14,0.4026,"structural relative, DQ8 activity not reported"
+P1,methyldopa-des-carboxy,inactive,ok,-5.493,13,0.4225,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P1,alpha-methylnorepinephrine,inactive,ok,-5.415,13,0.4165,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P1,salicylic-acid,decoy,ok,-5.349,10,0.5349,no reported DQ8 activity
+P1,l-phenylalanine,decoy,ok,-5.322,12,0.4435,no reported DQ8 activity
+P1,paracetamol,decoy,ok,-5.312,11,0.4829,no reported DQ8 activity
+P1,caffeine,decoy,ok,-5.215,14,0.3725,no reported DQ8 activity
+P1,theophylline,decoy,ok,-5.182,13,0.3986,no reported DQ8 activity
+P1,dopamine,unknown,ok,-5.178,11,0.4707,"structural relative, DQ8 activity not reported"
+P1,aspirin,decoy,ok,-5.032,13,0.3871,no reported DQ8 activity
+P1,nicotine,decoy,ok,-4.857,12,0.4047,no reported DQ8 activity
+P1,metformin,decoy,ok,-4.692,9,0.5213,no reported DQ8 activity
+P4,quercetin,decoy,ok,-7.451,22,0.3387,no reported DQ8 activity
+P4,naproxen,decoy,ok,-6.893,17,0.4055,no reported DQ8 activity
+P4,l-tryptophan,decoy,ok,-6.618,15,0.4412,no reported DQ8 activity
+P4,ibuprofen,decoy,ok,-6.172,15,0.4115,no reported DQ8 activity
+P4,carbidopa,unknown,ok,-6.061,16,0.3788,"structural relative, DQ8 activity not reported"
+P4,levodopa,unknown,ok,-5.888,14,0.4206,"structural relative, DQ8 activity not reported"
+P4,methyldopa,active,ok,-5.883,15,0.3922,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P4,l-phenylalanine,decoy,ok,-5.603,12,0.4669,no reported DQ8 activity
+P4,alpha-methyl-phenylalanine,inactive,ok,-5.495,13,0.4227,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P4,salicylic-acid,decoy,ok,-5.376,10,0.5376,no reported DQ8 activity
+P4,methyldopa-des-carboxy,inactive,ok,-5.312,13,0.4086,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P4,alpha-methylnorepinephrine,inactive,ok,-5.293,13,0.4072,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P4,paracetamol,decoy,ok,-5.25,11,0.4773,no reported DQ8 activity
+P4,theophylline,decoy,ok,-5.182,13,0.3986,no reported DQ8 activity
+P4,nicotine,decoy,ok,-5.124,12,0.427,no reported DQ8 activity
+P4,caffeine,decoy,ok,-4.935,14,0.3525,no reported DQ8 activity
+P4,aspirin,decoy,ok,-4.901,13,0.377,no reported DQ8 activity
+P4,dopamine,unknown,ok,-4.899,11,0.4454,"structural relative, DQ8 activity not reported"
+P4,metformin,decoy,ok,-4.688,9,0.5209,no reported DQ8 activity
+P6,quercetin,decoy,ok,-7.46,22,0.3391,no reported DQ8 activity
+P6,naproxen,decoy,ok,-6.591,17,0.3877,no reported DQ8 activity
+P6,l-tryptophan,decoy,ok,-6.588,15,0.4392,no reported DQ8 activity
+P6,carbidopa,unknown,ok,-6.079,16,0.3799,"structural relative, DQ8 activity not reported"
+P6,ibuprofen,decoy,ok,-6.012,15,0.4008,no reported DQ8 activity
+P6,levodopa,unknown,ok,-5.885,14,0.4204,"structural relative, DQ8 activity not reported"
+P6,methyldopa,active,ok,-5.811,15,0.3874,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P6,l-phenylalanine,decoy,ok,-5.674,12,0.4728,no reported DQ8 activity
+P6,alpha-methyl-phenylalanine,inactive,ok,-5.618,13,0.4322,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P6,nicotine,decoy,ok,-5.572,12,0.4643,no reported DQ8 activity
+P6,methyldopa-des-carboxy,inactive,ok,-5.371,13,0.4132,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P6,salicylic-acid,decoy,ok,-5.321,10,0.5321,no reported DQ8 activity
+P6,alpha-methylnorepinephrine,inactive,ok,-5.304,13,0.408,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P6,paracetamol,decoy,ok,-5.261,11,0.4783,no reported DQ8 activity
+P6,theophylline,decoy,ok,-5.171,13,0.3978,no reported DQ8 activity
+P6,aspirin,decoy,ok,-5.019,13,0.3861,no reported DQ8 activity
+P6,caffeine,decoy,ok,-4.98,14,0.3557,no reported DQ8 activity
+P6,dopamine,unknown,ok,-4.909,11,0.4463,"structural relative, DQ8 activity not reported"
+P6,metformin,decoy,ok,-4.249,9,0.4721,no reported DQ8 activity
+P9,quercetin,decoy,ok,-6.774,22,0.3079,no reported DQ8 activity
+P9,l-tryptophan,decoy,ok,-6.49,15,0.4327,no reported DQ8 activity
+P9,ibuprofen,decoy,ok,-6.28,15,0.4187,no reported DQ8 activity
+P9,naproxen,decoy,ok,-6.255,17,0.3679,no reported DQ8 activity
+P9,alpha-methyl-phenylalanine,inactive,ok,-5.992,13,0.4609,"Removing the benzene hydroxyls abrogates activity (Ostrov 2018, SAR)"
+P9,carbidopa,unknown,ok,-5.934,16,0.3709,"structural relative, DQ8 activity not reported"
+P9,l-phenylalanine,decoy,ok,-5.811,12,0.4843,no reported DQ8 activity
+P9,levodopa,unknown,ok,-5.785,14,0.4132,"structural relative, DQ8 activity not reported"
+P9,methyldopa,active,ok,-5.76,15,0.384,"Binds DQ8, KD 26.2 +/- 4.2 uM by ITC; blocks DQ8 presentation, IC50 3-50 uM (Ostrov 2018)"
+P9,aspirin,decoy,ok,-5.759,13,0.443,no reported DQ8 activity
+P9,alpha-methylnorepinephrine,inactive,ok,-5.602,13,0.4309,Methyldopa's own metabolite; did not inhibit DQ8 presentation in vitro or in vivo (Ostrov 2018)
+P9,nicotine,decoy,ok,-5.578,12,0.4648,no reported DQ8 activity
+P9,salicylic-acid,decoy,ok,-5.467,10,0.5467,no reported DQ8 activity
+P9,methyldopa-des-carboxy,inactive,ok,-5.351,13,0.4116,"Removing the carboxylic acid abrogates activity (Ostrov 2018, SAR)"
+P9,paracetamol,decoy,ok,-5.183,11,0.4712,no reported DQ8 activity
+P9,dopamine,unknown,ok,-5.109,11,0.4645,"structural relative, DQ8 activity not reported"
+P9,caffeine,decoy,ok,-4.961,14,0.3544,no reported DQ8 activity
+P9,theophylline,decoy,ok,-4.867,13,0.3744,no reported DQ8 activity
+P9,metformin,decoy,ok,-4.528,9,0.5031,no reported DQ8 activity
