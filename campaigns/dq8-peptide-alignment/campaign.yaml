@@ -1,0 +1,134 @@
+# Does learning the binding register, or allowing more than one motif, beat the
+# floor?
+#
+# Third registered campaign of the peptide track. The first two FAILED:
+# pan-allele transfer alone reached mean Spearman 0.250 / AUC 0.618, and adding
+# DQ8's own measurements as a blended prior reached 0.423 / 0.669, against a
+# floor of 0.438 / 0.675. The second failure localised two assumptions that
+# every model in this track has made so far:
+#
+#   1. The position of the 9-residue binding core is assumed, not learned. The
+#      matrix is fitted with every window of every peptide contributing the
+#      peptide's full weight, and then scored on the single best window. Fitting
+#      on all registers and scoring on one is inconsistent.
+#   2. One matrix expresses exactly one motif. The same code reached AUC 0.785
+#      on the average held-out class II allele and 0.669 on DQ8, and the DQ
+#      locus is reported to present peptides through more than one register.
+#
+# WHAT CHANGES
+#
+# The scoring rule is held fixed at the best (component, register) score, and
+# only the fitting step changes. Responsibilities over registers are a softmax
+# of the current scores at a sharpness s, so the family spans both assumptions
+# and contains the previous model as a limit:
+#
+#   s = 0        every register of a peptide shares its weight. This is the
+#                floor's estimator, up to the floor not dividing a peptide's
+#                weight among its windows, and it is a fixed point.
+#   s large      each peptide commits to its single best register: hard
+#                expectation-maximisation, which is alignment learning.
+#
+# k allows several motifs; smoothing is the shrinkage of each matrix toward the
+# background, made explicit because the earlier flat pseudocount changed
+# strength whenever k or s changed; prior_weight is how much of the fitted
+# matrix survives against the pan-allele prior, with 1.0 ignoring the prior.
+#
+# All four are chosen together by leave-one-allele-out on the TRAINING alleles,
+# the same procedure the blend weight used, so the DQ8 folds take no part in the
+# choice. Non-zero sharpness makes the objective non-convex, so each fit runs
+# several seeded restarts and keeps the best training objective; those restarts
+# are independent, which is the first point in this project where a distributed
+# pool would earn its place.
+#
+# DISCLOSURE, because it affects how much this result is worth
+#
+# Exploratory runs of this model class against the DQ8 folds were made before
+# this campaign was registered, so the grid below was not chosen blind. It is
+# recorded here rather than hidden. The grid is deliberately wide and symmetric
+# around the limiting case, and the result it produces is negative, so the risk
+# the disclosure guards against — a configuration quietly picked because it
+# scored well on the test folds — did not materialise. A positive result from
+# this campaign would have needed re-running on a fresh split to mean anything.
+#
+# WHAT WOULD FALSIFY IT
+#
+# Failing to beat the floor again, with the selected configuration at or near
+# s = 0 and k = 1. That would say the two assumptions were not what limited the
+# earlier campaigns, and that the binding constraint is the amount of clean
+# measured DQ8 data: 2,216 training and 554 test peptides across the five folds.
+# In that case the next thing to try is joint parameter sharing across alleles
+# in one model — the published pan-allele methods' actual architecture — not
+# another per-allele estimator, however flexible.
+#
+# The caveats from both earlier campaigns carry over unchanged: nothing here
+# runs or reimplements the NetMHCIIpan binary and no number here may be compared
+# with numbers from running it, and affinity ranking is a computable proxy for
+# blocking presentation, not a demonstration of it.
+
+name: dq8-peptide-alignment
+
+data:
+  # Fetch commands are in SURVEY.md. Both paths are git-ignored.
+  netmhciipan_ba_dir: peptide-data/netmhciipan/x/NetMHCIIpan_train
+  pseudosequence_file: pseudosequence.2016.all.X.dat
+  iedb_similarity_reduced_dir: peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep
+  target_allele: HLA-DQA10301-DQB10302
+  iedb_allele_name: HLA-DQA1*0301-DQB1*0302
+  excluded_alleles:
+  # DQ8 itself: the allele being predicted.
+  - HLA-DQA10301-DQB10302
+  # DQ2.5, the celiac allele. Excluded because it is the closest disease
+  # relative of DQ8 and leaving it in would make the transfer uninterpretable.
+  - HLA-DQA10501-DQB10201
+  min_peptides_per_allele: 200
+
+method:
+  model: alignment-learning mixture of core matrices, pan-allele prior
+  core_length: 9
+  scoring: best (component, register) score, held fixed across the sweep
+  similarity: BLOSUM62 over the 34-residue groove pseudosequence
+  temperature_candidates: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
+  temperature_holdout_stride: 3
+  alignment:
+    # 1 is one motif; 3 is more than the DQ locus is reported to use.
+    component_candidates: [1, 2, 3]
+    # 0.0 is the floor's estimator and a fixed point; 4.0 is effectively hard
+    # assignment. The two in between say whether anything is gained gradually.
+    sharpness_candidates: [0.0, 0.5, 1.0, 4.0]
+    # Shrinkage toward the background: 1.0 would erase the matrix entirely.
+    smoothing_candidates: [0.02, 0.1, 0.3]
+    # 1.0 ignores the pan-allele prior; 0.75 is the weight the second campaign
+    # selected for the same prior by the same procedure.
+    prior_weight_candidates: [0.75, 1.0]
+    restarts: 3
+    iterations: 20
+    # Each held-out training allele stands in for DQ8: this fraction of its
+    # measurements plays the part of DQ8's training fold, the rest is scored.
+    holdout_train_fraction: 0.8
+    seed: 42
+
+controls:
+  positive:
+    name: insulin B9-23
+    sequence: SHLVEALYLVCGERG
+    evidence: >-
+      The immunodominant DQ8-restricted insulin epitope this whole project is
+      about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and
+      B:13-23 on DQ8
+  n_scrambles: 1000
+  scramble_seed: 42
+
+pass_criteria:
+  floor_spearman: 0.438
+  floor_auc: 0.675
+  floor_source: >-
+    campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted
+    on DQ8's own training folds, mean over the five IEDB similarity-reduced
+    folds
+  max_abs_confounder_correlation: 0.5
+  epitope_max_rank_fraction: 0.25
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true

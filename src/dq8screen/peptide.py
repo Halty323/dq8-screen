@@ -309,6 +309,75 @@ def _choose_blend(pssms, pseudo, candidates, holdout_alleles, ba, temperature,
     return best, results
 
 
+def _alignment_grid(spec: dict) -> list[tuple[int, float, float, float]]:
+    """Every configuration the campaign registered, in a fixed order."""
+    return [
+        (int(k), float(s), float(m), float(w))
+        for k in spec["component_candidates"]
+        for s in spec["sharpness_candidates"]
+        for m in spec["smoothing_candidates"]
+        for w in spec["prior_weight_candidates"]
+    ]
+
+
+def _choose_alignment(pssms, pseudo, holdout_alleles, ba, temperature, spec):
+    """Pick the alignment-learning configuration by leave-one-allele-out.
+
+    Identical in shape to `_choose_blend`: a slice of each held-out training
+    allele stands in for DQ8's training fold, the rest is scored, and the target
+    allele never takes part. The DQ8 folds cannot influence the choice.
+    """
+    import random
+
+    from . import align
+
+    train_fraction = float(spec["holdout_train_fraction"])
+    seed = int(spec["seed"])
+    results = {}
+    for config in _alignment_grid(spec):
+        k, sharpness, smoothing, prior_weight = config
+        aucs = []
+        for held in holdout_alleles:
+            rows = sorted(ba[held].items())
+            rng = random.Random(seed)
+            rng.shuffle(rows)
+            cut = max(CORE, int(len(rows) * train_fraction))
+            own_rows, test_rows = rows[:cut], rows[cut:]
+            if len(test_rows) < 20:
+                continue
+            others = {a: pm for a, pm in pssms.items() if a != held}
+            weights = transfer_weights(
+                pseudo[held], {a: pseudo[a] for a in others}, temperature)
+            prior = align.prior_array(combine(others, weights))
+            mats, _ = align.fit(
+                own_rows, k=k, sharpness=sharpness,
+                restarts=int(spec["restarts"]),
+                iterations=int(spec["iterations"]), seed=seed,
+                smoothing=smoothing, prior=prior, prior_weight=prior_weight)
+            scores = align.score(mats, [pep for pep, _ in test_rows])
+            value = auc(scores, [binder(y) for _, y in test_rows])
+            if value == value:
+                aucs.append(value)
+        results[config] = st.mean(aucs) if aucs else float("nan")
+    best = max(results, key=lambda c: results[c])
+    return best, results
+
+
+def component_separation(mats) -> float:
+    """Largest absolute difference between any two components.
+
+    A mixture that collapses to one motif is a one-component model wearing a
+    bigger number, so the manifest has to say which it was.
+    """
+    k = mats.shape[0]
+    if k < 2:
+        return 0.0
+    return max(
+        float(abs(mats[i] - mats[j]).max())
+        for i in range(k) for j in range(i + 1, k)
+    )
+
+
 def run(root: str | Path) -> dict:
     root = Path(root)
     spec_path = root / "campaign.yaml"
@@ -367,6 +436,11 @@ def run(root: str | Path) -> dict:
 
     weights = transfer_weights(pseudo_all[target_allele], pseudo, temperature)
     pan_pssm = combine(pssms, weights)
+    prior_array_cache = None
+    if method.get("alignment"):
+        from . import align
+
+        prior_array_cache = align.prior_array(pan_pssm)
 
     # Optional, and absent from the first campaign's definition so that it
     # reproduces byte for byte: blend the pan-allele prior with a matrix fitted
@@ -380,6 +454,15 @@ def run(root: str | Path) -> dict:
             float(blend_spec["holdout_train_fraction"]),
             int(blend_spec["holdout_seed"]))
 
+    # Optional, and absent from the first two campaigns' definitions so that
+    # they reproduce byte for byte: learn the binding register and allow more
+    # than one motif, instead of counting every window and taking the best.
+    align_spec = method.get("alignment")
+    align_config, align_sweep = None, None
+    if align_spec:
+        align_config, align_sweep = _choose_alignment(
+            pssms, pseudo, holdout, ba, temperature, align_spec)
+
     # Every peptide any training allele was measured against. A DQ8 test
     # peptide also present here is still a fair pan-allele prediction, but it
     # leaks peptide identity: promiscuous binders bind many alleles. The
@@ -388,16 +471,32 @@ def run(root: str | Path) -> dict:
 
     folds = load_iedb_folds(iedb_dir, data["iedb_allele_name"])
     train_folds = (load_iedb_folds(iedb_dir, data["iedb_allele_name"], "train")
-                   if blend_spec else [])
+                   if (blend_spec or align_spec) else [])
     per_fold, disjoint_scores, disjoint_labels = [], [], []
     all_scores, all_targets, all_peps = [], [], []
+    separations, objectives = [], []
+    scorer = None
     for k, rows in enumerate(folds):
-        if blend_spec:
+        if align_spec:
+            from . import align
+
+            components, sharpness, smoothing, prior_weight = align_config
+            mats, objective = align.fit(
+                train_folds[k], k=components, sharpness=sharpness,
+                restarts=int(align_spec["restarts"]),
+                iterations=int(align_spec["iterations"]),
+                seed=int(align_spec["seed"]), smoothing=smoothing,
+                prior=prior_array_cache, prior_weight=prior_weight)
+            separations.append(round(component_separation(mats), 3))
+            objectives.append(round(objective, 1))
+            scorer = lambda pep, _m=mats: align.score_one(_m, pep)
+        elif blend_spec:
             # Fold k's own training partition, the same data the floor used.
             pssm = blend(pan_pssm, fit_pssm(train_folds[k]), blend_weight)
+            scorer = lambda pep, _p=pssm: score_peptide(_p, pep)
         else:
-            pssm = pan_pssm
-        s = [score_peptide(pssm, p) for p, _ in rows]
+            scorer = lambda pep, _p=pan_pssm: score_peptide(_p, pep)
+        s = [scorer(p) for p, _ in rows]
         y = [v for _, v in rows]
         lab = [binder(v) for v in y]
         per_fold.append({
@@ -426,8 +525,8 @@ def run(root: str | Path) -> dict:
     epitope = control["positive"]["sequence"]
     decoys = scrambles(epitope, int(control["n_scrambles"]),
                        int(control["scramble_seed"]))
-    epitope_score = score_peptide(pssm, epitope)
-    decoy_scores = [score_peptide(pssm, d) for d in decoys]
+    epitope_score = scorer(epitope)
+    decoy_scores = [scorer(d) for d in decoys]
     better = sum(1 for d in decoy_scores if d > epitope_score)
     epitope_fraction = better / len(decoy_scores)
 
@@ -459,9 +558,22 @@ def run(root: str | Path) -> dict:
         "training_peptides": sum(len(ba[a]) for a in train_alleles),
         "target_allele": target_allele,
         "target_allele_peptides_used_in_training": (
-            0 if not blend_spec else sum(len(f) for f in train_folds)),
+            0 if not (blend_spec or align_spec)
+            else sum(len(f) for f in train_folds)),
         "transfer_temperature": temperature,
         "in_allele_blend_weight": blend_weight,
+        "alignment_configuration": (
+            None if align_config is None else {
+                "components": align_config[0], "sharpness": align_config[1],
+                "smoothing": align_config[2], "prior_weight": align_config[3],
+            }),
+        "alignment_sweep_on_training_alleles": (
+            None if align_sweep is None
+            else {"k{0}_sharp{1}_smooth{2}_prior{3}".format(*c):
+                  (None if v != v else round(v, 4))
+                  for c, v in align_sweep.items()}),
+        "alignment_component_separation_per_fold": separations or None,
+        "alignment_training_objective_per_fold": objectives or None,
         "in_allele_blend_sweep_on_training_alleles": (
             None if blend_sweep is None
             else {str(w): (None if v != v else round(v, 4))
