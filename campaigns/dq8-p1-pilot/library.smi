@@ -1,0 +1,25 @@
+# SMILES<TAB>identifier  -- pilot library slice for dq8-p1-pilot
+C[C@](N)(Cc1ccc(O)c(O)c1)C(O)=O	methyldopa
+N[C@@H](Cc1ccc(O)c(O)c1)C(O)=O	levodopa
+C[C@](NN)(Cc1ccc(O)c(O)c1)C(O)=O	carbidopa
+NC(=O)[C@@H](O)CNNC(=O)Cc1ccc(O)c(O)c1O	benserazide
+NCCc1ccc(O)c(O)c1	dopamine
+NC[C@H](O)c1ccc(O)c(O)c1	norepinephrine
+CNC[C@H](O)c1ccc(O)c(O)c1	epinephrine
+COc1cc(C[C@H](N)C(O)=O)ccc1O	3-O-methyldopa
+OC(=O)Cc1ccc(O)c(O)c1	dopac
+OC(=O)/C=C/c1ccc(O)c(O)c1	caffeic-acid
+OCCc1ccc(O)c(O)c1	hydroxytyrosol
+N[C@@H](Cc1ccc(O)cc1)C(O)=O	l-tyrosine
+N[C@@H](Cc1c[nH]c2ccccc12)C(O)=O	l-tryptophan
+N[C@@H](Cc1ccccc1)C(O)=O	l-phenylalanine
+O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12	quercetin
+Cn1cnc2c1c(=O)n(C)c(=O)n2C	caffeine
+Cn1c(=O)c2[nH]cnc2n(C)c1=O	theophylline
+CC(=O)Oc1ccccc1C(O)=O	aspirin
+OC(=O)c1ccccc1O	salicylic-acid
+CC(C)Cc1ccc(cc1)C(C)C(O)=O	ibuprofen
+COc1ccc2cc(ccc2c1)C(C)C(O)=O	naproxen
+CC(=O)Nc1ccc(O)cc1	paracetamol
+CN(C)C(=N)NC(N)=N	metformin
+CN1CCC[C@H]1c1cccnc1	nicotine

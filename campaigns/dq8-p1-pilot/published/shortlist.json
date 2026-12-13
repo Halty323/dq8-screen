@@ -1,0 +1,57 @@
+[
+  {
+    "ligand_id": "quercetin",
+    "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+    "canonical_smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+    "status": "ok",
+    "n_results": 1,
+    "best_affinity_kcal_per_mol": -7.46,
+    "spread_kcal_per_mol": 0.0,
+    "heavy_atoms": 22,
+    "ligand_efficiency": 0.3391
+  },
+  {
+    "ligand_id": "naproxen",
+    "smiles": "COc1ccc2cc(ccc2c1)C(C)C(O)=O",
+    "canonical_smiles": "COc1ccc2cc(C(C)C(=O)O)ccc2c1",
+    "status": "ok",
+    "n_results": 1,
+    "best_affinity_kcal_per_mol": -6.996,
+    "spread_kcal_per_mol": 0.0,
+    "heavy_atoms": 17,
+    "ligand_efficiency": 0.4115
+  },
+  {
+    "ligand_id": "benserazide",
+    "smiles": "NC(=O)[C@@H](O)CNNC(=O)Cc1ccc(O)c(O)c1O",
+    "canonical_smiles": "NC(=O)[C@@H](O)CNNC(=O)Cc1ccc(O)c(O)c1O",
+    "status": "ok",
+    "n_results": 1,
+    "best_affinity_kcal_per_mol": -6.793,
+    "spread_kcal_per_mol": 0.0,
+    "heavy_atoms": 20,
+    "ligand_efficiency": 0.3397
+  },
+  {
+    "ligand_id": "ibuprofen",
+    "smiles": "CC(C)Cc1ccc(cc1)C(C)C(O)=O",
+    "canonical_smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "status": "ok",
+    "n_results": 1,
+    "best_affinity_kcal_per_mol": -6.194,
+    "spread_kcal_per_mol": 0.0,
+    "heavy_atoms": 15,
+    "ligand_efficiency": 0.4129
+  },
+  {
+    "ligand_id": "l-tryptophan",
+    "smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(O)=O",
+    "canonical_smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
+    "status": "ok",
+    "n_results": 1,
+    "best_affinity_kcal_per_mol": -6.136,
+    "spread_kcal_per_mol": 0.0,
+    "heavy_atoms": 15,
+    "ligand_efficiency": 0.4091
+  }
+]

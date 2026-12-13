@@ -1,0 +1,7 @@
+# Scratch: structure downloads, prepared receptor, docked poses.
+# The published record lives in campaigns/*/published/ and is committed.
+campaigns/*/_work/
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/

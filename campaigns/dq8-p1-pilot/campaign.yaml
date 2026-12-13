@@ -1,0 +1,85 @@
+# Campaign definition. This file IS the pre-registration.
+#
+# It is frozen and hashed by `dq8screen register` before any docking runs.
+# The hash becomes the campaign id. Changing anything here after registration
+# produces a different campaign, never a revision of this one.
+
+name: dq8-p1-pilot
+title: Pilot screen of the HLA-DQ8 P1 pocket
+question: >
+  Which small molecules dock into the P1 anchor pocket of HLA-DQ8 well enough
+  to be worth testing for inhibition of insulin-peptide presentation?
+
+# ---------------------------------------------------------------- target
+target:
+  protein: HLA-DQ8 (MHC class II, DQA1*03:01 / DQB1*03:02)
+  pdb_id: 1JK8
+  pdb_title: Crystal structure of a human insulin peptide-HLA-DQ8 complex
+  receptor_chains: [A, B]          # alpha and beta chains
+  stripped_chains: [C]             # the bound insulin B-chain peptide, removed
+  stripped_hetatms: [HOH, NAG]
+  # Residues with missing atoms that template matching rejects. All sit ~50 A
+  # from the pocket centre; `prepare` re-checks that distance and refuses if a
+  # deleted residue is within 15 A of the box.
+  deleted_incomplete_residues: ["B:105", "B:106", "B:107", "B:109", "B:110", "B:111", "B:112"]
+
+# ------------------------------------------------------------------ site
+# Box centre is the centroid of the crystallographic peptide's N-terminal
+# residues 1-5, i.e. the P1 anchor region. Derived from the structure, not
+# hand-placed: `prepare` recomputes it and fails if it has moved.
+site:
+  pocket: P1
+  derived_from: peptide chain C residues 1-5 centroid
+  box_center: [32.11, 7.38, 18.87]
+  box_size: [20.0, 20.0, 20.0]
+  center_tolerance: 0.5            # A; recomputed centre must match within this
+
+# ---------------------------------------------------------------- library
+library:
+  file: library.smi
+  description: >
+    24-compound pilot slice. Catechol and amino-acid-like compounds related to
+    the methyldopa series, plus unrelated drugs as decoys. A production campaign
+    points this at a library file of any size; nothing else changes.
+
+# ----------------------------------------------------------------- method
+method:
+  engine: autodock-vina
+  engine_version: "1.2.5"
+  # Pinned by hash. The client refuses a payload whose hash does not match.
+  payload_sha256: "fa0126a28a9ea9162d1b161dfa92bc76e632416db28ca246278ea4b2dc6860cb"
+  exhaustiveness: 16
+  num_modes: 9
+  seed: 42
+  cpu_per_unit: 1
+  ligand_prep:
+    protonation: rdkit addHs
+    conformer: ETKDGv3, MMFF94 optimised
+    seed: 42
+
+# ------------------------------------------------------------- scheduling
+work_units:
+  ligands_per_unit: 6              # sized so a unit lands in minutes, not hours
+
+# ----------------------------------------------------------- verification
+verification:
+  # Control ligands re-docked on every client. Their reference scores are
+  # written to controls.lock.json by `prepare` and never edited afterwards.
+  controls: [methyldopa, caffeine]
+  score_tolerance: 0.3             # kcal/mol; wider than FP noise, tighter than a real difference
+  replicate_fraction: 0.2          # share of units sent to a second machine
+
+# -------------------------------------------------------------- shortlist
+shortlist:
+  # Fixed before the run. Not chosen after looking at the scores.
+  rank_by: best_affinity_kcal_per_mol
+  direction: ascending             # more negative is better
+  cutoff: -6.0
+  max_size: 20
+
+# ------------------------------------------------------------- publishing
+publishing:
+  license_code: MIT
+  license_data: CC-BY-4.0
+  license_candidates: CC0-1.0
+  publish_negatives: true

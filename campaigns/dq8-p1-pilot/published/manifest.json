@@ -1,0 +1,68 @@
+{
+  "campaign_id": "dq8-p1-pilot-ad75054f0e53",
+  "caveat": "Docking scores rank candidates; they do not measure binding. Nothing here has been tested in a laboratory. The shortlist is re-docked centrally before any compound is ordered.",
+  "counts": {
+    "docked_ok": 24,
+    "failed": 0,
+    "ligands": 24,
+    "raw_results": 30,
+    "shortlisted": 5
+  },
+  "definition_sha256": "ad75054f0e5396803e545b89ce30c91821563efdfd2adfc4a841a2907353d70d",
+  "files": {
+    "campaign.registered.json": "the pre-registered definition",
+    "consensus.csv": "one row per ligand, mean across replicates",
+    "controls.lock.json": "reference scores for the control ligands",
+    "results.csv": "same rows as text",
+    "results.parquet": "every result from every client, negatives included",
+    "shortlist.json": "candidates passing the pre-declared cutoff"
+  },
+  "licenses": {
+    "license_candidates": "CC0-1.0",
+    "license_code": "MIT",
+    "license_data": "CC-BY-4.0",
+    "publish_negatives": true
+  },
+  "published_utc": "2026-12-13T03:28:13+00:00",
+  "receptor": {
+    "box_center": [
+      32.11,
+      7.38,
+      18.87
+    ],
+    "box_size": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "deleted_residue_distances_A": {
+      "B:105": 49.2,
+      "B:106": 50.8,
+      "B:107": 50.8,
+      "B:109": 50.4,
+      "B:110": 52.8,
+      "B:111": 55.6,
+      "B:112": 52.2
+    },
+    "pdb_id": "1JK8",
+    "receptor_atom_count": 3621,
+    "receptor_pdbqt_sha256": "bd82795e441272b4ae96b84cc90839058a09a54ceb035dbae40707aa313101f2",
+    "source_url": "https://files.rcsb.org/download/1JK8.pdb",
+    "structure_sha256": "15ef365cfd53b02c1e91498b449fbdb684ab2ebc19bb72430eddeddd251820d7"
+  },
+  "replicate_check": {
+    "disagreements": [],
+    "passed": true,
+    "replicate_fraction": 0.25,
+    "target_fraction": 0.2,
+    "tolerance_kcal_per_mol": 0.3,
+    "units_replicated": 1,
+    "units_total": 4
+  },
+  "shortlist_rule": {
+    "cutoff": -6.0,
+    "direction": "ascending",
+    "max_size": 20,
+    "rank_by": "best_affinity_kcal_per_mol"
+  }
+}

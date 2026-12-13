@@ -1,0 +1,9 @@
+{
+  "campaign_id": "dq8-p1-pilot-ad75054f0e53",
+  "locked_by_client": "workstation-a",
+  "reference_scores": {
+    "caffeine": -5.197,
+    "methyldopa": -5.765
+  },
+  "tolerance_kcal_per_mol": 0.3
+}

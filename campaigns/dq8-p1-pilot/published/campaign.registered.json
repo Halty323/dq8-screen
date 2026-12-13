@@ -1,0 +1,90 @@
+{
+  "campaign_id": "dq8-p1-pilot-ad75054f0e53",
+  "definition": {
+    "library": {
+      "description": "24-compound pilot slice. Catechol and amino-acid-like compounds related to the methyldopa series, plus unrelated drugs as decoys. A production campaign points this at a library file of any size; nothing else changes.\n",
+      "file": "library.smi"
+    },
+    "method": {
+      "cpu_per_unit": 1,
+      "engine": "autodock-vina",
+      "engine_version": "1.2.5",
+      "exhaustiveness": 16,
+      "ligand_prep": {
+        "conformer": "ETKDGv3, MMFF94 optimised",
+        "protonation": "rdkit addHs",
+        "seed": 42
+      },
+      "num_modes": 9,
+      "payload_sha256": "fa0126a28a9ea9162d1b161dfa92bc76e632416db28ca246278ea4b2dc6860cb",
+      "seed": 42
+    },
+    "name": "dq8-p1-pilot",
+    "publishing": {
+      "license_candidates": "CC0-1.0",
+      "license_code": "MIT",
+      "license_data": "CC-BY-4.0",
+      "publish_negatives": true
+    },
+    "question": "Which small molecules dock into the P1 anchor pocket of HLA-DQ8 well enough to be worth testing for inhibition of insulin-peptide presentation?\n",
+    "shortlist": {
+      "cutoff": -6.0,
+      "direction": "ascending",
+      "max_size": 20,
+      "rank_by": "best_affinity_kcal_per_mol"
+    },
+    "site": {
+      "box_center": [
+        32.11,
+        7.38,
+        18.87
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "center_tolerance": 0.5,
+      "derived_from": "peptide chain C residues 1-5 centroid",
+      "pocket": "P1"
+    },
+    "target": {
+      "deleted_incomplete_residues": [
+        "B:105",
+        "B:106",
+        "B:107",
+        "B:109",
+        "B:110",
+        "B:111",
+        "B:112"
+      ],
+      "pdb_id": "1JK8",
+      "pdb_title": "Crystal structure of a human insulin peptide-HLA-DQ8 complex",
+      "protein": "HLA-DQ8 (MHC class II, DQA1*03:01 / DQB1*03:02)",
+      "receptor_chains": [
+        "A",
+        "B"
+      ],
+      "stripped_chains": [
+        "C"
+      ],
+      "stripped_hetatms": [
+        "HOH",
+        "NAG"
+      ]
+    },
+    "title": "Pilot screen of the HLA-DQ8 P1 pocket",
+    "verification": {
+      "controls": [
+        "methyldopa",
+        "caffeine"
+      ],
+      "replicate_fraction": 0.2,
+      "score_tolerance": 0.3
+    },
+    "work_units": {
+      "ligands_per_unit": 6
+    }
+  },
+  "definition_sha256": "ad75054f0e5396803e545b89ce30c91821563efdfd2adfc4a841a2907353d70d"
+}
