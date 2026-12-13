@@ -1,0 +1,67 @@
+{
+  "campaign_id": "dq8-peptide-blend-653375af0a0c",
+  "definition": {
+    "controls": {
+      "n_scrambles": 1000,
+      "positive": {
+        "evidence": "The immunodominant DQ8-restricted insulin epitope this whole project is about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and B:13-23 on DQ8",
+        "name": "insulin B9-23",
+        "sequence": "SHLVEALYLVCGERG"
+      },
+      "scramble_seed": 42
+    },
+    "data": {
+      "excluded_alleles": [
+        "HLA-DQA10301-DQB10302",
+        "HLA-DQA10501-DQB10201"
+      ],
+      "iedb_allele_name": "HLA-DQA1*0301-DQB1*0302",
+      "iedb_similarity_reduced_dir": "peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep",
+      "min_peptides_per_allele": 200,
+      "netmhciipan_ba_dir": "peptide-data/netmhciipan/x/NetMHCIIpan_train",
+      "pseudosequence_file": "pseudosequence.2016.all.X.dat",
+      "target_allele": "HLA-DQA10301-DQB10302"
+    },
+    "method": {
+      "core_length": 9,
+      "in_allele_blend": {
+        "holdout_seed": 42,
+        "holdout_train_fraction": 0.8,
+        "weight_candidates": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          1.0
+        ]
+      },
+      "model": "pseudosequence-weighted pan-allele PSSM over the 9-mer core",
+      "scoring": "best 9-mer window",
+      "similarity": "BLOSUM62 over the 34-residue groove pseudosequence",
+      "temperature_candidates": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "temperature_holdout_stride": 3
+    },
+    "name": "dq8-peptide-blend",
+    "pass_criteria": {
+      "epitope_max_rank_fraction": 0.25,
+      "floor_auc": 0.675,
+      "floor_source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+      "floor_spearman": 0.438,
+      "max_abs_confounder_correlation": 0.5
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "publish_negatives": true
+    }
+  },
+  "definition_sha256": "653375af0a0c8fa0f4bcfa7596ace171efccbc5320b5d53c1299c2fe4b91bc6e"
+}

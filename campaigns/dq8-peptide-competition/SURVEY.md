@@ -76,7 +76,24 @@ numbers its own papers publish, not numbers we generate by running it.
 
 Worth knowing now rather than at submission.
 
-## What the registered campaign should test
+## What the registered campaigns found
+
+Both have run, and both failed their pre-declared criteria. Full write-ups in
+[`RESULT.md`](RESULT.md) and [`../dq8-peptide-blend/RESULT.md`](../dq8-peptide-blend/RESULT.md).
+
+| | pan-allele only | pan-allele + DQ8's own folds | this floor |
+|---|---|---|---|
+| mean Spearman | 0.250 | 0.423 | **0.438** |
+| mean AUC | 0.618 | 0.669 | **0.675** |
+
+The useful number came out of the procedure that chose the blend weight: the same model,
+same code, reaches **AUC 0.785 on the average held-out class II allele and 0.669 on DQ8**.
+DQ8 is a harder prediction target than class II in general, which a single
+position-specific matrix cannot fix, because it can express exactly one motif and the DQ
+locus is known to use several. The next model has to learn the core alignment rather than
+assume it.
+
+## What the registered campaigns were asked to test
 
 The criteria, to fix before it runs:
 

@@ -142,6 +142,42 @@ Read `campaigns/dq8-pocket-validation/VALIDATION.md`,
 version: **do not use this to rank small molecules against HLA-DQ8.** The pipeline,
 pre-registration machinery and pose geometry are sound and reusable; the scoring is not.
 
+## The peptide track
+
+The computable objective has moved from small-molecule docking to peptide competition for
+the same groove, for one reason: the peptide form of this target has **2,741 measured DQ8
+binding affinities**, continuous and spanning four orders of magnitude, where the
+small-molecule form had three binary labels inside a single log unit — narrower than
+docking's own error bar. The data survey and the floor are in
+[`campaigns/dq8-peptide-competition/SURVEY.md`](campaigns/dq8-peptide-competition/SURVEY.md).
+
+Two campaigns have run, both pre-registered, and both failed their criteria:
+
+| | pan-allele transfer only | plus DQ8's own folds | floor |
+|---|---|---|---|
+| mean Spearman | 0.250 | 0.423 | **0.438** |
+| mean AUC | 0.618 | 0.669 | **0.675** |
+
+The floor is affinity-weighted counting of residues at each core position. Twenty lines of
+it. So unlike the small-molecule track, **this problem is learnable from the data** — and
+the useful number is the one the blend-weight procedure produced along the way: the same
+model reaches **AUC 0.785 on the average held-out class II allele and 0.669 on DQ8**. DQ8
+is a harder prediction target than class II in general, and a position-specific matrix
+cannot fix that, because it expresses exactly one motif and the DQ locus is known to use
+several.
+
+The next model has to learn the core alignment instead of assuming it, which is also the
+first point in this project where volunteer compute would earn its place. Results:
+[`dq8-peptide-competition/RESULT.md`](campaigns/dq8-peptide-competition/RESULT.md),
+[`dq8-peptide-blend/RESULT.md`](campaigns/dq8-peptide-blend/RESULT.md).
+
+**A licensing note that matters for an openly published project.** The IEDB tools download
+carries NetMHC's academic software licence, whose clause 7(v) forbids publishing benchmark
+results produced by running it. Nothing here builds on the NetMHCIIpan binary or reports
+numbers from running it; the training data is published supplementary material and the
+IEDB benchmark is a separate download. Any comparison should quote the numbers their own
+papers report.
+
 ## Design notes
 
 **The campaign definition is the pre-registration.** `campaign.yaml` is hashed to produce

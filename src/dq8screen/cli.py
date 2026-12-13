@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import dock, publish, receptor, validate, verify
+from . import dock, peptide, publish, receptor, validate, verify
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -121,6 +121,38 @@ def cmd_publish(args) -> int:
     return 0
 
 
+def cmd_peptide(args) -> int:
+    man = peptide.run(args.campaign)
+    print(f"campaign:    {man['campaign_id']}")
+    print(f"trained on:  {man['training_alleles']} class II alleles, "
+          f"{man['training_peptides']} peptides, none of them {man['target_allele']}")
+    print(f"transfer:    temperature {man['transfer_temperature']}, chosen on "
+          f"training alleles only")
+    print(f"nearest:     {', '.join(man['nearest_training_alleles'][:3])}\n")
+    for f in man["per_fold"]:
+        print(f"  fold {f['fold']}: n {f['n']:4d}  binders {f['binders']:3d}  "
+              f"Spearman {f['spearman']:.3f}  AUC {f['auc']:.3f}")
+    floor = man["floor"]
+    print(f"\n  mean Spearman {man['mean_spearman']:.3f}  (floor {floor['spearman']})")
+    print(f"  mean AUC      {man['mean_auc']:.3f}  (floor {floor['auc']})")
+    never = man["peptides_never_seen_in_training"]
+    print(f"  AUC on the {never['n']} peptides never seen in training: "
+          f"{never['auc']:.3f}  ({never['binders']} binders)")
+    c = man["confounders"]
+    print(f"\n  score vs peptide length   r = {c['score_vs_peptide_length_r']:+.3f}")
+    print(f"  score vs hydrophobicity   r = {c['score_vs_hydrophobicity_r']:+.3f}")
+    pc = man["positive_control"]
+    print(f"\n  {pc['name']} ({pc['sequence']}) beats "
+          f"{pc['scrambles'] - pc['scrambles_scoring_better']}/{pc['scrambles']} "
+          f"scrambles of itself, rank fraction {pc['rank_fraction']:.3f} "
+          f"(limit {pc['limit']})")
+    print("\n  pre-declared criteria:")
+    for name, ok in sorted(man["checks"].items()):
+        print(f"    {'pass' if ok else 'FAIL'}  {name}")
+    print(f"\n  verdict: {'PASS' if man['passed'] else 'FAIL'}")
+    return 0
+
+
 def cmd_validate(args) -> int:
     man = validate.run(args.campaign, vina_binary=args.vina)
     corr = man["register_corroboration"]
@@ -182,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
         ("replicates", cmd_replicates, "compare units that ran on more than one client"),
         ("publish", cmd_publish, "write the public record"),
         ("validate", cmd_validate, "retrospective validation across candidate pockets"),
+        ("peptide", cmd_peptide,
+         "held-out-allele test of the peptide-competition model"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:
