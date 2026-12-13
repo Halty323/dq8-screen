@@ -1,0 +1,81 @@
+{
+  "campaign_id": "dq8-peptide-alignment-8b0c5280c11f",
+  "definition": {
+    "controls": {
+      "n_scrambles": 1000,
+      "positive": {
+        "evidence": "The immunodominant DQ8-restricted insulin epitope this whole project is about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and B:13-23 on DQ8",
+        "name": "insulin B9-23",
+        "sequence": "SHLVEALYLVCGERG"
+      },
+      "scramble_seed": 42
+    },
+    "data": {
+      "excluded_alleles": [
+        "HLA-DQA10301-DQB10302",
+        "HLA-DQA10501-DQB10201"
+      ],
+      "iedb_allele_name": "HLA-DQA1*0301-DQB1*0302",
+      "iedb_similarity_reduced_dir": "peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep",
+      "min_peptides_per_allele": 200,
+      "netmhciipan_ba_dir": "peptide-data/netmhciipan/x/NetMHCIIpan_train",
+      "pseudosequence_file": "pseudosequence.2016.all.X.dat",
+      "target_allele": "HLA-DQA10301-DQB10302"
+    },
+    "method": {
+      "alignment": {
+        "component_candidates": [
+          1,
+          2,
+          3
+        ],
+        "holdout_train_fraction": 0.8,
+        "iterations": 20,
+        "prior_weight_candidates": [
+          0.75,
+          1.0
+        ],
+        "restarts": 3,
+        "seed": 42,
+        "sharpness_candidates": [
+          0.0,
+          0.5,
+          1.0,
+          4.0
+        ],
+        "smoothing_candidates": [
+          0.02,
+          0.1,
+          0.3
+        ]
+      },
+      "core_length": 9,
+      "model": "alignment-learning mixture of core matrices, pan-allele prior",
+      "scoring": "best (component, register) score, held fixed across the sweep",
+      "similarity": "BLOSUM62 over the 34-residue groove pseudosequence",
+      "temperature_candidates": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0
+      ],
+      "temperature_holdout_stride": 3
+    },
+    "name": "dq8-peptide-alignment",
+    "pass_criteria": {
+      "epitope_max_rank_fraction": 0.25,
+      "floor_auc": 0.675,
+      "floor_source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+      "floor_spearman": 0.438,
+      "max_abs_confounder_correlation": 0.5
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "publish_negatives": true
+    }
+  },
+  "definition_sha256": "8b0c5280c11fbbb23737cac2e92476798d6eaf89cf3e5277b11ff3000029758e"
+}

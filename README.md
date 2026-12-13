@@ -142,6 +142,53 @@ Read `campaigns/dq8-pocket-validation/VALIDATION.md`,
 version: **do not use this to rank small molecules against HLA-DQ8.** The pipeline,
 pre-registration machinery and pose geometry are sound and reusable; the scoring is not.
 
+## The peptide track
+
+The computable objective has moved from small-molecule docking to peptide competition for
+the same groove, for one reason: the peptide form of this target has **2,741 measured DQ8
+binding affinities**, continuous and spanning four orders of magnitude, where the
+small-molecule form had three binary labels inside a single log unit — narrower than
+docking's own error bar. The data survey and the floor are in
+[`campaigns/dq8-peptide-competition/SURVEY.md`](campaigns/dq8-peptide-competition/SURVEY.md).
+
+Two campaigns have run, both pre-registered, and both failed their criteria:
+
+| | pan-allele transfer only | plus DQ8's own folds | register learned | floor |
+|---|---|---|---|---|
+| mean Spearman | 0.250 | 0.423 | 0.418 | **0.438** |
+| mean AUC | 0.618 | 0.669 | 0.669 | **0.675** |
+
+The floor is affinity-weighted counting of residues at each core position. Twenty lines of
+it. So unlike the small-molecule track, **this problem is learnable from the data** — and
+the useful number is the one the hyperparameter procedures produced along the way: the same
+model reaches **AUC 0.784 on the average held-out class II allele and 0.669 on DQ8**. DQ8
+is a harder prediction target than class II in general.
+
+The third campaign tested the two obvious explanations for that gap — that the position of
+the binding core was assumed rather than learned, and that one matrix expresses only one
+motif — by making both into swept parameters with the previous model as a limiting case.
+Selection on held-out training alleles, which never see DQ8, **chose the limiting case**,
+and did so monotonically: average AUC falls 0.782 → 0.766 → 0.704 → 0.701 as peptides are
+pushed to commit to their single best register. Averaging over registers is a
+variance-reduction device, and on 2,216 clean DQ8 training peptides variance is what binds.
+A planted-motif test in `tests/test_align.py` confirms the method does recover a real core
+from 3,000 peptides, so this is a result about sample size, not a broken implementation.
+
+What is left is the architecture the published methods actually use: one model over all
+alleles with the groove pseudosequence as an input, so the other 102,250 peptides
+contribute parameters rather than a prior, and with the register as a latent variable. That
+build is where volunteer compute first earns its place. Results:
+[`dq8-peptide-competition/RESULT.md`](campaigns/dq8-peptide-competition/RESULT.md),
+[`dq8-peptide-blend/RESULT.md`](campaigns/dq8-peptide-blend/RESULT.md),
+[`dq8-peptide-alignment/RESULT.md`](campaigns/dq8-peptide-alignment/RESULT.md).
+
+**A licensing note that matters for an openly published project.** The IEDB tools download
+carries NetMHC's academic software licence, whose clause 7(v) forbids publishing benchmark
+results produced by running it. Nothing here builds on the NetMHCIIpan binary or reports
+numbers from running it; the training data is published supplementary material and the
+IEDB benchmark is a separate download. Any comparison should quote the numbers their own
+papers report.
+
 ## Design notes
 
 **The campaign definition is the pre-registration.** `campaign.yaml` is hashed to produce

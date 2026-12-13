@@ -1,0 +1,105 @@
+{
+  "campaign_id": "dq8-peptide-blend-653375af0a0c",
+  "caveat": "A ranking metric on measured affinity is not a demonstration that a peptide blocks presentation in a cell. It is the computable proxy, chosen because it has measured labels; the assay is still the arbiter.",
+  "checks": {
+    "beats_floor_auc": false,
+    "beats_floor_auc_on_peptides_never_seen": true,
+    "beats_floor_spearman": false,
+    "epitope_in_top_fraction_of_scrambles": true,
+    "hydrophobicity_confounder_within_limit": true,
+    "length_confounder_within_limit": true
+  },
+  "confounders": {
+    "score_vs_hydrophobicity_r": 0.323,
+    "score_vs_peptide_length_r": 0.019
+  },
+  "definition_sha256": "653375af0a0c8fa0f4bcfa7596ace171efccbc5320b5d53c1299c2fe4b91bc6e",
+  "floor": {
+    "auc": 0.675,
+    "source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+    "spearman": 0.438
+  },
+  "in_allele_blend_sweep_on_training_alleles": {
+    "0.0": 0.7291,
+    "0.25": 0.7611,
+    "0.5": 0.7784,
+    "0.75": 0.7846,
+    "0.9": 0.7831,
+    "1.0": 0.7802
+  },
+  "in_allele_blend_weight": 0.75,
+  "mean_auc": 0.669,
+  "mean_spearman": 0.423,
+  "nearest_training_alleles": [
+    "HLA-DQA10501-DQB10302",
+    "HLA-DQA10201-DQB10303",
+    "HLA-DQA10501-DQB10303",
+    "HLA-DQA10201-DQB10301",
+    "HLA-DQA10501-DQB10301"
+  ],
+  "passed": false,
+  "peptides_never_seen_in_training": {
+    "auc": 0.712,
+    "binders": 8,
+    "n": 71
+  },
+  "per_fold": [
+    {
+      "auc": 0.635,
+      "binders": 17,
+      "fold": 0,
+      "n": 108,
+      "spearman": 0.489
+    },
+    {
+      "auc": 0.689,
+      "binders": 15,
+      "fold": 1,
+      "n": 109,
+      "spearman": 0.414
+    },
+    {
+      "auc": 0.654,
+      "binders": 15,
+      "fold": 2,
+      "n": 113,
+      "spearman": 0.446
+    },
+    {
+      "auc": 0.698,
+      "binders": 17,
+      "fold": 3,
+      "n": 111,
+      "spearman": 0.399
+    },
+    {
+      "auc": 0.668,
+      "binders": 15,
+      "fold": 4,
+      "n": 113,
+      "spearman": 0.366
+    }
+  ],
+  "positive_control": {
+    "limit": 0.25,
+    "name": "insulin B9-23",
+    "rank_fraction": 0.052,
+    "scrambles": 1000,
+    "scrambles_scoring_better": 52,
+    "sequence": "SHLVEALYLVCGERG"
+  },
+  "run_utc": "2026-12-13T16:03:37+00:00",
+  "target_allele": "HLA-DQA10301-DQB10302",
+  "target_allele_peptides_used_in_training": 2216,
+  "temperature_sweep_on_training_alleles": {
+    "0.02": 0.704,
+    "0.05": 0.7191,
+    "0.1": 0.7327,
+    "0.2": 0.7442,
+    "0.5": 0.7481,
+    "1.0": 0.7398
+  },
+  "training_alleles": 49,
+  "training_peptides": 102250,
+  "transfer_temperature": 0.5
+}

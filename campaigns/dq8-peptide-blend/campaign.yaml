@@ -1,0 +1,108 @@
+# Does a pan-allele prior plus DQ8's own measurements beat the floor?
+#
+# Second registered campaign of the peptide track, and a direct follow-up to
+# dq8-peptide-competition, which FAILED: pan-allele transfer alone reached a
+# mean AUC of 0.618 and Spearman 0.250 against a floor of 0.675 and 0.438. The
+# interpretation of that failure is that the DQ8 groove's preferences are only
+# partly shared with other class II alleles, so transfer belongs in the model as
+# a prior and not as the whole of it.
+#
+# That first campaign also produced the one clearly positive signal: with no DQ8
+# data at all, the model put insulin B9-23, the epitope this project is about, in
+# the top 8% of 1,000 composition-preserving scrambles of itself.
+#
+# WHAT CHANGES
+#
+# One thing only. The pan-allele matrix is blended with a matrix fitted on DQ8's
+# own training partition, fold by fold, and the blend weight is chosen by
+# leave-one-allele-out on the training alleles: a slice of each held-out
+# allele's measurements stands in for DQ8's training fold. DQ8 takes no part in
+# choosing either free parameter.
+#
+# This makes the comparison with the floor fair in a way the first campaign's
+# was not. The floor is fitted on DQ8's own training folds; the first campaign
+# was not allowed to see them, so it was answering the harder question of
+# whether the preferences generalise at all. The answer was: partly. This asks
+# whether the prior is worth anything on top of the data.
+#
+# WHAT WOULD FALSIFY IT
+#
+# Failing to beat the floor again. That would mean the pan-allele prior adds
+# nothing to a per-allele tally of residue frequencies, and the next thing to
+# try is a different model class, not a different prior.
+#
+# The caveats from the first campaign carry over unchanged: this is not a
+# reimplementation of NetMHCIIpan and must not be compared with numbers from
+# running it, and affinity ranking is a computable proxy for blocking
+# presentation, not a demonstration of it.
+
+name: dq8-peptide-blend
+
+data:
+  # Fetch commands are in SURVEY.md. Both paths are git-ignored.
+  netmhciipan_ba_dir: peptide-data/netmhciipan/x/NetMHCIIpan_train
+  pseudosequence_file: pseudosequence.2016.all.X.dat
+  iedb_similarity_reduced_dir: peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep
+  target_allele: HLA-DQA10301-DQB10302
+  iedb_allele_name: HLA-DQA1*0301-DQB1*0302
+  excluded_alleles:
+  # DQ8 itself: the allele being predicted.
+  - HLA-DQA10301-DQB10302
+  # DQ2.5, the celiac allele. Excluded because it is the closest disease
+  # relative of DQ8 and leaving it in would make the transfer uninterpretable.
+  - HLA-DQA10501-DQB10201
+  min_peptides_per_allele: 200
+
+method:
+  model: pseudosequence-weighted pan-allele PSSM over the 9-mer core
+  core_length: 9
+  scoring: best 9-mer window
+  similarity: BLOSUM62 over the 34-residue groove pseudosequence
+  temperature_candidates: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
+  # Every third training allele, by name, is held out in turn to pick the
+  # temperature. A stride rather than all of them, because the sweep is
+  # quadratic in allele count and the estimate does not need every one.
+  temperature_holdout_stride: 3
+  in_allele_blend:
+    weight_candidates: [0.0, 0.25, 0.5, 0.75, 0.9, 1.0]
+    # Each held-out training allele stands in for DQ8: this fraction of its
+    # measurements plays the part of DQ8's training fold, the rest is scored.
+    # 0.8 matches the 4-of-5 ratio of the IEDB folds.
+    holdout_train_fraction: 0.8
+    holdout_seed: 42
+
+controls:
+  positive:
+    name: insulin B9-23
+    sequence: SHLVEALYLVCGERG
+    evidence: >-
+      The immunodominant DQ8-restricted insulin epitope this whole project is
+      about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and
+      B:13-23 on DQ8
+  n_scrambles: 1000
+  scramble_seed: 42
+
+pass_criteria:
+  floor_spearman: 0.438
+  floor_auc: 0.675
+  floor_source: >-
+    campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted
+    on DQ8's own training folds, mean over the five IEDB similarity-reduced
+    folds
+  # Must hold on the full test set and, separately, on the subset of DQ8 test
+  # peptides that appear nowhere in the training data for any allele. The second
+  # is the clean number: a promiscuous binder measured against other alleles
+  # leaks peptide identity even when no DQ8 label is used.
+  # The IEDB partitions are "nooverlap", so a DQ8 test peptide never appears in
+  # DQ8's own training partition. The never-seen subset therefore still means
+  # what it meant in the first campaign: peptides absent from every training
+  # allele's data.
+  max_abs_confounder_correlation: 0.5
+  # The epitope must beat at least 75% of composition-preserving scrambles of
+  # itself. Same residues, order destroyed.
+  epitope_max_rank_fraction: 0.25
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true

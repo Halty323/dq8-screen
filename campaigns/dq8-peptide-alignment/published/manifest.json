@@ -1,0 +1,192 @@
+{
+  "alignment_component_separation_per_fold": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "alignment_configuration": {
+    "components": 1,
+    "prior_weight": 0.75,
+    "sharpness": 0.0,
+    "smoothing": 0.1
+  },
+  "alignment_sweep_on_training_alleles": {
+    "k1_sharp0.0_smooth0.02_prior0.75": 0.7836,
+    "k1_sharp0.0_smooth0.02_prior1.0": 0.7805,
+    "k1_sharp0.0_smooth0.1_prior0.75": 0.7837,
+    "k1_sharp0.0_smooth0.1_prior1.0": 0.7802,
+    "k1_sharp0.0_smooth0.3_prior0.75": 0.7828,
+    "k1_sharp0.0_smooth0.3_prior1.0": 0.7801,
+    "k1_sharp0.5_smooth0.02_prior0.75": 0.7673,
+    "k1_sharp0.5_smooth0.02_prior1.0": 0.7576,
+    "k1_sharp0.5_smooth0.1_prior0.75": 0.7683,
+    "k1_sharp0.5_smooth0.1_prior1.0": 0.7597,
+    "k1_sharp0.5_smooth0.3_prior0.75": 0.7703,
+    "k1_sharp0.5_smooth0.3_prior1.0": 0.7631,
+    "k1_sharp1.0_smooth0.02_prior0.75": 0.7068,
+    "k1_sharp1.0_smooth0.02_prior1.0": 0.7043,
+    "k1_sharp1.0_smooth0.1_prior0.75": 0.7211,
+    "k1_sharp1.0_smooth0.1_prior1.0": 0.6887,
+    "k1_sharp1.0_smooth0.3_prior0.75": 0.7394,
+    "k1_sharp1.0_smooth0.3_prior1.0": 0.7128,
+    "k1_sharp4.0_smooth0.02_prior0.75": 0.706,
+    "k1_sharp4.0_smooth0.02_prior1.0": 0.7111,
+    "k1_sharp4.0_smooth0.1_prior0.75": 0.7117,
+    "k1_sharp4.0_smooth0.1_prior1.0": 0.714,
+    "k1_sharp4.0_smooth0.3_prior0.75": 0.7042,
+    "k1_sharp4.0_smooth0.3_prior1.0": 0.704,
+    "k2_sharp0.0_smooth0.02_prior0.75": 0.7836,
+    "k2_sharp0.0_smooth0.02_prior1.0": 0.7805,
+    "k2_sharp0.0_smooth0.1_prior0.75": 0.7837,
+    "k2_sharp0.0_smooth0.1_prior1.0": 0.7802,
+    "k2_sharp0.0_smooth0.3_prior0.75": 0.7828,
+    "k2_sharp0.0_smooth0.3_prior1.0": 0.7801,
+    "k2_sharp0.5_smooth0.02_prior0.75": 0.7739,
+    "k2_sharp0.5_smooth0.02_prior1.0": 0.7589,
+    "k2_sharp0.5_smooth0.1_prior0.75": 0.7727,
+    "k2_sharp0.5_smooth0.1_prior1.0": 0.7635,
+    "k2_sharp0.5_smooth0.3_prior0.75": 0.7739,
+    "k2_sharp0.5_smooth0.3_prior1.0": 0.7655,
+    "k2_sharp1.0_smooth0.02_prior0.75": 0.7003,
+    "k2_sharp1.0_smooth0.02_prior1.0": 0.6773,
+    "k2_sharp1.0_smooth0.1_prior0.75": 0.6983,
+    "k2_sharp1.0_smooth0.1_prior1.0": 0.7024,
+    "k2_sharp1.0_smooth0.3_prior0.75": 0.7427,
+    "k2_sharp1.0_smooth0.3_prior1.0": 0.6772,
+    "k2_sharp4.0_smooth0.02_prior0.75": 0.7047,
+    "k2_sharp4.0_smooth0.02_prior1.0": 0.6802,
+    "k2_sharp4.0_smooth0.1_prior0.75": 0.7152,
+    "k2_sharp4.0_smooth0.1_prior1.0": 0.6781,
+    "k2_sharp4.0_smooth0.3_prior0.75": 0.7143,
+    "k2_sharp4.0_smooth0.3_prior1.0": 0.6942,
+    "k3_sharp0.0_smooth0.02_prior0.75": 0.7836,
+    "k3_sharp0.0_smooth0.02_prior1.0": 0.7805,
+    "k3_sharp0.0_smooth0.1_prior0.75": 0.7837,
+    "k3_sharp0.0_smooth0.1_prior1.0": 0.7802,
+    "k3_sharp0.0_smooth0.3_prior0.75": 0.7828,
+    "k3_sharp0.0_smooth0.3_prior1.0": 0.7801,
+    "k3_sharp0.5_smooth0.02_prior0.75": 0.7676,
+    "k3_sharp0.5_smooth0.02_prior1.0": 0.7427,
+    "k3_sharp0.5_smooth0.1_prior0.75": 0.7728,
+    "k3_sharp0.5_smooth0.1_prior1.0": 0.7616,
+    "k3_sharp0.5_smooth0.3_prior0.75": 0.7761,
+    "k3_sharp0.5_smooth0.3_prior1.0": 0.763,
+    "k3_sharp1.0_smooth0.02_prior0.75": 0.688,
+    "k3_sharp1.0_smooth0.02_prior1.0": 0.6854,
+    "k3_sharp1.0_smooth0.1_prior0.75": 0.6981,
+    "k3_sharp1.0_smooth0.1_prior1.0": 0.6925,
+    "k3_sharp1.0_smooth0.3_prior0.75": 0.73,
+    "k3_sharp1.0_smooth0.3_prior1.0": 0.698,
+    "k3_sharp4.0_smooth0.02_prior0.75": 0.6966,
+    "k3_sharp4.0_smooth0.02_prior1.0": 0.6911,
+    "k3_sharp4.0_smooth0.1_prior0.75": 0.6935,
+    "k3_sharp4.0_smooth0.1_prior1.0": 0.6879,
+    "k3_sharp4.0_smooth0.3_prior0.75": 0.6996,
+    "k3_sharp4.0_smooth0.3_prior1.0": 0.711
+  },
+  "alignment_training_objective_per_fold": [
+    23.8,
+    25.6,
+    25.1,
+    25.9,
+    26.5
+  ],
+  "campaign_id": "dq8-peptide-alignment-8b0c5280c11f",
+  "caveat": "A ranking metric on measured affinity is not a demonstration that a peptide blocks presentation in a cell. It is the computable proxy, chosen because it has measured labels; the assay is still the arbiter.",
+  "checks": {
+    "beats_floor_auc": false,
+    "beats_floor_auc_on_peptides_never_seen": true,
+    "beats_floor_spearman": false,
+    "epitope_in_top_fraction_of_scrambles": true,
+    "hydrophobicity_confounder_within_limit": true,
+    "length_confounder_within_limit": true
+  },
+  "confounders": {
+    "score_vs_hydrophobicity_r": 0.344,
+    "score_vs_peptide_length_r": 0.008
+  },
+  "definition_sha256": "8b0c5280c11fbbb23737cac2e92476798d6eaf89cf3e5277b11ff3000029758e",
+  "floor": {
+    "auc": 0.675,
+    "source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+    "spearman": 0.438
+  },
+  "in_allele_blend_sweep_on_training_alleles": null,
+  "in_allele_blend_weight": null,
+  "mean_auc": 0.669,
+  "mean_spearman": 0.418,
+  "nearest_training_alleles": [
+    "HLA-DQA10501-DQB10302",
+    "HLA-DQA10201-DQB10303",
+    "HLA-DQA10501-DQB10303",
+    "HLA-DQA10201-DQB10301",
+    "HLA-DQA10501-DQB10301"
+  ],
+  "passed": false,
+  "peptides_never_seen_in_training": {
+    "auc": 0.694,
+    "binders": 8,
+    "n": 71
+  },
+  "per_fold": [
+    {
+      "auc": 0.626,
+      "binders": 17,
+      "fold": 0,
+      "n": 108,
+      "spearman": 0.486
+    },
+    {
+      "auc": 0.685,
+      "binders": 15,
+      "fold": 1,
+      "n": 109,
+      "spearman": 0.404
+    },
+    {
+      "auc": 0.662,
+      "binders": 15,
+      "fold": 2,
+      "n": 113,
+      "spearman": 0.441
+    },
+    {
+      "auc": 0.695,
+      "binders": 17,
+      "fold": 3,
+      "n": 111,
+      "spearman": 0.386
+    },
+    {
+      "auc": 0.677,
+      "binders": 15,
+      "fold": 4,
+      "n": 113,
+      "spearman": 0.373
+    }
+  ],
+  "positive_control": {
+    "limit": 0.25,
+    "name": "insulin B9-23",
+    "rank_fraction": 0.055,
+    "scrambles": 1000,
+    "scrambles_scoring_better": 55,
+    "sequence": "SHLVEALYLVCGERG"
+  },
+  "run_utc": "2026-12-13T16:23:51+00:00",
+  "target_allele": "HLA-DQA10301-DQB10302",
+  "target_allele_peptides_used_in_training": 2216,
+  "temperature_sweep_on_training_alleles": {
+    "0.02": 0.704,
+    "0.05": 0.7191,
+    "0.1": 0.7327,
+    "0.2": 0.7442,
+    "0.5": 0.7481,
+    "1.0": 0.7398
+  },
+  "training_alleles": 49,
+  "training_peptides": 102250,
+  "transfer_temperature": 0.5
+}
