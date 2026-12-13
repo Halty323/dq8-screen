@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import dock, peptide, publish, receptor, validate, verify
+from . import dock, pannet, peptide, publish, receptor, validate, verify
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -184,6 +184,44 @@ def cmd_validate(args) -> int:
     return 0
 
 
+
+def cmd_pannet(args) -> int:
+    man = pannet.run(args.campaign)
+    print(f"campaign:    {man['campaign_id']}")
+    print(f"trained on:  {man['fit_alleles']} alleles, {man['training_peptides']} "
+          f"peptides; early-stopped on {man['early_stopping_alleles']} more")
+    print(f"network:     {man['hidden_units']} hidden units, "
+          f"ensemble of {man['ensemble_size']}\n")
+    floor = man["floor"]
+    for label, key in (("no DQ8 data at all", "arm_transfer_only"),
+                       ("plus DQ8's own folds", "arm_with_target_folds")):
+        arm = man[key]
+        if arm is None:
+            continue
+        print(f"  {label}:")
+        for f in arm["per_fold"]:
+            print(f"    fold {f['fold']}: n {f['n']:4d}  binders {f['binders']:3d}  "
+                  f"Spearman {f['spearman']:.3f}  AUC {f['auc']:.3f}")
+        print(f"    mean Spearman {arm['mean_spearman']:.3f}  "
+              f"mean AUC {arm['mean_auc']:.3f}  "
+              f"(floor {floor['spearman']} / {floor['auc']})")
+        never = arm["peptides_never_seen_in_training"]
+        print(f"    AUC on the {never['n']} peptides never seen in training: "
+              f"{never['auc']:.3f}")
+        c = arm["confounders"]
+        print(f"    score vs length r = {c['score_vs_peptide_length_r']:+.3f}, "
+              f"vs hydrophobicity r = {c['score_vs_hydrophobicity_r']:+.3f}\n")
+    ctrl = man["positive_control"]
+    print(f"  {ctrl['name']} beats "
+          f"{ctrl['scrambles'] - ctrl['scrambles_scoring_better']} of "
+          f"{ctrl['scrambles']} scrambles of itself")
+    print("\n  checks:")
+    for name, ok in sorted(man["checks"].items()):
+        print(f"    {'PASS' if ok else 'FAIL'}  {name}")
+    print(f"\n  {'PASSED' if man['passed'] else 'FAILED'}")
+    return 0
+
+
 def cmd_status(args) -> int:
     c = _campaign(args)
     print(f"campaign:   {c.name}")
@@ -216,6 +254,8 @@ def main(argv: list[str] | None = None) -> int:
         ("validate", cmd_validate, "retrospective validation across candidate pockets"),
         ("peptide", cmd_peptide,
          "held-out-allele test of the peptide-competition model"),
+        ("pannet", cmd_pannet,
+         "held-out-allele test of the pan-allele network"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:

@@ -1,0 +1,349 @@
+{
+  "arm_transfer_only": {
+    "confounders": {
+      "score_vs_hydrophobicity_r": 0.565,
+      "score_vs_peptide_length_r": -0.016
+    },
+    "mean_auc": 0.643,
+    "mean_spearman": 0.299,
+    "peptides_never_seen_in_training": {
+      "auc": 0.706,
+      "binders": 8,
+      "n": 71
+    },
+    "per_fold": [
+      {
+        "auc": 0.54,
+        "binders": 17,
+        "fold": 0,
+        "n": 108,
+        "spearman": 0.345
+      },
+      {
+        "auc": 0.7,
+        "binders": 15,
+        "fold": 1,
+        "n": 109,
+        "spearman": 0.287
+      },
+      {
+        "auc": 0.654,
+        "binders": 15,
+        "fold": 2,
+        "n": 113,
+        "spearman": 0.284
+      },
+      {
+        "auc": 0.714,
+        "binders": 17,
+        "fold": 3,
+        "n": 111,
+        "spearman": 0.284
+      },
+      {
+        "auc": 0.605,
+        "binders": 15,
+        "fold": 4,
+        "n": 113,
+        "spearman": 0.293
+      }
+    ]
+  },
+  "arm_transfer_only_training": [
+    {
+      "best_epoch": 15,
+      "best_validation_auc": 0.7783,
+      "epochs_run": 24,
+      "seed": 1
+    },
+    {
+      "best_epoch": 15,
+      "best_validation_auc": 0.7742,
+      "epochs_run": 24,
+      "seed": 2
+    },
+    {
+      "best_epoch": 3,
+      "best_validation_auc": 0.761,
+      "epochs_run": 12,
+      "seed": 3
+    },
+    {
+      "best_epoch": 3,
+      "best_validation_auc": 0.7491,
+      "epochs_run": 12,
+      "seed": 4
+    },
+    {
+      "best_epoch": 13,
+      "best_validation_auc": 0.7702,
+      "epochs_run": 22,
+      "seed": 5
+    }
+  ],
+  "arm_with_target_folds": {
+    "confounders": {
+      "score_vs_hydrophobicity_r": 0.564,
+      "score_vs_peptide_length_r": -0.021
+    },
+    "mean_auc": 0.64,
+    "mean_spearman": 0.306,
+    "peptides_never_seen_in_training": {
+      "auc": 0.78,
+      "binders": 8,
+      "n": 71
+    },
+    "per_fold": [
+      {
+        "auc": 0.523,
+        "binders": 17,
+        "fold": 0,
+        "n": 108,
+        "spearman": 0.386
+      },
+      {
+        "auc": 0.696,
+        "binders": 15,
+        "fold": 1,
+        "n": 109,
+        "spearman": 0.275
+      },
+      {
+        "auc": 0.661,
+        "binders": 15,
+        "fold": 2,
+        "n": 113,
+        "spearman": 0.291
+      },
+      {
+        "auc": 0.721,
+        "binders": 17,
+        "fold": 3,
+        "n": 111,
+        "spearman": 0.354
+      },
+      {
+        "auc": 0.601,
+        "binders": 15,
+        "fold": 4,
+        "n": 113,
+        "spearman": 0.222
+      }
+    ]
+  },
+  "arm_with_target_folds_training": [
+    {
+      "fold": 0,
+      "seeds": [
+        {
+          "best_epoch": 29,
+          "best_validation_auc": 0.7884,
+          "epochs_run": 38,
+          "seed": 1
+        },
+        {
+          "best_epoch": 2,
+          "best_validation_auc": 0.755,
+          "epochs_run": 11,
+          "seed": 2
+        },
+        {
+          "best_epoch": 6,
+          "best_validation_auc": 0.7813,
+          "epochs_run": 15,
+          "seed": 3
+        },
+        {
+          "best_epoch": 14,
+          "best_validation_auc": 0.7769,
+          "epochs_run": 23,
+          "seed": 4
+        },
+        {
+          "best_epoch": 8,
+          "best_validation_auc": 0.7792,
+          "epochs_run": 17,
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "seeds": [
+        {
+          "best_epoch": 9,
+          "best_validation_auc": 0.7722,
+          "epochs_run": 18,
+          "seed": 1
+        },
+        {
+          "best_epoch": 7,
+          "best_validation_auc": 0.7556,
+          "epochs_run": 16,
+          "seed": 2
+        },
+        {
+          "best_epoch": 11,
+          "best_validation_auc": 0.7669,
+          "epochs_run": 20,
+          "seed": 3
+        },
+        {
+          "best_epoch": 6,
+          "best_validation_auc": 0.7829,
+          "epochs_run": 15,
+          "seed": 4
+        },
+        {
+          "best_epoch": 11,
+          "best_validation_auc": 0.7731,
+          "epochs_run": 20,
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "seeds": [
+        {
+          "best_epoch": 16,
+          "best_validation_auc": 0.7765,
+          "epochs_run": 25,
+          "seed": 1
+        },
+        {
+          "best_epoch": 1,
+          "best_validation_auc": 0.7495,
+          "epochs_run": 10,
+          "seed": 2
+        },
+        {
+          "best_epoch": 1,
+          "best_validation_auc": 0.759,
+          "epochs_run": 10,
+          "seed": 3
+        },
+        {
+          "best_epoch": 3,
+          "best_validation_auc": 0.7562,
+          "epochs_run": 12,
+          "seed": 4
+        },
+        {
+          "best_epoch": 3,
+          "best_validation_auc": 0.7837,
+          "epochs_run": 12,
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "seeds": [
+        {
+          "best_epoch": 10,
+          "best_validation_auc": 0.7671,
+          "epochs_run": 19,
+          "seed": 1
+        },
+        {
+          "best_epoch": 4,
+          "best_validation_auc": 0.7702,
+          "epochs_run": 13,
+          "seed": 2
+        },
+        {
+          "best_epoch": 17,
+          "best_validation_auc": 0.7725,
+          "epochs_run": 26,
+          "seed": 3
+        },
+        {
+          "best_epoch": 3,
+          "best_validation_auc": 0.7536,
+          "epochs_run": 12,
+          "seed": 4
+        },
+        {
+          "best_epoch": 29,
+          "best_validation_auc": 0.7759,
+          "epochs_run": 38,
+          "seed": 5
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "seeds": [
+        {
+          "best_epoch": 12,
+          "best_validation_auc": 0.7726,
+          "epochs_run": 21,
+          "seed": 1
+        },
+        {
+          "best_epoch": 17,
+          "best_validation_auc": 0.776,
+          "epochs_run": 26,
+          "seed": 2
+        },
+        {
+          "best_epoch": 1,
+          "best_validation_auc": 0.7599,
+          "epochs_run": 10,
+          "seed": 3
+        },
+        {
+          "best_epoch": 4,
+          "best_validation_auc": 0.7543,
+          "epochs_run": 13,
+          "seed": 4
+        },
+        {
+          "best_epoch": 3,
+          "best_validation_auc": 0.7811,
+          "epochs_run": 12,
+          "seed": 5
+        }
+      ]
+    }
+  ],
+  "campaign_id": "dq8-pan-allele-net-fcc1c0ddf6ea",
+  "caveat": "A ranking metric on measured affinity is not a demonstration that a peptide blocks presentation in a cell. It is the computable proxy, chosen because it has measured labels; the assay is still the arbiter.",
+  "checks": {
+    "beats_floor_auc": false,
+    "beats_floor_auc_on_peptides_never_seen": true,
+    "beats_floor_spearman": false,
+    "epitope_in_top_fraction_of_scrambles": false,
+    "hydrophobicity_confounder_within_limit": false,
+    "length_confounder_within_limit": true,
+    "transfer_arm_beats_the_first_campaign": true
+  },
+  "definition_sha256": "fcc1c0ddf6eaad275b765f62520226a418ef659fc1136b851f48137b83c353d6",
+  "early_stopping_alleles": 7,
+  "early_stopping_peptides": 25894,
+  "ensemble_size": 5,
+  "fit_alleles": 42,
+  "floor": {
+    "auc": 0.675,
+    "source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+    "spearman": 0.438
+  },
+  "hidden_units": 56,
+  "learning_rate": 0.2,
+  "passed": false,
+  "positive_control": {
+    "arm": "with_target_folds",
+    "limit": 0.25,
+    "name": "insulin B9-23",
+    "rank_fraction": 0.659,
+    "scrambles": 1000,
+    "scrambles_scoring_better": 659,
+    "sequence": "SHLVEALYLVCGERG"
+  },
+  "run_utc": "2026-12-13T20:01:03+00:00",
+  "target_allele": "HLA-DQA10301-DQB10302",
+  "target_allele_peptides_used_in_training": 2216,
+  "training_alleles": 49,
+  "training_peptides": 76356
+}

@@ -153,10 +153,12 @@ docking's own error bar. The data survey and the floor are in
 
 Two campaigns have run, both pre-registered, and both failed their criteria:
 
-| | pan-allele transfer only | plus DQ8's own folds | register learned | floor |
-|---|---|---|---|---|
-| mean Spearman | 0.250 | 0.423 | 0.418 | **0.438** |
-| mean AUC | 0.618 | 0.669 | 0.669 | **0.675** |
+| | pan-allele transfer | plus DQ8's folds | register learned | pan-allele network | floor |
+|---|---|---|---|---|---|
+| mean Spearman | 0.250 | 0.423 | 0.418 | 0.306 | **0.438** |
+| mean AUC | 0.618 | 0.669 | 0.669 | 0.640 | **0.675** |
+| r(score, hydrophobicity) | +0.485 | +0.323 | +0.344 | **+0.564** | within ±0.5 |
+| insulin B9-23 beats, of 1,000 scrambles | 922 | 948 | 945 | **341** | top quartile |
 
 The floor is affinity-weighted counting of residues at each core position. Twenty lines of
 it. So unlike the small-molecule track, **this problem is learnable from the data** — and
@@ -174,13 +176,30 @@ variance-reduction device, and on 2,216 clean DQ8 training peptides variance is 
 A planted-motif test in `tests/test_align.py` confirms the method does recover a real core
 from 3,000 peptides, so this is a result about sample size, not a broken implementation.
 
-What is left is the architecture the published methods actually use: one model over all
-alleles with the groove pseudosequence as an input, so the other 102,250 peptides
-contribute parameters rather than a prior, and with the register as a latent variable. That
-build is where volunteer compute first earns its place. Results:
+The fourth campaign built the architecture the published methods actually use: one model
+over all alleles with the groove pseudosequence as an input, so the other 102,250 peptides
+contribute parameters rather than a prior, trained with the register as a latent variable
+and ensembled over five seeds. It is the best class II model here — AUC 0.75 to 0.79 on
+held-out training alleles, and with no DQ8 data at all it beats pure matrix transfer on
+DQ8 (0.643 against 0.618, a criterion declared in advance). **And it is the worst DQ8 model
+here.** It ranks by hydrophobicity (r = +0.564, past the limit declared before the run) and
+puts insulin B9-23 below the median of its own composition-preserving scrambles.
+
+**Both tracks have now failed the same way.** Four docking scoring functions ranked by
+molecular size; four peptide models ended with the most expressive one ranking by
+hydrophobicity. Each time a model asked to optimise an aggregate ranking found a bulk
+physical property correlated with the aggregate label and missed the specific recognition
+event, and each time a confounder limit fixed before the run is what caught it — the
+headline AUC of 0.640 looks like a near miss on its own.
+
+Nothing has beaten twenty lines of affinity-weighted counting. The constraint is the 2,216
+clean measured DQ8 training peptides, which is upstream of anything a compute pool could
+fix: the one genuinely parallel part of this campaign, 30 independent networks, took 20
+minutes on one container. Results:
 [`dq8-peptide-competition/RESULT.md`](campaigns/dq8-peptide-competition/RESULT.md),
 [`dq8-peptide-blend/RESULT.md`](campaigns/dq8-peptide-blend/RESULT.md),
-[`dq8-peptide-alignment/RESULT.md`](campaigns/dq8-peptide-alignment/RESULT.md).
+[`dq8-peptide-alignment/RESULT.md`](campaigns/dq8-peptide-alignment/RESULT.md),
+[`dq8-pan-allele-net/RESULT.md`](campaigns/dq8-pan-allele-net/RESULT.md).
 
 **A licensing note that matters for an openly published project.** The IEDB tools download
 carries NetMHC's academic software licence, whose clause 7(v) forbids publishing benchmark
