@@ -145,5 +145,10 @@ src/dq8screen/
 
 ## Licences
 
-Code MIT. Data CC BY 4.0. Candidates and designs CC0. Published as produced, with no
-embargo, per the project's openness decision.
+The repository is licensed **Apache-2.0** (see `LICENSE`). Data CC BY 4.0, candidates and
+designs CC0. Published as produced, with no embargo, per the project's openness decision.
+
+One inconsistency, left deliberately: both campaign definitions record `license_code: MIT`,
+because that was the intent when they were registered. Those files are hashed into their
+campaign ids, so editing them would invalidate the published records. `LICENSE` is
+authoritative; the next campaign definition should say Apache-2.0.
