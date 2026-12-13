@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import dock, pannet, peptide, publish, receptor, validate, verify
+from . import dock, footprint, pannet, peptide, publish, receptor, validate, verify
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -234,6 +234,62 @@ def cmd_status(args) -> int:
     return 0
 
 
+def _print_checks(report: dict) -> None:
+    print(f"campaign:    {report['campaign_id']}")
+    print(f"verdict:     {report['verdict']}\n")
+    for name, ch in report["checks"].items():
+        mark = "pass" if ch["pass"] else "FAIL"
+        print(f"  [{mark}] {name:28s} {ch['value']:>10}  limit {ch['limit']:>8}")
+        print(f"         {ch['what']}")
+
+
+def cmd_footprint(args) -> int:
+    """Track B campaign 1: the surface the T cell reads."""
+    spec = Path(args.campaign) / "campaign.yaml"
+    report = footprint.run(spec, force=args.force)
+    _print_checks(report)
+    cf = report["consensus_footprint"]
+    print(f"\nconsensus footprint: {cf['residue_count']} residues, "
+          f"{cf['free_sasa_A2']} A^2 free surface")
+    print(f"  per chain: {cf['per_chain_counts']}")
+    print(f"  peptide:   {', '.join(cf['peptide_residues']) or 'none'}")
+    print(f"\nreproducibility (same receptor, two crystal copies): "
+          f"{report['reproducibility_jaccard']}")
+    print(f"overlap between distinct receptors: {report['mean_pairwise_jaccard']}  "
+          f"{report['pairwise_jaccard_distinct_tcrs']}")
+    print(f"null model: {report['null_model']}")
+    return 0 if report["verdict"] == "PASS" else 1
+
+
+def cmd_objective(args) -> int:
+    """Track B campaign 2: is the objective fit to rank designs?"""
+    spec = Path(args.campaign) / "campaign.yaml"
+    report = footprint.run_objective(spec)
+    _print_checks(report)
+    print(f"\n{'interface':<13}{'receptor':<9}{'coverage':>10}{'buried':>9}"
+          f"{'specificity':>13}")
+    for o in report["observed"]:
+        print(f"  {o['id']:<11}{o['tcr']:<9}{o['coverage_A2']:>10.1f}"
+              f"{o['total_buried_A2']:>9.1f}{o['specificity']:>13.3f}")
+    n = report["null"]
+    print(f"\n{n['poses']} random poses of the same receptors at the same site:")
+    print(f"  coverage A^2  {n['coverage_A2']}")
+    print(f"  specificity   {n['specificity']}")
+    print(f"  correlation with size: coverage {n['r_coverage_vs_atoms']}, "
+          f"specificity {n['r_specificity_vs_atoms']}")
+    print(f"\nshortlist thresholds a design must clear: "
+          f"{report['shortlist_thresholds']}")
+    return 0 if report["verdict"] == "PASS" else 1
+
+
+def cmd_cover_score(args) -> int:
+    """Score one designed protein against the published footprint."""
+    out = footprint.score_design(args.target, args.design, args.footprint)
+    for k, v in out.items():
+        print(f"  {k:36s} {v}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dq8screen", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -256,22 +312,35 @@ def main(argv: list[str] | None = None) -> int:
          "held-out-allele test of the peptide-competition model"),
         ("pannet", cmd_pannet,
          "held-out-allele test of the pan-allele network"),
+        ("footprint", cmd_footprint,
+         "track B: the surface diabetogenic T cell receptors share on DQ8"),
+        ("objective", cmd_objective,
+         "track B: calibrate the covering objective against random poses"),
+        ("cover-score", cmd_cover_score,
+         "track B: score one designed protein against the published footprint"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:
         sp = sub.add_parser(name, help=help_text)
         sp.set_defaults(func=fn)
-        if name in ("register", "lock-controls"):
+        if name in ("register", "lock-controls", "footprint"):
             sp.add_argument("--force", action="store_true",
                             help="overwrite an existing record")
         if name == "run":
             sp.add_argument("--unit", type=int, default=None,
                             help="unit index; omit to run every unit")
+        if name == "cover-score":
+            sp.add_argument("--target", required=True,
+                            help="the complex the footprint was published in")
+            sp.add_argument("--design", required=True,
+                            help="the designed protein, placed on the target")
+            sp.add_argument("--footprint", required=True,
+                            help="consensus_footprint.json from the footprint campaign")
 
     args = p.parse_args(argv)
     try:
         return args.func(args)
-    except CampaignError as exc:
+    except (CampaignError, footprint.FootprintError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

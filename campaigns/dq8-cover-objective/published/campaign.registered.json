@@ -1,0 +1,112 @@
+{
+  "campaign_id": "dq8-cover-objective-3eca1dfe9e85",
+  "definition": {
+    "inherits": {
+      "footprint_campaign": "campaigns/dq8-tcr-footprint",
+      "footprint_campaign_id": "dq8-tcr-footprint-74695f935a19",
+      "footprint_file": "campaigns/dq8-tcr-footprint/published/consensus_footprint.json",
+      "note": "The footprint is taken as published by that campaign and is not recomputed or re-tuned here. Its campaign id is pinned so that a changed footprint makes this a different campaign.\n"
+    },
+    "interfaces": [
+      {
+        "alpha_chain": "A",
+        "beta_chain": "B",
+        "distinct_tcr": "T1D3",
+        "id": "6DFX-copy1",
+        "pdb_id": "6DFX",
+        "tcr": "T1D3",
+        "tcr_chains": [
+          "G",
+          "H"
+        ]
+      },
+      {
+        "alpha_chain": "D",
+        "beta_chain": "E",
+        "distinct_tcr": "T1D3",
+        "id": "6DFX-copy2",
+        "pdb_id": "6DFX",
+        "tcr": "T1D3",
+        "tcr_chains": [
+          "I",
+          "J"
+        ]
+      },
+      {
+        "alpha_chain": "A",
+        "beta_chain": "B",
+        "distinct_tcr": "A1.9",
+        "id": "6XCO",
+        "pdb_id": "6XCO",
+        "tcr": "A1.9",
+        "tcr_chains": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "alpha_chain": "A",
+        "beta_chain": "C",
+        "distinct_tcr": "A2.13",
+        "id": "6XCP",
+        "pdb_id": "6XCP",
+        "tcr": "A2.13",
+        "tcr_chains": [
+          "D",
+          "E"
+        ]
+      }
+    ],
+    "method": {
+      "clash_distance_A": 2.2,
+      "contact_cutoff_A": 4.5,
+      "max_clashes_allowed": 0,
+      "probe_radius_A": 1.4,
+      "sasa_points_per_atom": 256,
+      "touch_distance_A": 3.2
+    },
+    "name": "dq8-cover-objective",
+    "null_model": {
+      "description": "Rotate each observed receptor uniformly at random about its own centroid, then slide it in along the complex-to-footprint normal until its closest approach to the complex equals touch_distance_A. Poses that cannot be placed without clashes are discarded and redrawn, so the null is a set of physically placeable poses of the real protein at the real site.\n",
+      "max_attempts_per_pose": 40,
+      "poses_per_interface": 250,
+      "seed": 42
+    },
+    "pass_criteria": {
+      "S1_min_coverage_separation": 0.95,
+      "S2_min_specificity_separation": 0.95,
+      "S3_min_observed_specificity": 0.9,
+      "S4_max_null_median_coverage_fraction": 0.6
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "no_medical_claims": true,
+      "publish_negatives": true
+    },
+    "question": "Does the coverage-and-specificity objective distinguish a real T cell receptor bound to HLA-DQ8-insulin from the same receptor placed on the same site at a random orientation, well enough to rank designed proteins?\n",
+    "reference": {
+      "alpha_chain": "A",
+      "beta_chain": "B",
+      "groove_domains": {
+        "alpha1": [
+          1,
+          84
+        ],
+        "beta1": [
+          1,
+          95
+        ]
+      },
+      "pdb_id": "1JK8",
+      "peptide_chain": "C"
+    },
+    "reports": [
+      "coverage and specificity for each observed receptor, in A^2 and as a fraction",
+      "the same for the random-pose null, with quantiles",
+      "the shortlist thresholds a designed protein must clear, derived from these",
+      "correlation of coverage and of specificity with the placed protein's size"
+    ]
+  },
+  "definition_sha256": "3eca1dfe9e854812104ba2fd71ff46089920d4c6d833e1e448bde15018f02e13"
+}

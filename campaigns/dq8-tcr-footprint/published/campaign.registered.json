@@ -1,0 +1,125 @@
+{
+  "campaign_id": "dq8-tcr-footprint-74695f935a19",
+  "definition": {
+    "controls": {
+      "null_model": {
+        "description": "Each receptor's DQ8 contact set is replaced by a contiguous patch of the same residue count, grown by nearest-CA from a random solvent-exposed seed residue on the groove face of 1JK8, and the mean pairwise Jaccard is recomputed. This asks whether the receptors agree more than any three same-sized patches on this surface would.\n",
+        "draws": 1000,
+        "min_seed_sasa_A2": 10.0,
+        "seed": 42
+      },
+      "occlusion_calibration": {
+        "description": "The real TCR, left in its crystallographic pose after superposition, must bury most of the consensus footprint. A metric that does not score the very thing being mimicked as covering the surface cannot score a design.\n"
+      },
+      "reproducibility": {
+        "pair": [
+          "6DFX-copy1",
+          "6DFX-copy2"
+        ]
+      }
+    },
+    "interfaces": [
+      {
+        "alpha_chain": "A",
+        "beta_chain": "B",
+        "distinct_tcr": "T1D3",
+        "id": "6DFX-copy1",
+        "pdb_id": "6DFX",
+        "peptide": "insulin B:9-23 mimotope p8E9E",
+        "tcr": "T1D3",
+        "tcr_chains": [
+          "G",
+          "H"
+        ]
+      },
+      {
+        "alpha_chain": "D",
+        "beta_chain": "E",
+        "distinct_tcr": "T1D3",
+        "id": "6DFX-copy2",
+        "pdb_id": "6DFX",
+        "peptide": "insulin B:9-23 mimotope p8E9E",
+        "tcr": "T1D3",
+        "tcr_chains": [
+          "I",
+          "J"
+        ]
+      },
+      {
+        "alpha_chain": "A",
+        "beta_chain": "B",
+        "distinct_tcr": "A1.9",
+        "id": "6XCO",
+        "pdb_id": "6XCO",
+        "peptide": "hybrid insulin peptide",
+        "tcr": "A1.9",
+        "tcr_chains": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "alpha_chain": "A",
+        "beta_chain": "C",
+        "distinct_tcr": "A2.13",
+        "id": "6XCP",
+        "pdb_id": "6XCP",
+        "peptide": "hybrid insulin peptide",
+        "tcr": "A2.13",
+        "tcr_chains": [
+          "D",
+          "E"
+        ]
+      }
+    ],
+    "method": {
+      "consensus_min_distinct_tcrs": 2,
+      "contact_cutoff_A": 4.5,
+      "frame": "1JK8",
+      "probe_radius_A": 1.4,
+      "sasa_points_per_atom": 256,
+      "superposition": "kabsch on groove-domain CA pairs that align AND are identical"
+    },
+    "name": "dq8-tcr-footprint",
+    "pass_criteria": {
+      "C1_null_percentile": 95,
+      "C2_min_tcr_occlusion_of_consensus": 0.7,
+      "P1_max_superposition_rmsd_A": 2.0,
+      "P2_min_reproducibility_jaccard": 0.7,
+      "P3_min_mean_pairwise_jaccard_distinct_tcrs": 0.5,
+      "P4_min_consensus_footprint_sasa_A2": 400.0,
+      "P5_min_consensus_peptide_residues": 2
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "no_medical_claims": true,
+      "publish_negatives": true
+    },
+    "question": "Do the T cell receptors that recognise insulin-derived peptides presented by HLA-DQ8 occupy a common, contiguous surface patch large enough to be the target of a designed covering protein?\n",
+    "reference": {
+      "alpha_chain": "A",
+      "beta_chain": "B",
+      "description": "HLA-DQ8 with insulin B:9-23 (SHLVEALYLVCGERG) in the groove. The same structure this project's receptor prep was built and geometry-checked on.\n",
+      "groove_domains": {
+        "alpha1": [
+          1,
+          84
+        ],
+        "beta1": [
+          1,
+          95
+        ]
+      },
+      "pdb_id": "1JK8",
+      "peptide_chain": "C"
+    },
+    "reports": [
+      "consensus footprint as a residue list in 1JK8 numbering",
+      "per-interface footprint and buried area",
+      "the occlusion a real TCR achieves, which is the ceiling a design is read against",
+      "whether the shared patch includes the peptide or only the MHC helices"
+    ]
+  },
+  "definition_sha256": "74695f935a19967d3ffc8786ff84b261a110315545e128de75042e12db54941b"
+}

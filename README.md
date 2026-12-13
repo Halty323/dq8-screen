@@ -208,6 +208,71 @@ numbers from running it; the training data is published supplementary material a
 IEDB benchmark is a separate download. Any comparison should quote the numbers their own
 papers report.
 
+## The covering-protein track
+
+Both earlier tracks asked a ranking question against a handful of measured
+labels, and both ended up ranking by a bulk physical property instead — molecular
+size, then hydrophobicity. This track asks a geometric question instead, so there
+is no aggregate label for a bulk property to stand in for.
+
+The idea is the mirror image of a published result: a de novo mini-binder that
+grips a peptide-HLA complex at 9.5 nM in order to *redirect* a T cell to it
+([Science, July 2025](https://doi.org/10.1126/science.adv3813)). Type 1 diabetes
+wants the opposite — a protein that *covers* the complex so an autoreactive T
+cell cannot read it.
+
+Two campaigns, both numpy-only, both pre-registered, both reporting a FAIL:
+
+**[`dq8-tcr-footprint/FOOTPRINT.md`](campaigns/dq8-tcr-footprint/FOOTPRINT.md)** —
+is "the surface a T cell reads" even one patch? Three diabetogenic T cell
+receptors crystallised on DQ8 with insulin-derived peptides (6DFX, 6XCO, 6XCP)
+were superposed onto 1JK8 and their contacts taken in one frame. They converge:
+mean pairwise overlap 0.747, against 0.574 for the 95th percentile of same-sized
+random contiguous patches, with two crystal copies of one receptor agreeing
+exactly. The consensus footprint is 27 residues and 1,853 Å², and nine of those
+residues are the insulin peptide itself rather than the MHC helices — which is
+what gives a design any chance of being selective for this complex instead of
+suppressing DQ8 presentation wholesale.
+
+Its seventh criterion failed, and usefully: it asked a real receptor to bury 70%
+of the footprint's area, and all four bury 47-48%. Not biology — the receptors
+bury 902 Å², an ordinary interface. The denominator was wrong, because a residue
+joins a 4.5 Å contact set with one atom while the rest of its surface faces away.
+The control existed to catch an unreachable target before designs were scored
+against it.
+
+**[`dq8-cover-objective/OBJECTIVE.md`](campaigns/dq8-cover-objective/OBJECTIVE.md)** —
+the corrected objective, calibrated against that measurement rather than guessed
+again, and tested before use. A design is scored on **coverage** (Å² of the
+footprint it buries) and **specificity** (the fraction of all area it buries that
+lands on the footprint). Coverage alone would reward being large, which is this
+project's recurring failure mode; specificity can only fall when a candidate
+buries area elsewhere, so the pair cannot be won by size.
+
+Tested against 1,000 poses of the *same* receptors, randomly rotated and slid in
+until they just touch the same site — same size, same shape, same composition,
+only the orientation removed. Coverage separates perfectly: not one random pose
+reaches the weakest real receptor, and the median reaches 5% of it. Specificity
+does not separate (0.836 against a declared 0.95) because it is a ratio and a
+grazing pose buries 4 Å² that may all happen to be on-footprint. That is a real
+defect in the criterion, reported as a failure rather than patched.
+
+Thresholds a design must clear, from the weakest observed receptor: coverage
+≥ 867.7 Å², specificity ≥ 0.973, zero clashes under 2.2 Å.
+
+```
+dq8screen -c campaigns/dq8-tcr-footprint footprint
+dq8screen -c campaigns/dq8-cover-objective objective
+dq8screen cover-score --target ... --design ... --footprint ...
+```
+
+**What this track still needs, and cannot do here.** The objective judges a
+*placed* protein; it neither generates one nor predicts whether a designed
+sequence folds into the shape it was designed for. That needs a generative step
+(RFdiffusion3) and an independent forward fold, on a GPU. The official weights
+for RFdiffusion3, ProteinMPNN and SolubleMPNN are all served from
+`files.ipd.uw.edu`.
+
 ## Design notes
 
 **The campaign definition is the pre-registration.** `campaign.yaml` is hashed to produce
@@ -251,8 +316,14 @@ src/dq8screen/
   dock.py       run one work unit
   verify.py     controls and replicate agreement
   publish.py    the public record
+  structure.py  PDB parsing, sequence alignment, Kabsch, Shrake-Rupley SASA
+  footprint.py  the covering track: TCR footprint, objective, random-pose null
   cli.py        the commands above
 ```
+
+`structure.py` and `footprint.py` are numpy-only by design and import nothing
+else from this package. A volunteer client that only scores covering designs
+needs neither rdkit nor meeko nor a licence, and gets bit-identical numbers.
 
 ## Licences
 

@@ -1,0 +1,118 @@
+{
+  "campaign_id": "dq8-cover-objective-3eca1dfe9e85",
+  "definition_sha256": "3eca1dfe9e854812104ba2fd71ff46089920d4c6d833e1e448bde15018f02e13",
+  "question": "Does the coverage-and-specificity objective distinguish a real T cell receptor bound to HLA-DQ8-insulin from the same receptor placed on the same site at a random orientation, well enough to rank designed proteins?\n",
+  "verdict": "FAIL",
+  "checks": {
+    "S1_coverage_separates": {
+      "value": 1.0,
+      "limit": 0.95,
+      "pass": true,
+      "what": "random poses scoring below every real receptor on coverage"
+    },
+    "S2_specificity_separates": {
+      "value": 0.836,
+      "limit": 0.95,
+      "pass": false,
+      "what": "random poses scoring below every real receptor on specificity"
+    },
+    "S3_observed_specificity": {
+      "value": 0.9731,
+      "limit": 0.9,
+      "pass": true,
+      "what": "every real receptor buries its area on the footprint"
+    },
+    "S4_null_not_already_there": {
+      "value": 0.0493,
+      "limit": 0.6,
+      "pass": true,
+      "what": "median random pose does not already achieve most of the coverage"
+    }
+  },
+  "footprint": {
+    "campaign_id": "dq8-tcr-footprint-74695f935a19",
+    "residues": 27,
+    "free_sasa_A2": 1852.6
+  },
+  "observed": [
+    {
+      "coverage_A2": 878.7,
+      "coverage_fraction_of_footprint": 0.4743,
+      "total_buried_A2": 902.5,
+      "specificity": 0.9737,
+      "off_footprint_buried_A2": 23.7,
+      "candidate_residues": 431,
+      "candidate_atoms": 3391,
+      "hard_clashes": 4,
+      "id": "6DFX-copy1",
+      "tcr": "T1D3",
+      "rmsd_A": 0.542,
+      "pose": "crystallographic"
+    },
+    {
+      "coverage_A2": 874.2,
+      "coverage_fraction_of_footprint": 0.4719,
+      "total_buried_A2": 898.3,
+      "specificity": 0.9731,
+      "off_footprint_buried_A2": 24.2,
+      "candidate_residues": 425,
+      "candidate_atoms": 3338,
+      "hard_clashes": 5,
+      "id": "6DFX-copy2",
+      "tcr": "T1D3",
+      "rmsd_A": 0.545,
+      "pose": "crystallographic"
+    },
+    {
+      "coverage_A2": 893.2,
+      "coverage_fraction_of_footprint": 0.4821,
+      "total_buried_A2": 909.6,
+      "specificity": 0.9819,
+      "off_footprint_buried_A2": 16.5,
+      "candidate_residues": 425,
+      "candidate_atoms": 3285,
+      "hard_clashes": 33,
+      "id": "6XCO",
+      "tcr": "A1.9",
+      "rmsd_A": 0.56,
+      "pose": "crystallographic"
+    },
+    {
+      "coverage_A2": 867.7,
+      "coverage_fraction_of_footprint": 0.4683,
+      "total_buried_A2": 890.2,
+      "specificity": 0.9746,
+      "off_footprint_buried_A2": 22.6,
+      "candidate_residues": 427,
+      "candidate_atoms": 3260,
+      "hard_clashes": 5,
+      "id": "6XCP",
+      "tcr": "A2.13",
+      "rmsd_A": 0.558,
+      "pose": "crystallographic"
+    }
+  ],
+  "null": {
+    "poses": 1000,
+    "coverage_A2": {
+      "p5": 3.775,
+      "median": 43.35,
+      "p95": 143.135,
+      "p99": 226.07
+    },
+    "specificity": {
+      "p5": 0.0888,
+      "median": 0.6796,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "r_coverage_vs_atoms": -0.0083,
+    "r_specificity_vs_atoms": 0.0124
+  },
+  "shortlist_thresholds": {
+    "coverage_A2_min": 867.7,
+    "specificity_min": 0.973,
+    "hard_clashes_max": 0,
+    "basis": "the weakest of the four observed receptors, so a design has to do at least what a real one does"
+  }
+}

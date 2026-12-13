@@ -1,0 +1,8 @@
+{
+  "campaign_id": "dq8-cover-objective-3eca1dfe9e85",
+  "footprint_file": "campaigns/dq8-tcr-footprint/published/consensus_footprint.json",
+  "coverage_A2_min": 867.7,
+  "specificity_min": 0.973,
+  "hard_clashes_max": 0,
+  "basis": "the weakest of the four observed receptors, so a design has to do at least what a real one does"
+}
