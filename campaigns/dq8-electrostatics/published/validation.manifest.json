@@ -1,0 +1,335 @@
+{
+  "caveat": "One compound with measured binding and three measured inactives cannot establish enrichment. This is a falsification test: a pocket that fails here is not worth screening, but passing does not prove the method works.",
+  "definition_sha256": "cdf65a64e445670f96ed0b048254b08e18fd446ec84b493ea778d7e53b7f3ff4",
+  "pocket_centres": {
+    "P6": [
+      26.006,
+      2.854,
+      3.745
+    ]
+  },
+  "pockets_passing": [],
+  "pose_check": {
+    "all_satisfied": false,
+    "contacts": [
+      {
+        "atoms": [
+          "OD1",
+          "ND2"
+        ],
+        "max_distance_A": 3.5,
+        "observed_distance_A": 3.3,
+        "residue": "A:62",
+        "residue_name": "ASN",
+        "satisfied": true
+      },
+      {
+        "atoms": [
+          "OH"
+        ],
+        "max_distance_A": 3.5,
+        "observed_distance_A": 7.92,
+        "residue": "B:30",
+        "residue_name": "TYR",
+        "satisfied": false
+      }
+    ],
+    "ligand": "methyldopa",
+    "pocket": "P6",
+    "source": "Ostrov et al., JCI 2018, Figure 3G"
+  },
+  "recommendation": "No pocket separates the active from its measured inactives. Do not run a large screen with this scoring function; change the method, not the library.",
+  "register_corroboration": {
+    "distance_to_each_pocket_A": {
+      "P6": 1.43
+    },
+    "expected_pocket": "P6",
+    "midpoint": [
+      26.486,
+      1.726,
+      4.491
+    ],
+    "nearest_pocket": "P6",
+    "passed": true,
+    "residues": [
+      "A:62",
+      "B:30"
+    ],
+    "source": "Ostrov et al., JCI 2018, Figure 3G"
+  },
+  "run_utc": "2026-12-13T15:35:43+00:00",
+  "scoring_functions": [
+    "smina:ad4_scoring",
+    "smina:vina",
+    "smina:vinardo",
+    "vina:vina"
+  ],
+  "structure_sha256": "15ef365cfd53b02c1e91498b449fbdb684ab2ebc19bb72430eddeddd251820d7",
+  "validation_id": "dq8-electrostatics-cdf65a64e445",
+  "verdicts": {
+    "P6/smina:ad4_scoring": {
+      "active": "methyldopa-ethyl-ester",
+      "active_beats_all_labelled_inactives": true,
+      "active_in_top_fraction_of_decoys": true,
+      "active_rank_overall": 6,
+      "active_score": -26.9,
+      "actives_scored": {
+        "methyldopa": -24.3,
+        "methyldopa-ethyl-ester": -26.9,
+        "tatd": -20.2
+      },
+      "charge_correlation_limit": 0.5,
+      "charge_correlation_within_limit": true,
+      "checks": {
+        "active_beats_all_labelled_inactives": true,
+        "active_in_top_fraction_of_decoys": true,
+        "charge_correlation_within_limit": true,
+        "chemotype_in_top_fraction": false,
+        "every_active_beats_every_labelled_inactive": false,
+        "size_correlation_within_limit": false
+      },
+      "chemotype": {
+        "best_rank": 3,
+        "chemotype": "aza-cage",
+        "max_median_rank_fraction": 0.5,
+        "median_rank_fraction": 0.68,
+        "members_scored": 13,
+        "n_scored": 51,
+        "ranks": [
+          3,
+          10,
+          24,
+          26,
+          31,
+          33,
+          35,
+          36,
+          39,
+          40,
+          43,
+          45,
+          50
+        ]
+      },
+      "chemotype_in_top_fraction": false,
+      "confounders": {
+        "score_vs_formal_charge_r": 0.133,
+        "score_vs_heavy_atoms_r": -0.751
+      },
+      "decoy_fraction_above_active": 0.167,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 2,
+      "decoys_total": 12,
+      "every_active_beats_every_labelled_inactive": false,
+      "labelled_inactives": {
+        "3-o-methyl-methyldopa": 4.0,
+        "alpha-methyl-phenylalanine": 3.3,
+        "alpha-methyl-tyrosine": 2.2,
+        "alpha-methylnorepinephrine": 4.3
+      },
+      "n_scored": 51,
+      "passed": false,
+      "size_correlation_limit": 0.5,
+      "size_correlation_within_limit": false,
+      "worst_active_vs_best_inactive_kcal": 4.5
+    },
+    "P6/smina:vina": {
+      "active": "methyldopa",
+      "active_beats_all_labelled_inactives": false,
+      "active_in_top_fraction_of_decoys": true,
+      "active_rank_overall": 10,
+      "active_score": -6.4,
+      "actives_scored": {
+        "methyldopa": -6.4,
+        "methyldopa-ethyl-ester": -6.2,
+        "tatd": -4.0
+      },
+      "charge_correlation_limit": 0.5,
+      "charge_correlation_within_limit": true,
+      "checks": {
+        "active_beats_all_labelled_inactives": false,
+        "active_in_top_fraction_of_decoys": true,
+        "charge_correlation_within_limit": true,
+        "chemotype_in_top_fraction": false,
+        "every_active_beats_every_labelled_inactive": false,
+        "size_correlation_within_limit": false
+      },
+      "chemotype": {
+        "best_rank": 13,
+        "chemotype": "aza-cage",
+        "max_median_rank_fraction": 0.5,
+        "median_rank_fraction": 0.84,
+        "members_scored": 13,
+        "n_scored": 51,
+        "ranks": [
+          13,
+          22,
+          30,
+          38,
+          39,
+          41,
+          43,
+          44,
+          45,
+          46,
+          48,
+          50,
+          51
+        ]
+      },
+      "chemotype_in_top_fraction": false,
+      "confounders": {
+        "score_vs_formal_charge_r": 0.443,
+        "score_vs_heavy_atoms_r": -0.698
+      },
+      "decoy_fraction_above_active": 0.25,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 3,
+      "decoys_total": 12,
+      "every_active_beats_every_labelled_inactive": false,
+      "labelled_inactives": {
+        "3-o-methyl-methyldopa": 0.0,
+        "alpha-methyl-phenylalanine": 0.5,
+        "alpha-methyl-tyrosine": 0.3,
+        "alpha-methylnorepinephrine": 0.5
+      },
+      "n_scored": 51,
+      "passed": false,
+      "size_correlation_limit": 0.5,
+      "size_correlation_within_limit": false,
+      "worst_active_vs_best_inactive_kcal": 2.4
+    },
+    "P6/smina:vinardo": {
+      "active": "methyldopa-ethyl-ester",
+      "active_beats_all_labelled_inactives": true,
+      "active_in_top_fraction_of_decoys": true,
+      "active_rank_overall": 4,
+      "active_score": -7.1,
+      "actives_scored": {
+        "methyldopa": -6.5,
+        "methyldopa-ethyl-ester": -7.1,
+        "tatd": -2.2
+      },
+      "charge_correlation_limit": 0.5,
+      "charge_correlation_within_limit": false,
+      "checks": {
+        "active_beats_all_labelled_inactives": true,
+        "active_in_top_fraction_of_decoys": true,
+        "charge_correlation_within_limit": false,
+        "chemotype_in_top_fraction": false,
+        "every_active_beats_every_labelled_inactive": false,
+        "size_correlation_within_limit": true
+      },
+      "chemotype": {
+        "best_rank": 23,
+        "chemotype": "aza-cage",
+        "max_median_rank_fraction": 0.5,
+        "median_rank_fraction": 0.84,
+        "members_scored": 13,
+        "n_scored": 51,
+        "ranks": [
+          23,
+          31,
+          36,
+          38,
+          39,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          50,
+          51
+        ]
+      },
+      "chemotype_in_top_fraction": false,
+      "confounders": {
+        "score_vs_formal_charge_r": 0.501,
+        "score_vs_heavy_atoms_r": -0.418
+      },
+      "decoy_fraction_above_active": 0.167,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 2,
+      "decoys_total": 12,
+      "every_active_beats_every_labelled_inactive": false,
+      "labelled_inactives": {
+        "3-o-methyl-methyldopa": 0.5,
+        "alpha-methyl-phenylalanine": 1.4,
+        "alpha-methyl-tyrosine": 1.1,
+        "alpha-methylnorepinephrine": 1.1
+      },
+      "n_scored": 51,
+      "passed": false,
+      "size_correlation_limit": 0.5,
+      "size_correlation_within_limit": true,
+      "worst_active_vs_best_inactive_kcal": 4.4
+    },
+    "P6/vina:vina": {
+      "active": "methyldopa-ethyl-ester",
+      "active_beats_all_labelled_inactives": false,
+      "active_in_top_fraction_of_decoys": false,
+      "active_rank_overall": 17,
+      "active_score": -5.872,
+      "actives_scored": {
+        "methyldopa": -5.811,
+        "methyldopa-ethyl-ester": -5.872,
+        "tatd": -4.002
+      },
+      "charge_correlation_limit": 0.5,
+      "charge_correlation_within_limit": true,
+      "checks": {
+        "active_beats_all_labelled_inactives": false,
+        "active_in_top_fraction_of_decoys": false,
+        "charge_correlation_within_limit": true,
+        "chemotype_in_top_fraction": false,
+        "every_active_beats_every_labelled_inactive": false,
+        "size_correlation_within_limit": false
+      },
+      "chemotype": {
+        "best_rank": 9,
+        "chemotype": "aza-cage",
+        "max_median_rank_fraction": 0.5,
+        "median_rank_fraction": 0.804,
+        "members_scored": 13,
+        "n_scored": 52,
+        "ranks": [
+          9,
+          13,
+          27,
+          37,
+          38,
+          41,
+          42,
+          43,
+          44,
+          46,
+          49,
+          50,
+          51
+        ]
+      },
+      "chemotype_in_top_fraction": false,
+      "confounders": {
+        "score_vs_formal_charge_r": 0.36,
+        "score_vs_heavy_atoms_r": -0.709
+      },
+      "decoy_fraction_above_active": 0.333,
+      "decoy_fraction_limit": 0.25,
+      "decoys_scoring_better_than_active": 4,
+      "decoys_total": 12,
+      "every_active_beats_every_labelled_inactive": false,
+      "labelled_inactives": {
+        "3-o-methyl-methyldopa": -0.071,
+        "alpha-methyl-phenylalanine": 0.254,
+        "alpha-methyl-tyrosine": 0.234,
+        "alpha-methylnorepinephrine": 0.568
+      },
+      "n_scored": 52,
+      "passed": false,
+      "size_correlation_limit": 0.5,
+      "size_correlation_within_limit": false,
+      "worst_active_vs_best_inactive_kcal": 1.941
+    }
+  }
+}

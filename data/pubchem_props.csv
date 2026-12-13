@@ -1,0 +1,179 @@
+"CID","Title","SMILES","MolecularFormula","MolecularWeight","HeavyAtomCount","XLogP","TPSA","HBondDonorCount","HBondAcceptorCount","RotatableBondCount","Charge"
+191,"2-(6-Aminopurin-9-yl)-5-(hydroxymethyl)oxolane-3,4-diol","C1=NC(=C2C(=N1)N(C=N2)C3C(C(C(O3)CO)O)O)N","C10H13N5O4",267.24,19,-1.100,140.0,4,8,2,0
+370,"Gallic Acid","C1=C(C=C(C(=C1O)O)O)C(=O)O","C7H6O5",170.12,12,0.700,98.0,4,5,1,0
+738,"DL-Glutamine","C(CC(=O)N)C(C(=O)O)N","C5H10N2O3",146.14,10,-3.100,106.0,3,4,4,0
+754,"Glyceryl 1-phosphate","C(C(COP(=O)(O)O)O)O","C3H9O6P",172.07,10,-2.9,107.0,4,6,4,0
+836,"DL-Dopa","C1=CC(=C(C=C1CC(C(=O)O)N)O)O","C9H11NO4",197.19,14,-2.700,104.0,4,5,3,0
+865,"Diaminopimelic Acid","C(CC(C(=O)O)N)CC(C(=O)O)N","C7H14N2O4",190.20,13,-5.9,127.0,4,6,6,0
+909,"n-Formimidoyl-glutamic acid","C(CC(=O)O)C(C(=O)O)N=CN","C6H10N2O4",174.15,12,-1.1,113.0,3,5,5,0
+1016,"DL-threonine dihydrogen phosphate","CC(C(C(=O)O)N)OP(=O)(O)O","C4H10NO6P",199.10,12,-4.700,130.0,4,7,4,0
+1805,"4-Amino-1-pentofuranosyl-1,3,5-triazin-2(1H)-one","C1=NC(=NC(=O)N1C2C(C(C(O2)CO)O)O)N","C8H12N4O5",244.20,17,-2.200,141.0,4,5,2,0
+2717,"Chlormezanone","CN1C(S(=O)(=O)CCC1=O)C2=CC=C(C=C2)Cl","C11H12ClNO3S",273.74,17,1.1,62.8,0,3,1,0
+2720,"Chlorothiazide","C1=C2C(=CC(=C1Cl)S(=O)(=O)N)S(=O)(=O)N=CN2","C7H6ClN3O4S2",295.7,17,-0.200,135.0,2,6,1,0
+2762,"Cinoxacin","CCN1C2=CC3=C(C=C2C(=O)C(=N1)C(=O)O)OCO3","C12H10N2O5",262.22,19,2.1,88.4,1,7,2,0
+2795,"Chlophedianol","CN(C)CCC(C1=CC=CC=C1)(C2=CC=CC=C2Cl)O","C17H20ClNO",289.8,20,3.6,23.5,1,2,5,0
+3009,"Eflornithine","C(CC(C(F)F)(C(=O)O)N)CN","C6H12F2N2O2",182.17,12,-2.9,89.3,3,6,5,0
+3019,"Diazoxide","CC1=NS(=O)(=O)C2=C(N1)C=CC(=C2)Cl","C8H7ClN2O2S",230.67,14,1.200,66.9,1,3,0,0
+3363,"5-Fluoro-2'-deoxyuridine","C1C(C(OC1N2C=C(C(=O)NC2=O)F)CO)O","C9H11FN2O5",246.19,17,-1.200,99.1,3,6,2,0
+3647,"Hydroflumethiazide","C1NC2=C(C=C(C(=C2)C(F)(F)F)S(=O)(=O)N)S(=O)(=O)N1","C8H8F3N3O4S2",331.3,20,0.400,135.0,3,10,1,0
+3728,"5,7-Diiodo-8-hydroxyquinoline","C1=CC2=C(C(=C(C=C2I)I)O)N=C1","C9H5I2NO",396.95,13,3.1,33.1,1,2,0,0
+3857,"2-Amino-3-phosphonopropionic acid","C(C(C(=O)O)N)P(=O)(O)O","C3H8NO5P",169.07,10,-5.2,121.0,4,6,3,0
+3862,"alpha-Amino-3-hydroxy-4-oxo-1(4H)-pyridinepropanoic acid","C1=CN(C=C(C1=O)O)CC(C(=O)O)N","C8H10N2O4",198.18,14,-3.5,104.0,3,6,3,0
+3877,"Mls003373964","C1C(OC(S1)CO)N2C=CC(=NC2=O)N","C8H11N3O3S",229.26,15,-0.900,113.0,2,4,2,0
+4060,"Mephenytoin","CCC1(C(=O)N(C(=O)N1)C)C2=CC=CC=C2","C12H14N2O2",218.25,16,1.5,49.4,1,2,2,0
+4138,"Alpha-methyldopa","CC(CC1=CC(=C(C=C1)O)O)(C(=O)O)N","C10H13NO4",211.21,15,-1.9,104.0,4,5,3,0
+4628,"Oxolinic Acid","CCN1C=C(C(=O)C2=CC3=C(C=C21)OCO3)C(=O)O","C13H11NO5",261.23,19,-0.200,76.1,1,6,2,0
+4786,"(1S,2R)-(+)-Norephedrine","CC(C(C1=CC=CC=C1)O)N","C9H13NO",151.21,11,0.800,46.3,2,2,2,0
+4837,"Piperazine","C1CNCCN1","C4H10N2",86.14,6,-1.500,24.1,2,2,0,0
+5064,"1-Pentofuranosyl-1H-1,2,4-triazole-3-carboxamide","C1=NC(=NN1C2C(C(C(O2)CO)O)O)C(=O)N","C8H12N4O5",244.20,17,-1.800,144.0,4,7,3,0
+5560,"Trichlormethiazide","C1=C2C(=CC(=C1Cl)S(=O)(=O)N)S(=O)(=O)NC(N2)C(Cl)Cl","C8H8Cl3N3O4S2",380.7,20,0.600,135.0,3,7,2,0
+5726,"1-[(2R,4R,5S)-4-Azido-5-(hydroxymethyl)oxolan-2-YL]-5-methyl-pyrimidine-2,4-dione","CC1=CN(C(=O)NC1=O)C2CC(C(O2)CO)N=[N+]=[N-]","C10H13N5O4",267.24,19,0.000,93.2,2,6,3,0
+5909,"Pilocarpine Hydrochloride","CC[C@H]1[C@H](COC1=O)CC2=CN=CN2C.Cl","C11H17ClN2O2",244.72,16,"",44.1,1,3,3,0
+7126,"o-Anisidyl-N-methanesulfonic acid","COC1=CC=CC=C1NCS(=O)(=O)O","C8H11NO4S",217.24,14,1.200,84.0,2,5,4,0
+9048,"Cycloguanil hydrochloride","CC1(N=C(N=C(N1C2=CC=C(C=C2)Cl)N)N)C.Cl","C11H15Cl2N5",288.17,18,"",80.0,3,1,1,0
+9304,"Diodone acid","C1=C(C(=O)C(=CN1CC(=O)O)I)I","C7H5I2NO3",404.93,13,1.2,57.6,1,4,2,0
+9363,"Ethamivan","CCN(CC)C(=O)C1=CC(=C(C=C1)O)OC","C12H17NO3",223.27,16,2.100,49.8,1,3,4,0
+9444,"Azacytidine","C1=NC(=NC(=O)N1[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)N","C8H12N4O5",244.20,17,-2.200,141.0,4,5,2,0
+14308,"1,2-Dithiolane-3,5-dicarboxylic acid","C1C(SSC1C(=O)O)C(=O)O","C5H6O4S2",194.2,11,0.3,125.0,2,6,2,0
+14676,"Methdilazine Hydrochloride","CN1CCC(C1)CN2C3=CC=CC=C3SC4=CC=CC=C42.Cl","C18H21ClN2S",332.9,22,"",31.8,1,3,2,0
+15560,"1,2,3,4-Butanetetracarboxylic acid","C(C(C(CC(=O)O)C(=O)O)C(=O)O)C(=O)O","C8H10O8",234.16,16,-1.7,149.0,4,8,7,0
+20322,"Biguanide, 1-(p-nitrophenyl)-","C1=CC(=CC=C1N=C(N)N=C(N)N)[N+](=O)[O-]","C8H10N6O2",222.20,16,-0.3,149.0,3,3,2,0
+40466,"Guanidine, 1-(p-chlorophenyl)-2-nitro-","C1=CC(=CC=C1N=C(N)N[N+](=O)[O-])Cl","C7H7ClN4O2",214.61,14,1.6,96.2,2,3,2,0
+45072,"2,3-Dibromohexanedioic acid","C(CC(=O)O)C(C(C(=O)O)Br)Br","C6H8Br2O4",303.93,12,1.3,74.6,2,4,5,0
+50599,"","C1C[C@@H](O[C@@H]1CO)N2C=NC3=C2NC=NC3=O","C10H12N4O3",236.23,17,-1.200,88.7,2,4,2,0
+53598,"Acetic acid, (2,4-diiodophenoxy)-","C1=CC(=C(C=C1I)I)OCC(=O)O","C8H6I2O3",403.94,13,3.000,46.5,1,3,3,0
+57004,"Eflornithine hydrochloride anhydrous","C(CC(C(F)F)(C(=O)O)N)CN.Cl","C6H13ClF2N2O2",218.63,13,"",89.3,4,6,5,0
+59114,"1-(2-Chloroprop-2-enyl)-3,5,7-triaza-1-azoniatricyclo[3.3.1.13,7]decane","C=C(C[N+]12CN3CN(C1)CN(C3)C2)Cl","C9H16ClN4+",215.70,14,1.4,9.7,0,3,2,1
+63878,"4(3H)-Quinazolinone, 3-((((4-methyl-1-piperazinyl)methyl)amino)methyl)-, dihydrochloride","CN1CCN(CC1)CNCN2C=NC3=CC=CC=C3C2=O.Cl.Cl","C15H23Cl2N5O",360.3,23,"",51.2,3,5,4,0
+64159,"3,5,7-Triaza-1-azoniatricyclo(3.3.1.13,7)decane, 1-ethyl-, iodide (1:1)","CC[N+]12CN3CN(C1)CN(C3)C2.[I-]","C8H17IN4",296.15,13,"",9.7,0,4,1,0
+66787,"Phenoldisulfonic acid","C1=CC(=C(C=C1S(=O)(=O)O)S(=O)(=O)O)O","C6H6O7S2",254.2,15,-1.000,146.0,3,7,2,0
+68494,"Benzoic acid, 4,4'-(1-oxido-1,2-diazenediyl)bis-","C1=CC(=CC=C1C(=O)O)N=[N+](C2=CC=C(C=C2)C(=O)O)[O-]","C14H10N2O5",286.24,21,2.2,116.0,2,6,4,0
+68551,"Mianserin Hydrochloride","CN1CCN2C(C1)C3=CC=CC=C3CC4=CC=CC=C42.Cl","C18H21ClN2",300.8,21,"",6.5,1,2,0,0
+73007,"7-Methoxy-10H-pyrido(2,3-b)pyrimido(4,5-e)(1,4)thiazine-2,4-diamine","COC1=NC2=C(C=C1)NC3=NC(=NC(=C3S2)N)N","C10H10N6OS",262.29,18,1.4,137.0,3,8,1,0
+79438,"Guanidine, N-nitro-N'-(phenylmethyl)-","C1=CC=C(C=C1)CN=C(N)N[N+](=O)[O-]","C8H10N4O2",194.19,14,0.9,96.2,2,3,3,0
+80247,"1,2-Ethylenediphosphonic Acid","C(CP(=O)(O)O)P(=O)(O)O","C2H8O6P2",190.03,10,-3.4,115.0,4,6,3,0
+86889,"2,4,5,6-Tetrachloro-1,3-benzenedimethanamine","C(C1=C(C(=C(C(=C1Cl)Cl)Cl)CN)Cl)N","C8H8Cl4N2",274.0,14,2.1,52.0,2,2,2,0
+87571,"1,3,6,8-Tetraazatricyclo(6.2.1.13,6)dodecane, stereoisomer","C1CN2CN1CN3CCN(C3)C2","C8H16N4",168.24,12,0.1,13.0,0,4,0,0
+97417,"Glycylvaline","CC(C)C(C(=O)O)NC(=O)CN","C7H14N2O3",174.20,12,-2.7,92.4,3,4,4,0
+97488,"4-Mercaptobenzenesulfonic acid","C1=CC(=CC=C1S)S(=O)(=O)O","C6H6O3S2",190.2,11,0.8,63.8,2,4,1,0
+98450,"4-Amino-4-phosphonobutyric acid","C(CC(=O)O)C(N)P(=O)(O)O","C4H10NO5P",183.10,11,-4.8,121.0,4,6,4,0
+122824,"Ethopropazine Hydrochloride","CCN(CC)C(C)CN1C2=CC=CC=C2SC3=CC=CC=C31.Cl","C19H25ClN2S",348.9,23,"",31.8,1,3,5,0
+127384,"Bis(3,5-dimethyl-5-hydroxymethyl-2-oxomorpholin-3-yl)","CC1(COC(=O)C(N1)(C)C2(C(=O)OCC(N2)(C)CO)C)CO","C14H24N2O6",316.35,22,-1.700,117.0,4,8,3,0
+222105,"5-Bromo-3-cyclohexyl-2-hydroxybenzamide","C1CCC(CC1)C2=C(C(=CC(=C2)Br)C(=O)N)O","C13H16BrNO2",298.18,17,4.900,63.3,2,2,2,0
+222467,"1,2,4-Butanetricarboxylic acid","C(CC(=O)O)C(CC(=O)O)C(=O)O","C7H10O6",190.15,13,-0.900,112.0,3,6,6,0
+227247,"","COCC1=NC2=C(NC1=O)NC(=NC2=O)N","C8H9N5O3",223.19,16,-2.2,118.0,3,4,2,0
+227431,"1-(2-Pyridin-2-ylethyl)azonane","C1CCCCN(CCC1)CCC2=CC=CC=N2","C15H24N2",232.36,17,3.100,16.1,0,2,3,0
+228462,"2-[6-(Carboxymethoxy)-3-oxo-1,6-dihydropyridazin-2-yl]acetic acid","C1=CC(=O)N(NC1OCC(=O)O)CC(=O)O","C8H10N2O6",230.17,16,-3.5,116.0,3,7,5,0
+230123,"Cyclopropane-1,1,2-tricarboxylic acid","C1C(C1(C(=O)O)C(=O)O)C(=O)O","C6H6O6",174.11,12,-1.0,112.0,3,6,3,0
+230714,"2-Aminobenzene-1,3,5-trisulfonamide","C1=C(C=C(C(=C1S(=O)(=O)N)N)S(=O)(=O)N)S(=O)(=O)N","C6H10N4O6S3",330.4,19,-2.5,232.0,4,10,3,0
+230738,"2-Methyl-1,1,3-propanetricarboxylic acid","CC(CC(=O)O)C(C(=O)O)C(=O)O","C7H10O6",190.15,13,-0.2,112.0,3,6,5,0
+231285,"Capuride","CCC(C)C(CC)C(=O)NC(=O)N","C9H18N2O2",186.25,13,2.000,72.2,2,2,4,0
+237877,"Butan-2-yl dihydrogen phosphate","CCC(C)OP(=O)(O)O","C4H11O4P",154.10,9,-0.2,66.8,2,4,3,0
+240618,"[4-Hydroxy-3-(methoxycarbonyl)phenyl](oxo)acetic acid","COC(=O)C1=C(C=CC(=C1)C(=O)C(=O)O)O","C10H8O6",224.17,16,1.700,101.0,2,6,4,0
+242438,"1,4-Butanedisulfinic acid","C(CCS(=O)O)CS(=O)O","C4H10O4S2",186.3,10,-0.7,113.0,2,6,5,0
+243002,"2-(Methoxycarbonyl)-3-nitrobenzoic acid","COC(=O)C1=C(C=CC=C1[N+](=O)[O-])C(=O)O","C9H7NO6",225.15,16,1.100,109.0,1,6,3,0
+243357,"2,3,6,7,10,11-Hexahydrotriimidazo(1,2-a:1,2-c:1,2-e)(1,3,5)triazine","C1CN2C(=N1)N3CCN=C3N4C2=NCC4","C9H12N6",204.23,15,-1.6,46.8,0,3,0,0
+247704,"Racepinefrine, (S)-","CNC[C@H](C1=CC(=C(C=C1)O)O)O","C9H13NO3",183.20,13,-1.400,72.7,4,4,3,0
+256410,"L-Tyrosine, N-glycyl-","C1=CC(=CC=C1CC(C(=O)O)NC(=O)CN)O","C11H14N2O4",238.24,17,-3.300,113.0,4,5,5,0
+262721,"","C12=C(C(=O)N=C(N1)N)NC(=O)NC2=O","C6H5N5O3",195.14,14,-2.4,126.0,4,3,0,0
+272244,"n-Benzyl-1-(1h-imidazol-1-yl)-n-methylmethanamine","CN(CC1=CC=CC=C1)CN2C=CN=C2","C12H15N3",201.27,15,1.600,21.1,0,2,4,0
+272987,"(1-Amino-2-methylbutyl)phosphonic acid","CCC(C)C(N)P(=O)(O)O","C5H14NO3P",167.14,10,-3.0,83.6,3,4,3,0
+273483,"6-(3-Bromophenyl)-1,3,5-triazine-2,4-diamine","C1=CC(=CC(=C1)Br)C2=NC(=NC(=N2)N)N","C9H8BrN5",266.10,15,2.400,90.7,2,5,1,0
+276387,"1-Acetyl-3',4',5',6'-tetrahydro-1'H-spiro[indole-3,2'-pyrimidin]-2(1H)-one","CC(=O)N1C2=CC=CC=C2C3(C1=O)NCCCN3","C13H15N3O2",245.28,18,0.100,61.4,2,4,0,0
+278442,"(2-Methylpropylidene)propanedioic acid","CC(C)C=C(C(=O)O)C(=O)O","C7H10O4",158.15,11,2.2,74.6,2,4,3,0
+279241,"7-methyl-4a,5,6,7,8,8a-hexahydro-1H-pteridine-2,4-dione","CC1CNC2C(N1)NC(=O)NC2=O","C7H12N4O2",184.20,13,-1.5,82.3,4,4,0,0
+279615,"5,6-Diamino-1,3-dimethyl-1,3-diazinane-2,4-dione","CN1C(C(C(=O)N(C1=O)C)N)N","C6H12N4O2",172.19,12,-2.4,92.7,2,4,0,0
+281247,"(1-Aminopropane-1,3-diyl)bis(phosphonic acid)","C(CP(=O)(O)O)C(N)P(=O)(O)O","C3H11NO6P2",219.07,12,-6.1,141.0,5,7,4,0
+281808,"4,4'-(Cyclohexane-1,2-diyl)di(piperazine-2,6-dione)","C1CCC(C(C1)N2CC(=O)NC(=O)C2)N3CC(=O)NC(=O)C3","C14H20N4O4",308.33,22,-0.5,98.8,2,6,2,0
+283346,"1,2-dichloro-1-N,1-N,1-N',1-N',2-N,2-N,2-N',2-N'-octamethylethane-1,1,2,2-tetramine","CN(C)C(C(N(C)C)(N(C)C)Cl)(N(C)C)Cl","C10H24Cl2N4",271.23,16,1.7,13.0,0,4,5,0
+291857,"6-(3-Hydroxy-6-oxoxanthen-9-yl)cyclohex-3-ene-1-carboxylic acid","C1C=CCC(C1C2=C3C=CC(=O)C=C3OC4=C2C=CC(=C4)O)C(=O)O","C20H16O5",336.3,25,2.0,83.8,2,5,2,0
+294715,"Mls000756320","CC1=CC(=C(C(=C1)S(=O)(=O)N)N)S(=O)(=O)N","C7H11N3O4S2",265.3,16,-0.7,163.0,3,7,2,0
+297698,"5-Chloro-2-(2-methoxy-2-oxoethoxy)benzoic acid","COC(=O)COC1=C(C=C(C=C1)Cl)C(=O)O","C10H9ClO5",244.63,16,1.400,72.8,1,5,5,0
+301548,"3-Ethylidenecyclopropane-1,2-dicarboxylic acid","CC=C1C(C1C(=O)O)C(=O)O","C7H8O4",156.14,11,-0.3,74.6,2,4,2,0
+303819,"2-Amino-2-(sulfosulfanylmethyl)azetidine","C1CNC1(CSS(=O)(=O)O)N","C4H10N2O3S2",198.3,11,-4.0,126.0,3,6,3,0
+315734,"2-(1,3-dioxo-1,3,3a,4,7,7a-hexahydro-2H-4,7-methanoisoindol-2-yl)acetamide","C1C2C=CC1C3C2C(=O)N(C3=O)CC(=O)N","C11H12N2O3",220.22,16,-0.8,80.5,1,3,2,0
+327510,"2,2'-Disulfanediylbis(3-aminopropanoic acid)","C(C(C(=O)O)SSC(CN)C(=O)O)N","C6H12N2O4S2",240.3,14,-6.3,177.0,4,8,7,0
+330454,"L-Norvalyl-L-valine","CCCC(C(=O)NC(C(C)C)C(=O)O)N","C10H20N2O3",216.28,15,-2.500,92.4,3,4,6,0
+333942,"3-(1H-1,2,3,4-tetrazol-5-yl)benzoic acid","C1=CC(=CC(=C1)C(=O)O)C2=NNN=N2","C8H6N4O2",190.16,14,0.7,91.8,2,5,2,0
+337359,"Sorbinil","C1COC2=C([C@]13C(=O)NC(=O)N3)C=C(C=C2)F","C11H9FN2O3",236.20,17,0.7,67.4,2,4,0,0
+339510,"3-Quinolinecarboxylic acid, 6-(dimethylamino)-4-hydroxy-","CN(C)C1=CC2=C(C=C1)NC=C(C2=O)C(=O)O","C12H12N2O3",232.23,17,2.0,69.6,2,5,2,0
+346598,"Methyl 4,4-dichloro-2-(piperazin-1-yl)but-3-enoate","COC(=O)C(C=C(Cl)Cl)N1CCNCC1","C9H14Cl2N2O2",253.12,15,1.5,41.6,1,4,4,0
+349999,"6,7,8,9-Tetrahydrobenzo[g]pteridine-2,4-diamine","C1CCC2=C(C1)N=C3C(=NC(=NC3=N2)N)N","C10H12N6",216.24,16,0.2,104.0,2,6,0,0
+353977,"(3S)-1-benzylpyrrolidine-3,4-diol","C1[C@@H](C(CN1CC2=CC=CC=C2)O)O","C11H15NO2",193.24,14,0.3,43.7,2,3,2,0
+355088,"Benzene-1,4-diphosphonic acid","C1=CC=C(C(=C1)P(=O)(O)O)P(=O)(O)O","C6H8O6P2",238.07,14,-2.0,115.0,4,6,2,0
+359895,"1,4,7-Triazacyclotridecane","C1CCCNCCNCCNCC1","C10H23N3",185.31,13,0.1,36.1,3,3,0,0
+361681,"2-(2-Acetyl-4-nitrophenoxy)acetic acid","CC(=O)C1=C(C=CC(=C1)[N+](=O)[O-])OCC(=O)O","C10H9NO6",239.18,17,1.100,109.0,1,6,4,0
+381308,"Tetradecahydro-2,3-phenazinediamine","C1CCC2C(C1)NC3CC(C(CC3N2)N)N","C12H24N4",224.35,16,-0.7,76.1,4,4,0,0
+408896,"8-(Hydroxymethyl)-4,4a,8,8a-tetrahydro-[1,3]dioxino[5,4-d][1,3]dioxine-4-carboxamide","C1OC(C2C(O1)C(OCO2)C(=O)N)CO","C8H13NO6",219.19,15,-2.1,100.0,2,6,2,0
+411483,"2-(2-Methoxyethyl)-1-nitroguanidine","COCCN=C(N)N[N+](=O)[O-]","C4H10N4O3",162.15,11,-0.9,105.0,2,4,4,0
+411794,"2-[[Amino(nitramido)methylidene]amino]ethyl acetate","CC(=O)OCCN=C(N)N[N+](=O)[O-]","C5H10N4O4",190.16,13,-0.9,123.0,2,5,5,0
+412037,"2-(2-Bromoethyl)-1-nitroguanidine","C(CBr)N=C(N)N[N+](=O)[O-]","C3H7BrN4O2",211.02,10,0.0,96.2,2,3,3,0
+412541,"4,5-Dihydroxy-3-nitrosonaphthalene-2,7-disulfonic acid","C1=C2C=C(C(=C(C2=C(C=C1S(=O)(=O)O)O)O)N=O)S(=O)(=O)O","C10H7NO9S2",349.3,22,-0.1,195.0,4,10,2,0
+412620,"2-[[Amino(nitramido)methylidene]amino]ethyl nitrate","C(CO[N+](=O)[O-])N=C(N)N[N+](=O)[O-]","C3H7N5O5",193.12,13,-0.5,151.0,2,6,4,0
+413577,"2-(2-Methylsulfonylethyl)-1-nitroguanidine","CS(=O)(=O)CCN=C(N)N[N+](=O)[O-]","C4H10N4O4S",210.21,13,-1.4,139.0,2,5,4,0
+421691,"2-(2-Cyanoethyl)-1-nitroguanidine","C(CN=C(N)N[N+](=O)[O-])C#N","C4H7N5O2",157.13,11,-1.1,120.0,2,4,3,0
+421786,"N-[2-(4,6-diamino-1,3,5-triazin-2-yl)phenyl]-2-nitrobenzamide","C1=CC=C(C(=C1)C2=NC(=NC(=N2)N)N)NC(=O)C3=CC=CC=C3[N+](=O)[O-]","C16H13N7O3",351.32,26,1.6,166.0,3,8,3,0
+425320,"2-[[Amino(nitramido)methylidene]amino]ethyl-trimethylazanium","C[N+](C)(C)CCN=C(N)N[N+](=O)[O-]","C6H16N5O2+",190.22,13,-0.7,96.2,2,3,4,1
+427023,"2-[2-(Dimethylamino)ethyl]-1-nitroguanidine","CN(C)CCN=C(N)N[N+](=O)[O-]","C5H13N5O2",175.19,12,-0.7,99.5,2,4,4,0
+428822,"2,2-Disulfoacetic acid","C(C(=O)O)(S(=O)(=O)O)S(=O)(=O)O","C2H4O8S2",220.2,12,-2.3,163.0,3,8,3,0
+429590,"ethyl N-(4-aza-1-azoniabicyclo[2.2.2]octan-1-yl)carbamate","CCOC(=O)N[N+]12CCN(CC1)CC2","C9H18N3O2+",200.26,14,0.1,41.6,1,3,3,1
+434666,"3,4-Dimethyl-5-phenyl-1,3-oxazolidine","CC1C(OCN1C)C2=CC=CC=C2","C11H15NO",177.24,13,1.9,12.5,0,2,1,0
+2730222,"1-(2-Chlorophenyl)biguanide hydrochloride","C1=CC=C(C(=C1)N=C(N)N=C(N)N)Cl.Cl","C8H11Cl2N5",248.11,15,"",103.0,4,1,2,0
+2827274,"Methenamine allyl iodide","C=CC[N+]12CN3CN(C1)CN(C3)C2.[I-]","C9H17IN4",308.16,14,"",9.7,0,4,2,0
+3053359,"Hydrazine, 1,1-bis(2-chloroethyl)-, hydrochloride","C(CCl)N(CCCl)N.Cl","C4H11Cl3N2",193.50,9,"",29.3,2,2,4,0
+5127022,"","C1=CC=C(C=C1)C(C2=NC3=C(N2)C(=O)N=CN3)O","C12H10N4O2",242.23,18,0.4,90.4,3,3,2,0
+5244562,"","C12=C(NC(=NC1=O)N)N=C(C(=S)N2)C(=O)O","C7H5N5O3S",239.21,16,-1.5,161.0,4,5,1,0
+5354666,"3-(4-Hydroxy-3-methoxy-5-nitrophenyl)prop-2-enoic acid","COC1=CC(=CC(=C1O)[N+](=O)[O-])/C=C/C(=O)O","C10H9NO6",239.18,17,1.9,113.0,2,6,3,0
+5384166,"","CC1(C(N2C(=O)C3=C(NC2=N1)N=CN3)O)O","C8H9N5O3",223.19,16,-1.8,114.0,4,5,0,0
+5458452,"","CC1=C(NC(=NC1=O)/C=C/C(=O)O)C(=O)O","C9H8N2O5",224.17,16,-0.8,116.0,3,5,3,0
+5717606,"2-cyclopentylidene-N-nitrohydrazinecarboximidamide","C1CCC(=N/N=C(\N)/N[N+](=O)[O-])C1","C6H11N5O2",185.18,13,0.1,109.0,2,4,2,0
+5752031,"Hydrazinecarboximidamide, 2-isopropylideno-N-nitro-","CC(=N/N=C(\N)/N[N+](=O)[O-])C","C4H9N5O2",159.15,11,-0.4,109.0,2,4,2,0
+5856603,"","C1=NC(=O)C2=NC(=NC2=N1)NNSCCC(=O)O","C8H8N6O3S",268.26,18,-3.3,153.0,3,5,6,0
+5921960,"","C1=CC(=CC=C1C(=O)O)N/N=C/2\C(=NC(=NC2=O)N)N","C11H10N6O3",274.24,20,0.0,156.0,4,5,3,0
+6143498,"","C1=CC(=C(C=C1N/N=C/2\C(=NC(=NC2=O)N)N)O)C(=O)O","C11H10N6O4",290.24,21,0.2,176.0,5,6,3,0
+6332033,"[[N'-(3-chloropropyl)carbamimidoyl]amino]-hydroxy-oxoazanium","C(CN=C(N)N[N+](=O)O)CCl","C4H10ClN4O2+",181.60,11,0.3,90.7,3,3,5,1
+6377127,"4-[(2E)-2-(2-amino-1-cyano-2-oxoethylidene)hydrazinyl]benzenesulfonic acid","C1=CC(=CC=C1N/N=C(\C#N)/C(=O)N)S(=O)(=O)O","C9H8N4O4S",268.25,18,1.700,154.0,3,7,4,0
+6435993,"cis-1-(3-Chloroallyl)-3,5,7-triaza-1-azoniaadamantane chloride","C1N2CN3CN1C[N+](C2)(C3)C/C=C\Cl.[Cl-]","C9H16Cl2N4",251.15,15,"",9.7,0,4,2,0
+9552109,"Piperazine-2-carbaldehyde thiosemicarbazone","C1CNC(CN1)/C=N/NC(=S)N","C6H13N5S",187.27,12,-1.5,107.0,4,4,2,0
+9568312,"2-(2-(5-Nitro-2,4-dioxo-3,4-dihydropyrimidin-1(2H)-yl)ethylidene)hydrazinecarboxamide","C1=C(C(=O)NC(=O)N1C/C=N/NC(=O)N)[N+](=O)[O-]","C7H8N6O5",256.18,18,-2.0,163.0,3,6,3,0
+9573814,"1, 3,6-Bis(bromoimino)-","C\1=C/C(=N\Br)/C(=C/C1=N/Br)S(=O)(=O)O","C6H4Br2N2O3S",343.98,14,1.6,87.5,1,5,1,0
+9859211,"Methoxyphenamine Hydrochloride","CC(CC1=CC=CC=C1OC)NC.Cl","C11H18ClNO",215.72,14,"",21.3,2,2,4,0
+10355477,"1-[(Z)-4-chlorobut-2-enyl]-3,5,7-triaza-1-azoniatricyclo[3.3.1.13,7]decane chloride","C1N2CN3CN1C[N+](C2)(C3)C/C=C\CCl.[Cl-]","C10H18Cl2N4",265.18,16,"",9.7,0,4,3,0
+11957506,"3-Methoxy-17-methyl-9alpha,13alpha,-14alpha-morphinan hydrobromide","CN1CCC23CCCCC2C1CC4=C3C=C(C=C4)OC.Br","C18H26BrNO",352.3,21,"",12.5,1,2,1,0
+12562407,"2-Amino-1-phenylbutan-1-ol hydrochloride","CCC(C(C1=CC=CC=C1)O)N.Cl","C10H16ClNO",201.69,13,"",46.3,3,2,3,0
+12645659,"1-Benzyl-1,3,5,7-tetraazatricyclo[3.3.1.1,3,7]decan-1-ium chloride","C1N2CN3CN1C[N+](C2)(C3)CC4=CC=CC=C4.[Cl-]","C13H19ClN4",266.77,18,"",9.7,0,4,2,0
+19038728,"p-Sulphobenzoic acid, monopotassium salt","C1=CC(=CC=C1C(=O)O)S(=O)(=O)O.[K+]","C7H6KO5S+",241.28,14,"",100.0,2,5,2,1
+21144519,"3,7-Triaza-1-azoniaadamantane, 1-(2,4,5-trichlorobenzyl)-, chloride","C1N2CN3CN1C[N+](C2)(C3)CC4=CC(=C(C=C4Cl)Cl)Cl.[Cl-]","C13H16Cl4N4",370.1,21,"",9.7,0,4,2,0
+23679260,"Sodium 5-amino-8-(phenyldiazenyl)naphthalene-2-sulfonate","C1=CC=C(C=C1)N=NC2=C3C=C(C=CC3=C(C=C2)N)S(=O)(=O)[O-].[Na+]","C16H12N3NaO3S",349.3,24,"",116.0,1,6,3,0
+24181945,"Tiferron","C1=C(C=C(C(=C1O)O)S(=O)(=O)O)S(=O)(=O)O.[Na+]","C6H6NaO8S2+",293.2,17,"",166.0,4,8,2,1
+24190131,"Sodium 2-sulfooxycyclopentane-1-sulfonic acid","C1CC(C(C1)S(=O)(=O)O)OS(=O)(=O)O.[Na+]","C5H10NaO7S2+",269.3,15,"",135.0,2,7,3,1
+24190696,"1-(2-Pyridin-1-ium-1-ylethyl)pyridin-1-ium;chloride","C1=CC=[N+](C=C1)CC[N+]2=CC=CC=C2.[Cl-]","C12H14ClN2+",221.70,15,"",7.8,0,1,3,1
+24192331,"1-(Benzenesulfonyl)-3-nitro-guanidine","C1=CC=C(C=C1)S(=O)(=O)/N=C(\N)/N[N+](=O)[O-]","C7H8N4O4S",244.23,16,0.5,139.0,2,5,3,0
+24194385,"2-(2,5-Dichlorophenoxy)methyl-2-imidazoline hydrochloride","C1CN=C(N1)COC2=C(C=CC(=C2)Cl)Cl.Cl","C10H11Cl3N2O",281.6,16,"",33.6,2,2,3,0
+24194660,"(2-Methylidene-3-phenyl-1-azabicyclo[2.2.2]octan-3-yl) propanoate;hydrochloride","CCC(=O)OC1(C2CCN(C1=C)CC2)C3=CC=CC=C3.Cl","C17H22ClNO2",307.8,21,"",29.5,1,3,4,0
+24195291,"1-(2-Oxopropyl)-1,3,5,7-tetraazatricyclo[3.3.1.1~3,7~]decan-1-ium chloride","CC(=O)C[N+]12CN3CN(C1)CN(C3)C2.[Cl-]","C9H17ClN4O",232.71,15,"",26.8,0,5,2,0
+24195292,"1-[(Oxiran-2-yl)methyl]-1,3,5,7-tetraazatricyclo[3.3.1.1~3,7~]decan-1-ium chloride","C1C(O1)C[N+]23CN4CN(C2)CN(C4)C3.[Cl-]","C9H17ClN4O",232.71,15,"",22.3,0,5,2,0
+24195325,"[1,3]Dithiolo[4,5-b]quinoxaline-2,2-diamine;hydrochloride","C1=CC=C2C(=C1)N=C3C(=N2)SC(S3)(N)N.Cl","C9H9ClN4S2",272.8,16,"",128.0,3,6,0,0
+24195881,"1,5,7-Triaza-3-azoniatricyclo[3.3.1.13,7]decane dibromide","C1[NH+]2CN3CN1CN(C2)C3.[Br-].[Br-]","C6H13Br2N4-",301.00,12,"",14.2,1,5,0,-1
+24195918,"3,5,7-Triaza-1-azoniatricyclo[3.3.1.13,7]decane, 1-(2-hydroxyethyl)-, bromide","C1N2CN3CN1C[N+](C2)(C3)CCO.[Br-]","C8H17BrN4O",265.15,14,"",30.0,1,5,2,0
+24199275,"2-(3,4-Diamino-4-oxobutyl)sulfanylacetic acid;hydrochloride","C(CSCC(=O)O)C(C(=O)N)N.Cl","C6H13ClN2O3S",228.70,13,"",132.0,4,5,6,0
+24200451,"(S)-2-Amino-4-guanidinobutanoic acid hydrochloride","C(CN=C(N)N)[C@@H](C(=O)O)N.Cl","C5H13ClN4O2",196.63,12,"",128.0,5,4,4,0
+54601068,"4,4'-Diamidinostilbene dihydrochloride","C1=CC(=CC=C1/C=C/C2=CC=C(C=C2)C(=N)N)C(=N)N.Cl","C16H17ClN4",300.78,21,"",99.7,5,2,4,0
+54601833,"Sodium (3-methyl-2-oxobutyl)phosphonic acid","CC(C)C(=O)CP(=O)(O)O.[Na+]","C5H11NaO4P+",189.10,11,"",74.6,2,4,3,1
+54601982,"sodium 2-(2H-tetrazol-5-yl)ethanesulfonic acid","C(CS(=O)(=O)O)C1=NNN=N1.[Na+]","C3H6N4NaO3S+",201.16,12,"",117.0,2,6,3,1
+54602188,"Glyoxal-sodium-bisulfite","C(C(O)S(=O)(=O)O)(O)S(=O)(=O)O.[Na+]","C2H6NaO8S2+",245.2,13,"",166.0,4,8,3,1
+54602266,"Potassium 4-hydroxy-5-nitrobenzene-1,3-disulfonic acid","C1=C(C=C(C(=C1[N+](=O)[O-])O)S(=O)(=O)O)S(=O)(=O)O.[K+]","C6H5KNO9S2+",338.3,19,"",192.0,3,9,3,1
+54605027,"Sodium 1,3-dihydroxypropane-1,3-disulfonic acid","C(C(O)S(=O)(=O)O)C(O)S(=O)(=O)O.[Na+]","C3H8NaO8S2+",259.2,14,"",166.0,4,8,4,1
+54605355,"Sozoiodolsodium","C1=C(C=C(C(=C1I)O)I)S(=O)(=O)O.[Na+]","C6H4I2NaO4S+",448.96,14,"",83.0,2,4,1,1
+54606769,"Phosphinic acid, monosodium salt","C1=CC=C(C=C1)C(O)[P+](=O)O.[Na+]","C7H8NaO3P+2",194.10,12,"",57.5,2,3,2,2
+54607157,"Barium(2+);2-(sulfinomethyl)butanedioic acid","C(C(CS(=O)O)C(=O)O)C(=O)O.[Ba+2]","C5H8BaO6S+2",333.51,13,"",131.0,3,7,5,2
+54607957,"ZINC 3-phosphonopropylphosphonic acid","C(CP(=O)(O)O)CP(=O)(O)O.[Zn+2]","C3H10O6P2Zn+2",269.4,12,"",115.0,4,6,4,2
+54608325,"1-(1,3-Benzodioxol-5-yl)propan-2-ylhydrazine;hydrochloride","CC(CC1=CC2=C(C=C1)OCO2)NN.Cl","C10H15ClN2O2",230.69,15,"",56.5,3,4,3,0
+54608366,"","CC1=C(N=C2C(=N1)C(=O)N=C(N2)N)C.[Na+]","C8H9N5NaO+",214.18,15,"",93.3,2,3,0,1
+54609354,"Calcium 4-methyl-3,5-dinitrobenzenesulfonic acid","CC1=C(C=C(C=C1[N+](=O)[O-])S(=O)(=O)O)[N+](=O)[O-].[Ca+2]","C7H6CaN2O7S+2",302.28,18,"",154.0,1,7,1,2
+54609783,"Trimethyl-[2-methylsulfanyl-6-(trimethylazaniumyl)pyrimidin-4-yl]azanium chloride","C[N+](C)(C)C1=CC(=NC(=N1)SC)[N+](C)(C)C.[Cl-]","C11H22ClN4S+",277.84,17,"",51.1,0,4,3,1
+54610224,"","CC\1=NC(=N)S/C1=N\NC2=CC(=C(C=C2Cl)[N+](=O)[O-])Cl","C10H7Cl2N5O2S",332.17,20,3.8,132.0,2,6,2,0
+54610506,"Sodium pyrazine-2,6-disulfonic acid","C1=C(N=C(C=N1)S(=O)(=O)O)S(=O)(=O)O.[Na+]","C4H4N2NaO6S2+",263.2,15,"",151.0,2,8,2,1
+54611695,"1-Nitro-3-[(4-pyridylmethylene)amino]guanidine","C1=CN=CC=C1/C=N/N=C(/N)\N[N+](=O)[O-]","C7H8N6O2",208.18,15,0.0,121.0,2,5,3,0
+54612368,"1-[(Z)-2,3-dibromoprop-2-enyl]-3,5,7-triaza-1-azoniatricyclo[3.3.1.13,7]decane bromide","C1N2CN3CN1C[N+](C2)(C3)C/C(=C/Br)/Br.[Br-]","C9H15Br3N4",418.95,16,"",9.7,0,4,2,0
+54676871,"Bactobolin","C[C@@H](C(=O)N[C@@H]1[C@@H]2[C@H]([C@@H](CC(=C2C(=O)O[C@]1(C)C(Cl)Cl)O)O)O)N","C14H20Cl2N2O6",383.2,24,-0.3,142.0,5,7,3,0
