@@ -1,0 +1,134 @@
+# Does one model trained on every allele at once beat the floor on DQ8?
+#
+# Fourth and last registered campaign of the peptide track, and the only
+# architecture it has not tried. The first three failed:
+#
+#   pan-allele transfer only      Spearman 0.250  AUC 0.618
+#   plus DQ8's own training folds          0.423       0.669
+#   register and motif count learned       0.418       0.669
+#   floor                                  0.438       0.675
+#
+# The third is the one that set this up. It made the binding register and the
+# number of motifs into swept parameters and let leave-one-allele-out selection
+# choose; the selection chose the previous model's limiting case, monotonically.
+# So flexibility in a per-allele estimator was not what was missing.
+#
+# What all three shared is that every allele got its own matrix and the matrices
+# were combined afterwards, which means the other alleles' 102,250 measurements
+# could only ever act as a prior on DQ8's own 2,216. This campaign changes that:
+# ONE set of parameters, trained on every allele at once, with the groove's own
+# 34 residues as an input. A peptide measured against DRB1*0101 now moves the
+# parameters that score a DQ8 peptide.
+#
+# THE MODEL
+#
+# NNAlign's shape with the pseudosequence appended: the 9-residue core and the
+# 34-residue groove, both BLOSUM62-encoded, into one tanh hidden layer, out to
+# an affinity on the IEDB scale. The register is latent — every window is
+# scored, the peptide's prediction is the best of them, and only that window is
+# trained on — so the network learns where its own core sits. Trained with
+# momentum, early-stopped on held-out TRAINING alleles, ensembled over seeds.
+#
+# BLOSUM62 on both sides is what makes a held-out allele predictable at all: an
+# unseen groove residue lands near chemically similar ones instead of nowhere.
+#
+# HOW THE FREE PARAMETERS WERE CHOSEN, BEFORE THIS WAS REGISTERED
+#
+# 56 hidden units and a learning rate of 0.2, chosen by a 9-point sweep over
+# {20, 56, 100} x {0.01, 0.05, 0.2}. The 49 training alleles were split three
+# ways by name: every 7th allele for early stopping, every 7th starting at the
+# 4th for choosing these two numbers, and the remaining 35 for fitting. DQ8 was
+# in none of them and its folds were not looked at. Unlike the third campaign,
+# nothing here was explored against the DQ8 folds first, so no disclosure is
+# needed: the selection AUC of 0.7905 was measured on alleles that took no part
+# in fitting or stopping.
+#
+# THE TWO ARMS
+#
+# A. No DQ8 data at all. Directly comparable to the first campaign's 0.250 and
+#    0.618, which is what pure transfer achieved.
+# B. The same, plus each fold's own DQ8 training partition, fold by fold.
+#    Comparable to the floor and to campaigns two and three, all of which had
+#    that data.
+#
+# Arm B decides pass or fail, because the floor had the same data. Arm A carries
+# its own declared threshold.
+#
+# WHAT WOULD FALSIFY IT
+#
+# Arm B failing to beat the floor. Three campaigns have already concluded that
+# the binding constraint is the amount of clean measured DQ8 affinity rather
+# than the model; a fourth failure, from the architecture the published methods
+# actually use, would settle that and the honest next step would be measurement,
+# not computation.
+#
+# The caveats carry over unchanged. Nothing here runs the NetMHCIIpan binary and
+# no number here may be compared with numbers from running it; reimplementing a
+# published architecture is a different act from benchmarking against their
+# program. And affinity ranking is a computable proxy for blocking presentation,
+# not a demonstration of it.
+
+name: dq8-pan-allele-net
+
+data:
+  netmhciipan_ba_dir: peptide-data/netmhciipan/x/NetMHCIIpan_train
+  pseudosequence_file: pseudosequence.2016.all.X.dat
+  iedb_similarity_reduced_dir: peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep
+  target_allele: HLA-DQA10301-DQB10302
+  iedb_allele_name: HLA-DQA1*0301-DQB1*0302
+  excluded_alleles:
+  - HLA-DQA10301-DQB10302
+  - HLA-DQA10501-DQB10201
+  min_peptides_per_allele: 200
+
+method:
+  model: one hidden layer over (BLOSUM62 core, BLOSUM62 groove pseudosequence)
+  core_length: 9
+  scoring: best register, max-pooled over every 9-mer window
+  hidden_units: 56
+  learning_rate: 0.2
+  momentum: 0.9
+  weight_decay: 1.0e-5
+  batch_size: 256
+  max_epochs: 60
+  # Epochs without an improvement in held-out-allele AUC before stopping. The
+  # parameters kept are those of the best epoch, not the last.
+  patience: 8
+  # Independent networks, averaged. These are what a distributed pool would run.
+  seeds: [1, 2, 3, 4, 5]
+  # Every 7th training allele, by name, is held out of the fit for early
+  # stopping. The alleles used to pick the hidden size and learning rate
+  # (every 7th from the 4th) go back into the fit, since those two numbers are
+  # now fixed by this registration.
+  early_stopping_allele_stride: 7
+  include_target_training_folds_arm: true
+
+controls:
+  positive:
+    name: insulin B9-23
+    sequence: SHLVEALYLVCGERG
+    evidence: >-
+      The immunodominant DQ8-restricted insulin epitope this whole project is
+      about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and
+      B:13-23 on DQ8
+  n_scrambles: 1000
+  scramble_seed: 42
+
+pass_criteria:
+  floor_spearman: 0.438
+  floor_auc: 0.675
+  floor_source: >-
+    campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted
+    on DQ8's own training folds, mean over the five IEDB similarity-reduced
+    folds
+  # Arm A has no DQ8 data, so the floor is not its comparison. It must beat what
+  # pure transfer already achieved in the first campaign.
+  transfer_arm_min_spearman: 0.250
+  transfer_arm_min_auc: 0.618
+  max_abs_confounder_correlation: 0.5
+  epitope_max_rank_fraction: 0.25
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true

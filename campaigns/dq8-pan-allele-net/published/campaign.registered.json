@@ -1,0 +1,63 @@
+{
+  "campaign_id": "dq8-pan-allele-net-fcc1c0ddf6ea",
+  "definition": {
+    "controls": {
+      "n_scrambles": 1000,
+      "positive": {
+        "evidence": "The immunodominant DQ8-restricted insulin epitope this whole project is about; the T-cell clones in Ostrov et al. recognise insulin B:9-23 and B:13-23 on DQ8",
+        "name": "insulin B9-23",
+        "sequence": "SHLVEALYLVCGERG"
+      },
+      "scramble_seed": 42
+    },
+    "data": {
+      "excluded_alleles": [
+        "HLA-DQA10301-DQB10302",
+        "HLA-DQA10501-DQB10201"
+      ],
+      "iedb_allele_name": "HLA-DQA1*0301-DQB1*0302",
+      "iedb_similarity_reduced_dir": "peptide-data/iedb/x/class_II_similarity_reduced_5cv_sep",
+      "min_peptides_per_allele": 200,
+      "netmhciipan_ba_dir": "peptide-data/netmhciipan/x/NetMHCIIpan_train",
+      "pseudosequence_file": "pseudosequence.2016.all.X.dat",
+      "target_allele": "HLA-DQA10301-DQB10302"
+    },
+    "method": {
+      "batch_size": 256,
+      "core_length": 9,
+      "early_stopping_allele_stride": 7,
+      "hidden_units": 56,
+      "include_target_training_folds_arm": true,
+      "learning_rate": 0.2,
+      "max_epochs": 60,
+      "model": "one hidden layer over (BLOSUM62 core, BLOSUM62 groove pseudosequence)",
+      "momentum": 0.9,
+      "patience": 8,
+      "scoring": "best register, max-pooled over every 9-mer window",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "weight_decay": 1e-05
+    },
+    "name": "dq8-pan-allele-net",
+    "pass_criteria": {
+      "epitope_max_rank_fraction": 0.25,
+      "floor_auc": 0.675,
+      "floor_source": "campaigns/dq8-peptide-competition/SURVEY.md: an affinity-weighted PSSM fitted on DQ8's own training folds, mean over the five IEDB similarity-reduced folds",
+      "floor_spearman": 0.438,
+      "max_abs_confounder_correlation": 0.5,
+      "transfer_arm_min_auc": 0.618,
+      "transfer_arm_min_spearman": 0.25
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "publish_negatives": true
+    }
+  },
+  "definition_sha256": "fcc1c0ddf6eaad275b765f62520226a418ef659fc1136b851f48137b83c353d6"
+}
