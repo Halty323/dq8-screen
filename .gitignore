@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 bin/
+
+# Peptide data: large downloads, fetched by the commands in
+# campaigns/dq8-peptide-competition/SURVEY.md
+peptide-data
