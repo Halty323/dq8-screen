@@ -1,0 +1,172 @@
+# Track B's objective function, and proof that it discriminates before use.
+#
+# WHY THIS IS A SECOND CAMPAIGN AND NOT AN EDIT OF THE FIRST
+#
+# campaigns/dq8-tcr-footprint asked whether diabetogenic T cell receptors share
+# one patch of the DQ8-insulin surface. Six of its seven criteria passed, and
+# the two that carry the science passed decisively: the three distinct receptors
+# overlap at a mean pairwise Jaccard of 0.747, against a null 95th percentile of
+# 0.574, with two crystallographic copies of one receptor agreeing exactly.
+# There is a shared patch: 27 residues, 1,853 A^2, and nine of the 27 are the
+# insulin peptide itself.
+#
+# Its seventh criterion, C2, failed. C2 required a real receptor in its own
+# crystallographic pose to bury 70% of that patch's free solvent-accessible
+# area; all four observed receptors bury 47-48%. The diagnosis is not
+# biological. The receptors bury 902 A^2 of the complex, which is an ordinary
+# size for a T cell receptor interface. What was wrong was the denominator:
+# a residue joins the footprint when any heavy atom comes within 4.5 A, but a
+# long side chain can do that with one atom and point the rest of its surface
+# away. Arg 12 of the peptide contributes 166 A^2 of free area and a real
+# receptor buries 2% of it. No protein binding at that site could bury it. So
+# the 70% target was unreachable by construction and the control caught it,
+# which is what the control was for.
+#
+# The campaign that stated it is append-only and stays as it is, with its FAIL
+# recorded. This is the corrected objective, and its calibration is now taken
+# from that measurement rather than guessed.
+#
+# THE OBJECTIVE
+#
+# Two numbers, both measured in the reference frame of 1JK8:
+#
+#   coverage     A^2 of the consensus footprint's surface the candidate buries
+#   specificity  of all the area the candidate buries on the complex, the
+#                fraction that lands on the consensus footprint
+#
+# Coverage alone is the trap this project has now met twice. A score that
+# rewards burying area rewards being large, exactly as four docking functions
+# rewarded molecular size and four peptide models rewarded hydrophobicity. A
+# protein big enough to drape over the whole molecule maximises coverage while
+# telling us nothing about recognition.
+#
+# Specificity is what closes that door, and it closes it by arithmetic rather
+# than by a correlation limit bolted on afterwards: burying area off the
+# footprint can only lower it. The four observed receptors score 0.96-0.98,
+# meaning a real receptor buries almost nothing outside the shared patch. A
+# large indiscriminate binder cannot reach that however big it is, and the
+# bigger it gets the worse it does.
+#
+# THE NULL, AND WHY IT IS THIS ONE
+#
+# A pose null, not a size null. Each observed receptor is rotated at random
+# about its own centre and slid in along the surface normal until it just
+# touches the footprint, so the null protein has the same size, the same shape
+# and the same amino acid composition as the real one, and arrives at the same
+# place. The only thing removed is the orientation. If random orientations of
+# the receptor itself score as well as the crystallographic orientation, then
+# the objective measures bulk and contact area and not complementarity, and it
+# must not be used to rank designs.
+#
+# This is the one check that decides whether the objective function is fit to
+# spend GPU time against.
+#
+# WHAT WOULD FALSIFY IT
+#
+# S1 or S2 failing. Either would mean the metric cannot tell a receptor that
+# evolved to read this surface from the same object dropped on it at a random
+# angle, and Track B would need a different objective before designing.
+#
+# No GPU, no learned model, no licensed software.
+
+name: dq8-cover-objective
+question: >
+  Does the coverage-and-specificity objective distinguish a real T cell
+  receptor bound to HLA-DQ8-insulin from the same receptor placed on the same
+  site at a random orientation, well enough to rank designed proteins?
+
+inherits:
+  footprint_campaign: campaigns/dq8-tcr-footprint
+  footprint_file: campaigns/dq8-tcr-footprint/published/consensus_footprint.json
+  footprint_campaign_id: dq8-tcr-footprint-74695f935a19
+  note: >
+    The footprint is taken as published by that campaign and is not recomputed
+    or re-tuned here. Its campaign id is pinned so that a changed footprint
+    makes this a different campaign.
+
+reference:
+  pdb_id: 1JK8
+  alpha_chain: A
+  beta_chain: B
+  peptide_chain: C
+  groove_domains:
+    alpha1: [1, 84]
+    beta1: [1, 95]
+
+interfaces:
+  - id: 6DFX-copy1
+    pdb_id: 6DFX
+    tcr: T1D3
+    alpha_chain: A
+    beta_chain: B
+    tcr_chains: [G, H]
+    distinct_tcr: T1D3
+  - id: 6DFX-copy2
+    pdb_id: 6DFX
+    tcr: T1D3
+    alpha_chain: D
+    beta_chain: E
+    tcr_chains: [I, J]
+    distinct_tcr: T1D3
+  - id: 6XCO
+    pdb_id: 6XCO
+    tcr: A1.9
+    alpha_chain: A
+    beta_chain: B
+    tcr_chains: [D, E]
+    distinct_tcr: A1.9
+  - id: 6XCP
+    pdb_id: 6XCP
+    tcr: A2.13
+    alpha_chain: A
+    beta_chain: C
+    tcr_chains: [D, E]
+    distinct_tcr: A2.13
+
+method:
+  probe_radius_A: 1.4
+  sasa_points_per_atom: 256
+  contact_cutoff_A: 4.5
+  # Sliding stops when the closest heavy-atom pair reaches this separation.
+  # 3.2 A is a van der Waals contact; closer than 2.2 A is counted a clash.
+  touch_distance_A: 3.2
+  clash_distance_A: 2.2
+  max_clashes_allowed: 0
+
+null_model:
+  description: >
+    Rotate each observed receptor uniformly at random about its own centroid,
+    then slide it in along the complex-to-footprint normal until its closest
+    approach to the complex equals touch_distance_A. Poses that cannot be
+    placed without clashes are discarded and redrawn, so the null is a set of
+    physically placeable poses of the real protein at the real site.
+  poses_per_interface: 250
+  seed: 42
+  max_attempts_per_pose: 40
+
+pass_criteria:
+  # Declared before any pose was generated. The two calibration values quoted
+  # in the reasoning above come from the registered footprint campaign.
+  S1_min_coverage_separation: 0.95
+  # Fraction of random poses whose coverage is below every observed receptor's.
+  S2_min_specificity_separation: 0.95
+  # Fraction of random poses whose specificity is below every observed one's.
+  S3_min_observed_specificity: 0.90
+  # Every observed receptor must itself clear this, or the footprint is wrong.
+  S4_max_null_median_coverage_fraction: 0.60
+  # Median random-pose coverage, as a fraction of the mean observed coverage.
+  # A null that already reaches most of the target means the site is small
+  # enough that anything landing on it covers it, and coverage carries little
+  # information even if it separates.
+
+reports:
+  - coverage and specificity for each observed receptor, in A^2 and as a fraction
+  - the same for the random-pose null, with quantiles
+  - the shortlist thresholds a designed protein must clear, derived from these
+  - correlation of coverage and of specificity with the placed protein's size
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true
+  no_medical_claims: true

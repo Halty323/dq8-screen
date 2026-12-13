@@ -1,0 +1,176 @@
+# Is there one surface patch on DQ8-insulin that diabetogenic TCRs share?
+#
+# THE FIRST CAMPAIGN OF TRACK B, and a prerequisite for all of it.
+#
+# Track B's plan is to design a protein that physically covers the part of the
+# HLA-DQ8 / insulin-peptide complex a T cell reads, so the T cell cannot read
+# it. That plan contains an assumption nobody has checked: that "the part a T
+# cell reads" is ONE patch. If the autoreactive T cell receptors that cause
+# type 1 diabetes each sit on a different part of the complex at a different
+# angle, there is no single surface to cover, and no amount of GPU time spent
+# designing binders will fix that. It is a geometry question, it is cheap, and
+# it has to be answered before anything is designed.
+#
+# It is answerable because three such receptors have been crystallised sitting
+# on DQ8 with an insulin-derived peptide in the groove:
+#
+#   6DFX   T1D3   with the insulin B:9-23 mimotope p8E9E   (two copies in the
+#                 asymmetric unit, which is this campaign's noise floor)
+#   6XCO   A1.9   with a hybrid insulin peptide
+#   6XCP   A2.13  with a hybrid insulin peptide
+#
+# All three are HLA-DQ8 (DQA1*03:01 / DQB1*03:02), the same molecule as the
+# reference complex 1JK8 this project has used since the beginning, and all
+# three were isolated from people with type 1 diabetes.
+#
+# WHY THE METHOD SUPERPOSES INSTEAD OF READING RESIDUE NUMBERS
+#
+# These four entries do not share a residue numbering. 6DFX numbers its fused
+# peptide -27..-17 and its beta chain in step with 1JK8; 6XCP numbers peptide,
+# linker and beta chain continuously so that 1JK8's beta 3 is its 30; 6XCO does
+# the same with a different offset, so 1JK8's beta 3 is its 45. Taking contacts
+# by residue number across these files would silently produce a footprint
+# displaced by tens of residues. So the method aligns sequences, superposes the
+# groove domains onto 1JK8 with Kabsch, moves each TCR into 1JK8's own frame,
+# and takes every contact there. After that there is one numbering: 1JK8's.
+#
+# WHY AREA AND NOT CONTACT COUNTS
+#
+# "Covered" is a claim about solvent-accessible surface, so the metric measures
+# solvent-accessible surface (Shrake-Rupley, 1.4 A probe). The design objective
+# this campaign produces is: what fraction of the consensus footprint's free
+# area does a candidate bury. A contact count would let a design with many
+# glancing contacts beat one that actually shields the surface.
+#
+# WHAT THIS PROJECT HAS LEARNED TO BE AFRAID OF
+#
+# Twice now a model optimising an aggregate score has found a bulk physical
+# property correlated with the label and missed the specific recognition event:
+# four docking scoring functions ranked DQ8 ligands by molecular size, and four
+# peptide models ended up ranking by hydrophobicity. Both times a confounder
+# limit declared before the run caught it and the headline metric did not.
+#
+# The analogous trap here is overlap by chance. The groove face of a class II
+# molecule is small and convex; two patches of 30 residues each, dropped on it
+# at random, already share a good fraction of their residues. A high Jaccard
+# overlap between the three TCR footprints would therefore mean nothing on its
+# own. So the null model below is a criterion, not a footnote: the observed
+# overlap must beat random contiguous surface patches of the same sizes on the
+# same complex. And the occlusion metric must be shown to score a real TCR as
+# covering the footprint before it is trusted to score a design.
+#
+# WHAT WOULD FALSIFY THE TRACK
+#
+# P3 or C1 failing. Either would mean "the TCR-facing surface" is not one
+# target, and Track B would have to be re-posed - against a single receptor, or
+# against the peptide-proximal subsurface alone - before any design is run.
+#
+# No GPU, no learned model, no licensed software, no network beyond RCSB.
+
+name: dq8-tcr-footprint
+question: >
+  Do the T cell receptors that recognise insulin-derived peptides presented by
+  HLA-DQ8 occupy a common, contiguous surface patch large enough to be the
+  target of a designed covering protein?
+
+reference:
+  pdb_id: 1JK8
+  description: >
+    HLA-DQ8 with insulin B:9-23 (SHLVEALYLVCGERG) in the groove. The same
+    structure this project's receptor prep was built and geometry-checked on.
+  alpha_chain: A           # DQA1*03:01
+  beta_chain: B            # DQB1*03:02
+  peptide_chain: C         # insulin B peptide, residues 1..14 modelled
+  groove_domains:
+    # The membrane-distal domains that form the groove and carry the whole TCR
+    # footprint. The Ig-like domains below them flex between crystals and would
+    # add noise to the superposition, so they are excluded from it.
+    alpha1: [1, 84]
+    beta1: [1, 95]
+
+interfaces:
+  # Each entry is one TCR sitting on one DQ8-peptide complex.
+  - id: 6DFX-copy1
+    pdb_id: 6DFX
+    tcr: T1D3
+    peptide: insulin B:9-23 mimotope p8E9E
+    alpha_chain: A
+    beta_chain: B          # peptide fused at its N-terminus
+    tcr_chains: [G, H]
+    distinct_tcr: T1D3
+  - id: 6DFX-copy2
+    pdb_id: 6DFX
+    tcr: T1D3
+    peptide: insulin B:9-23 mimotope p8E9E
+    alpha_chain: D
+    beta_chain: E
+    tcr_chains: [I, J]
+    distinct_tcr: T1D3     # same receptor as copy1: a reproducibility control
+  - id: 6XCO
+    pdb_id: 6XCO
+    tcr: A1.9
+    peptide: hybrid insulin peptide
+    alpha_chain: A
+    beta_chain: B
+    tcr_chains: [D, E]
+    distinct_tcr: A1.9
+  - id: 6XCP
+    pdb_id: 6XCP
+    tcr: A2.13
+    peptide: hybrid insulin peptide
+    alpha_chain: A
+    beta_chain: C
+    tcr_chains: [D, E]
+    distinct_tcr: A2.13
+
+method:
+  contact_cutoff_A: 4.5          # heavy atom to heavy atom
+  probe_radius_A: 1.4
+  sasa_points_per_atom: 256
+  superposition: kabsch on groove-domain CA pairs that align AND are identical
+  consensus_min_distinct_tcrs: 2 # of the 3 distinct receptors
+  frame: 1JK8
+
+controls:
+  reproducibility:
+    # Two crystallographic copies of the SAME receptor in the SAME crystal.
+    # Their overlap is the most this method can achieve, so it is the number
+    # every cross-receptor overlap should be read against.
+    pair: [6DFX-copy1, 6DFX-copy2]
+  null_model:
+    description: >
+      Each receptor's DQ8 contact set is replaced by a contiguous patch of the
+      same residue count, grown by nearest-CA from a random solvent-exposed
+      seed residue on the groove face of 1JK8, and the mean pairwise Jaccard is
+      recomputed. This asks whether the receptors agree more than any three
+      same-sized patches on this surface would.
+    draws: 1000
+    seed: 42
+    min_seed_sasa_A2: 10.0
+  occlusion_calibration:
+    description: >
+      The real TCR, left in its crystallographic pose after superposition, must
+      bury most of the consensus footprint. A metric that does not score the
+      very thing being mimicked as covering the surface cannot score a design.
+
+pass_criteria:
+  # Declared before any contact was computed. Registered by hash.
+  P1_max_superposition_rmsd_A: 2.0
+  P2_min_reproducibility_jaccard: 0.70
+  P3_min_mean_pairwise_jaccard_distinct_tcrs: 0.50
+  P4_min_consensus_footprint_sasa_A2: 400.0
+  P5_min_consensus_peptide_residues: 2
+  C1_null_percentile: 95          # observed overlap must exceed this percentile
+  C2_min_tcr_occlusion_of_consensus: 0.70
+
+reports:
+  - consensus footprint as a residue list in 1JK8 numbering
+  - per-interface footprint and buried area
+  - the occlusion a real TCR achieves, which is the ceiling a design is read against
+  - whether the shared patch includes the peptide or only the MHC helices
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true
+  no_medical_claims: true
