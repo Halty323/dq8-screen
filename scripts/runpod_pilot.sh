@@ -13,9 +13,17 @@
 # it uses that, and only clones when there is none. Everything it writes goes
 # in ./dq8-pilot under wherever you ran it.
 #
+# RUN scripts/fetch_assets.sh FIRST, somewhere cheap. It puts the 5.7 GB of
+# checkpoints and the pip wheels on a volume, and this script finds them and
+# skips both downloads - which is most of the wall clock of a first run, all of
+# it spent with the GPU idle and billing.
+#
+#   (on a CPU pod)  bash fetch_assets.sh /workspace
+#   (on the GPU)    bash runpod_pilot.sh
+#
 # Override if you want to: WORK=/some/dir, CKPT_DIR=/some/dir (checkpoints are
 # 2.7 GB, so pointing this at a volume you keep saves re-downloading them),
-# DQ8_REPO=/path/to/checkout, REPO=<git url>.
+# DQ8_ASSETS=/path/to/dq8-assets, DQ8_REPO=/path/to/checkout, REPO=<git url>.
 #
 # What it needs: an NVIDIA GPU with CUDA 12.x, Python 3.12+, ~60 GB of disk,
 # and outbound access to pypi.org, github.com and files.ipd.uw.edu.
@@ -103,8 +111,30 @@ pick_work() {
   return 1
 }
 WORK="$(pick_work)" || die "no writable directory that supports chmod."
-CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
+
+# Anything scripts/fetch_assets.sh already downloaded. Prefetching the 5.7 GB
+# of checkpoints and the 3-4 GB of wheels onto a volume from a CPU-only box
+# means the GPU does not bill while they arrive, which is most of the wall
+# clock of a first run. If a dq8-assets directory is lying around, use it.
+pick_assets() {
+  local cand
+  for cand in ${DQ8_ASSETS:+"$DQ8_ASSETS"} "$START_PWD/dq8-assets" \
+              /workspace/dq8-assets "$HOME/dq8-assets"; do
+    [ -d "$cand" ] && { printf '%s' "$cand"; return 0; }
+  done
+  return 1
+}
+ASSETS="$(pick_assets || true)"
+if [ -n "$ASSETS" ]; then
+  echo "prefetched assets: $ASSETS"
+  CKPT_DIR="${CKPT_DIR:-$ASSETS/checkpoints}"
+  WHEEL_DIR="$ASSETS/wheels"
+else
+  CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
+  WHEEL_DIR=""
+fi
 echo "working directory: $WORK"
+echo "checkpoints:       $CKPT_DIR"
 
 # ----------------------------------------------------------------- 0. checks
 say "0. environment"
@@ -183,11 +213,43 @@ say "3. install RFdiffusion3 (this is the slow part, ~5-10 min)"
 echo "about 3-4 GB of wheels, most of it torch. pip prints a bar per download;"
 echo "the quiet stretch afterwards is it unpacking them."
 PIP_T0=$(date +%s)
+
+# If fetch_assets.sh put a wheelhouse on the volume, install from it instead of
+# from the network - but only if it was built on a matching interpreter. pip
+# resolves wheels for the python that ran it, so a set fetched under 3.11 is
+# useless to a pod running 3.12, and installing it would fail several minutes
+# in. Check first, and fall back to the network rather than stopping: a
+# mismatched wheelhouse should cost nothing but the download it was meant to
+# save.
+USE_WHEELS=0
+if [ -n "$WHEEL_DIR" ] && [ -f "$WHEEL_DIR/ENVIRONMENT.txt" ]; then
+  W_PY=$(sed -n 's/^python_minor=//p' "$WHEEL_DIR/ENVIRONMENT.txt")
+  W_PLAT=$(sed -n 's/^platform=//p' "$WHEEL_DIR/ENVIRONMENT.txt")
+  HERE_PLAT=$(python3 -c 'import sysconfig; print(sysconfig.get_platform())')
+  if [ "$W_PY" = "$PYV" ] && [ "$W_PLAT" = "$HERE_PLAT" ]; then
+    echo "using the prefetched wheels in $WHEEL_DIR (python $W_PY, $W_PLAT)"
+    USE_WHEELS=1
+  else
+    echo "NOT using $WHEEL_DIR: built for python $W_PY on $W_PLAT,"
+    echo "this box is python $PYV on $HERE_PLAT. Installing from the network."
+  fi
+fi
+
 heartbeat_start "installing"
 # Deliberately NOT -q, and not piped: pip only draws its progress bars to a
 # terminal, so a pipe to tee or grep would silently turn them back off.
-python3 -m pip install --progress-bar on "rc-foundry[rfd3]" \
-  || { heartbeat_stop; die "pip install rc-foundry failed"; }
+if [ "$USE_WHEELS" = 1 ]; then
+  python3 -m pip install --progress-bar on --no-index \
+      --find-links "$WHEEL_DIR" "rc-foundry[rfd3]" \
+    || {
+      echo "offline install from $WHEEL_DIR failed; falling back to the network"
+      python3 -m pip install --progress-bar on "rc-foundry[rfd3]" \
+        || { heartbeat_stop; die "pip install rc-foundry failed"; }
+    }
+else
+  python3 -m pip install --progress-bar on "rc-foundry[rfd3]" \
+    || { heartbeat_stop; die "pip install rc-foundry failed"; }
+fi
 heartbeat_stop
 PIP_ELAPSED=$(( $(date +%s) - PIP_T0 ))
 printf 'install finished in %dm%02ds\n' $((PIP_ELAPSED / 60)) $((PIP_ELAPSED % 60))
@@ -222,10 +284,27 @@ mkdir -p "$CKPT_DIR"
 # Note rfd3's own `ckpt_path` wants a FILE, not a directory - passing the
 # directory there is a silent way to lose an afternoon.
 export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
-# The registered checkpoint name is "proteinmpnn", not "mpnn" - "mpnn" is only
-# the console script. `foundry install --help` says "mpnn", and is wrong.
-foundry install rfd3 proteinmpnn --checkpoint-dir "$CKPT_DIR" \
-  || die "checkpoint download failed"
+
+# If scripts/fetch_assets.sh already put them here, and they verify, there is
+# nothing to download. Check before calling `foundry install` rather than
+# after: `foundry install` on a full directory is harmless but still reaches
+# out to the network for each file, and on a 2.7 GB file "harmless" is a
+# minute of GPU time for no reason.
+VERIFY="$SRC/scripts/verify_checkpoints.py"
+HAVE_ALL=0
+if [ -f "$VERIFY" ] && python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn; then
+  echo "checkpoints are already here and match the server; skipping the download"
+  HAVE_ALL=1
+fi
+
+if [ "$HAVE_ALL" = 0 ]; then
+  # The registered checkpoint name is "proteinmpnn", not "mpnn" - "mpnn" is only
+  # the console script. `foundry install --help` says "mpnn", and is wrong.
+  heartbeat_start "downloading checkpoints"
+  foundry install rfd3 proteinmpnn --checkpoint-dir "$CKPT_DIR" \
+    || { heartbeat_stop; die "checkpoint download failed"; }
+  heartbeat_stop
+fi
 ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 
 # `foundry install` decides a checkpoint is present by asking whether the file
@@ -237,8 +316,9 @@ ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 #
 # So compare what is on disk with what the server says, and if it disagrees,
 # download it again - once. A second failure is not a flaky connection.
-VERIFY="$SRC/scripts/verify_checkpoints.py"
-if [ ! -f "$VERIFY" ]; then
+if [ "$HAVE_ALL" = 1 ]; then
+  : # already verified above; nothing was downloaded, so nothing to re-check
+elif [ ! -f "$VERIFY" ]; then
   echo "note: $VERIFY not found, skipping the size check"
 elif ! python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn; then
   echo "re-downloading the checkpoints that did not verify"

@@ -326,9 +326,35 @@ No design here is a candidate for anything. An independent forward fold has not
 been run, so these are shapes, not proteins.
 
 ```
+bash scripts/fetch_assets.sh /workspace # the big downloads, on a cheap box first
 bash scripts/runpod_pilot.sh            # paste-and-run on a rented GPU box
 python3 scripts/known_answer_check.py   # spiked real receptor, must score 878.7 Å²
 ```
+
+**Fetch the weights before renting the GPU.** The pipeline needs 5.7 GB of
+checkpoints and 3-4 GB of pip wheels, and on a GPU pod all of that downloads
+while the GPU sits idle and bills.
+[`scripts/fetch_assets.sh`](scripts/fetch_assets.sh) puts them on a volume from
+anywhere — a CPU-only pod, a volume terminal, a laptop — and
+[`scripts/runpod_pilot.sh`](scripts/runpod_pilot.sh) finds them and skips the
+download. It is plain `curl` and does not chmod anything, because a RunPod
+network volume at `/workspace` refuses chmod and kills anything that tries
+(`git clone` included); the one step that might chmod, `pip`, is staged
+elsewhere and copied across.
+
+Sizes and SHA-256s for every checkpoint are pinned in
+[`data/checkpoints.json`](data/checkpoints.json), which exists because nothing
+upstream verifies them: every `RegisteredCheckpoint` in rc-foundry carries
+`sha256=None`, and `foundry install` decides a checkpoint is present by asking
+whether the file exists. A GPU run on 14 December died on a 27 MB
+`rfd3_latest.ckpt` standing in for 2.7 GB, after `foundry install` had printed
+"Installation complete!" over it.
+[`scripts/verify_checkpoints.py`](scripts/verify_checkpoints.py) checks a
+directory against that pin, against the server's `Content-Length`, and against
+the URLs in the installed package — the last of those so that upstream moving a
+file is a loud failure rather than a pin that has quietly stopped describing
+anything. `proteinmpnn` and `solublempnn` are both exactly 6,681,301 bytes and
+are different files, which is the short argument for hashes over sizes.
 
 **What this track still needs.** An independent forward fold: predicting whether
 each designed sequence folds into the backbone it was scored on, by a model that
@@ -379,7 +405,17 @@ src/dq8screen/
   publish.py    the public record
   structure.py  PDB parsing, sequence alignment, Kabsch, Shrake-Rupley SASA
   footprint.py  the covering track: TCR footprint, objective, random-pose null
+  design.py     prepare a remote design run, score what comes back
   cli.py        the commands above
+
+scripts/
+  fetch_assets.sh         the big downloads, before a GPU is rented
+  runpod_pilot.sh         paste-and-run design + score on a rented GPU box
+  verify_checkpoints.py   size, hash and URL checks for the checkpoints
+  known_answer_check.py   a real receptor through the scorer, must give 878.7 Å²
+
+data/
+  checkpoints.json        pinned size + SHA-256 for every checkpoint used
 ```
 
 `structure.py` and `footprint.py` are numpy-only by design and import nothing
