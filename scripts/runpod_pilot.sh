@@ -69,10 +69,16 @@ cd "$WORK"
 # ------------------------------------------------------------- 1. the code
 say "1. dq8-screen"
 if [ -d dq8-screen/.git ]; then
-  git -C dq8-screen pull --ff-only
+  # Do not let this kill the run. A detached HEAD - which is what you get after
+  # checking out a branch by FETCH_HEAD to pick up a fix - has no upstream, so
+  # the pull fails and `set -e` would end the script at step 1. Whatever is
+  # checked out is what the operator asked for.
+  git -C dq8-screen pull --ff-only \
+    || echo "note: could not pull; using the checked-out revision as it stands"
 else
   git clone --depth 1 "$REPO" dq8-screen
 fi
+git -C dq8-screen --no-pager log --oneline -1 || true
 cd dq8-screen
 [ -f "$CAMPAIGN/campaign.yaml" ] \
   || die "$CAMPAIGN/campaign.yaml not found. Is this branch merged yet?"
