@@ -10,9 +10,9 @@
 # What it needs: an NVIDIA GPU with CUDA 12.x, Python 3.12+, ~60 GB of disk,
 # and outbound access to pypi.org, github.com and files.ipd.uw.edu.
 #
-# What it produces: /workspace/dq8-pilot/pilot-results.tar.gz containing the
-# designs, the scores, and timing.json with the measured cost per backbone -
-# which is the pilot's actual purpose.
+# What it produces: pilot-results.tar.gz in the working directory it prints on
+# startup, containing the designs, the scores, and timing.json with the
+# measured cost per backbone - which is the pilot's actual purpose.
 #
 # This script is deliberately loud and fails early. It has never been run
 # against a real GPU, because the container it was written in has none, so
@@ -20,13 +20,35 @@
 
 set -euo pipefail
 
-WORK="${WORK:-/workspace/dq8-pilot}"
 REPO="${REPO:-https://github.com/Halty323/dq8-screen.git}"
 CAMPAIGN="campaigns/dq8-binder-pilot"
-CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
 
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
+
+# Pick a working directory whose filesystem supports chmod. A RunPod network
+# volume mounted at /workspace often does not: `git clone` then dies with
+# "chmod on .git/config.lock failed: Operation not permitted", because git
+# chmods every file it writes. The container disk always works, so probe
+# rather than assume. $WORK still wins if it is set and usable.
+pick_work() {
+  local cand probe
+  for cand in ${WORK:+"$WORK"} /workspace/dq8-pilot /root/dq8-pilot /tmp/dq8-pilot; do
+    mkdir -p "$cand" 2>/dev/null || continue
+    probe="$cand/.chmod-probe"
+    if : >"$probe" 2>/dev/null && chmod 600 "$probe" 2>/dev/null; then
+      rm -f "$probe"
+      printf '%s' "$cand"
+      return 0
+    fi
+    rm -f "$probe" 2>/dev/null || true
+    printf 'note: %s cannot chmod; trying the next location\n' "$cand" >&2
+  done
+  return 1
+}
+WORK="$(pick_work)" || die "no writable directory that supports chmod (tried /workspace, /root, /tmp)."
+CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
+echo "working directory: $WORK"
 
 # ----------------------------------------------------------------- 0. checks
 say "0. environment"
@@ -38,9 +60,11 @@ VRAM_MB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | he
 PYV=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 python3 -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3,12) else 1)' \
   || die "Python $PYV; rc-foundry needs 3.12 or newer."
-echo "python $PYV, ${VRAM_MB} MB VRAM, $(df -BG --output=avail "$(dirname "$WORK")" | tail -1 | tr -d ' ') free"
+FREE_GB=$(df -BG --output=avail "$WORK" | tail -1 | tr -d ' G')
+echo "python $PYV, ${VRAM_MB} MB VRAM, ${FREE_GB}G free on $WORK"
+[ "${FREE_GB:-0}" -ge 20 ] || die "only ${FREE_GB}G free on $WORK; the weights alone need ~15 G."
 
-mkdir -p "$WORK" && cd "$WORK"
+cd "$WORK"
 
 # ------------------------------------------------------------- 1. the code
 say "1. dq8-screen"
