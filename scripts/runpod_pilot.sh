@@ -26,6 +26,48 @@ CAMPAIGN="campaigns/dq8-binder-pilot"
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
+# A heartbeat for the long steps. pip shows a real byte-level bar while it is
+# downloading, but "Installing collected packages" is minutes of silence, and
+# silence on a box that bills by the hour is indistinguishable from a hang.
+# This prints elapsed time and the growing size of site-packages, which is
+# actual progress rather than a spinner.
+_HB_PID=""
+heartbeat_start() {
+  local label="$1" site base
+  # Where pip will actually put things. On Debian/Ubuntu this is the
+  # dist-packages directory, which is what the pod uses.
+  site=$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])" 2>/dev/null || echo "")
+  # -L follows symlinks. On Ubuntu site-packages IS a symlink to dist-packages,
+  # and `du` without -L measures the link itself and reports 0 forever.
+  base=$(du -shL "$site" 2>/dev/null | cut -f1)
+  (
+    t0=$(date +%s)
+    while :; do
+      sleep 30
+      e=$(( $(date +%s) - t0 ))
+      sz=$(du -shL "$site" 2>/dev/null | cut -f1)
+      # Report the size only once it has actually grown. If pip is installing
+      # somewhere else - a venv, a user site - this stays unchanged, and a
+      # constant number would read as "stuck" when nothing is wrong.
+      if [ -n "$sz" ] && [ "$sz" != "$base" ]; then
+        printf '    ... %s: %dm%02ds elapsed, %s in %s\n' \
+          "$label" $((e / 60)) $((e % 60)) "$sz" "$site"
+      else
+        printf '    ... %s: %dm%02ds elapsed\n' "$label" $((e / 60)) $((e % 60))
+      fi
+    done
+  ) &
+  _HB_PID=$!
+}
+heartbeat_stop() {
+  [ -n "$_HB_PID" ] || return 0
+  kill "$_HB_PID" 2>/dev/null || true
+  wait "$_HB_PID" 2>/dev/null || true
+  _HB_PID=""
+}
+# Only ever kills the heartbeat this script started.
+trap heartbeat_stop EXIT
+
 # Pick a working directory whose filesystem supports chmod. A RunPod network
 # volume mounted at /workspace often does not: `git clone` then dies with
 # "chmod on .git/config.lock failed: Operation not permitted", because git
@@ -106,7 +148,17 @@ cd "$WORK"
 
 # --------------------------------------------------------- 3. RFdiffusion3
 say "3. install RFdiffusion3 (this is the slow part, ~5-10 min)"
-python3 -m pip install -q "rc-foundry[rfd3]" || die "pip install rc-foundry failed"
+echo "about 3-4 GB of wheels, most of it torch. pip prints a bar per download;"
+echo "the quiet stretch afterwards is it unpacking them."
+PIP_T0=$(date +%s)
+heartbeat_start "installing"
+# Deliberately NOT -q, and not piped: pip only draws its progress bars to a
+# terminal, so a pipe to tee or grep would silently turn them back off.
+python3 -m pip install --progress-bar on "rc-foundry[rfd3]" \
+  || { heartbeat_stop; die "pip install rc-foundry failed"; }
+heartbeat_stop
+PIP_ELAPSED=$(( $(date +%s) - PIP_T0 ))
+printf 'install finished in %dm%02ds\n' $((PIP_ELAPSED / 60)) $((PIP_ELAPSED % 60))
 python3 -c 'import torch; assert torch.cuda.is_available(), "torch cannot see the GPU"; \
 print("torch", torch.__version__, "| cuda", torch.version.cuda, "|", torch.cuda.get_device_name(0))' \
   || die "torch is installed but cannot use the GPU. Wrong CUDA build?"
