@@ -1,0 +1,257 @@
+"""Preparing a design run, and mapping what comes back into the frame.
+
+The mapping tests carry the weight here. The design step runs on a machine
+this repository never sees, on a tool that relabels chains, and the result is
+fed straight into a scoring function whose thresholds were calibrated on a
+different structure. If the mapping silently picked the wrong chains or
+quietly tolerated a displaced target, every score downstream would be wrong
+and would still look entirely plausible. So the refusals are tested as
+carefully as the successes.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from dq8screen import design as D  # noqa: E402
+from dq8screen import structure as S  # noqa: E402
+from test_structure import atom  # noqa: E402
+
+
+def _pdb(lines: list[str]) -> str:
+    return "\n".join(lines) + "\nEND\n"
+
+
+# A small two-chain "target" plus a "binder", enough to exercise the mapping.
+TARGET_SEQ = "ACDEFGHIKLMNPQRSTVWY" * 3  # 60 residues, no repeats within 20
+AA1_3 = {"A": "ALA", "C": "CYS", "D": "ASP", "E": "GLU", "F": "PHE", "G": "GLY",
+         "H": "HIS", "I": "ILE", "K": "LYS", "L": "LEU", "M": "MET", "N": "ASN",
+         "P": "PRO", "Q": "GLN", "R": "ARG", "S": "SER", "T": "THR", "V": "VAL",
+         "W": "TRP", "Y": "TYR"}
+
+
+def _chain(chain: str, seq: str, origin=(0.0, 0.0, 0.0), start: int = 1,
+           serial: int = 1) -> list[str]:
+    out = []
+    for i, aa in enumerate(seq):
+        x = origin[0] + i * 3.8
+        out.append(atom(serial + i, "CA", AA1_3[aa], chain, start + i,
+                        x, origin[1], origin[2]))
+    return out
+
+
+def _reference() -> list[S.Residue]:
+    return S.parse_pdb(_pdb(
+        _chain("A", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("B", TARGET_SEQ, (0, 10, 0), start=1, serial=200)))
+
+
+def _design(rot=None, shift=None, binder_chain="X", binder_len=12,
+            target_chains=("C", "D")) -> list[S.Residue]:
+    """A design output: relabelled target chains plus a binder chain."""
+    lines = (_chain(target_chains[0], TARGET_SEQ, (0, 0, 0), serial=1)
+             + _chain(target_chains[1], TARGET_SEQ, (0, 10, 0), serial=200)
+             + _chain(binder_chain, TARGET_SEQ[:binder_len], (0, 5, 6),
+                      serial=400))
+    res = S.parse_pdb(_pdb(lines))
+    if rot is None and shift is None:
+        return res
+    rot = np.eye(3) if rot is None else rot
+    shift = np.zeros(3) if shift is None else shift
+    return S.apply_transform(res, rot, shift)
+
+
+# ---------------------------------------------------------------- mapping
+
+def test_mapping_ignores_chain_letters_and_finds_the_binder():
+    ref = _reference()
+    out = D.map_design(_design(), ref, min_match=10)
+    assert out["binder_chains"] == ["X"]
+    assert out["binder_residues"] == 12
+    assert out["target_chain_map"] == {"C": "A", "D": "B"}
+    assert out["rmsd_A"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_a_rigidly_moved_design_is_brought_back_to_the_frame():
+    """The real reason the transform is applied at all.
+
+    A design output that has been rotated and translated as a whole must score
+    identically to one that has not, because it is the same complex.
+    """
+    ref = _reference()
+    ang = 0.9
+    rot = np.array([[np.cos(ang), -np.sin(ang), 0],
+                    [np.sin(ang), np.cos(ang), 0], [0, 0, 1]])
+    moved = D.map_design(_design(rot=rot, shift=np.array([17.0, -4.0, 9.0])),
+                         ref, min_match=10)
+    still = D.map_design(_design(), ref, min_match=10)
+    assert moved["rmsd_A"] == pytest.approx(0.0, abs=1e-6)
+    a = np.concatenate([r.coords for r in moved["binder"]])
+    b = np.concatenate([r.coords for r in still["binder"]])
+    assert np.allclose(a, b, atol=1e-6)
+
+
+def test_a_distorted_target_is_refused_rather_than_scored():
+    """The check that matters most.
+
+    If the returned target is not the structure the thresholds were calibrated
+    on, the honest answer is no answer. A scored-anyway design would look
+    perfectly normal in the output table.
+    """
+    ref = _reference()
+    bad = _design()
+    # Bend the target: displace half of one chain by 6 A.
+    wrecked = []
+    for i, r in enumerate(bad):
+        if r.chain == "C" and i % 2 == 0:
+            wrecked.append(S.Residue(r.chain, r.resid, r.name, r.letter,
+                                     r.atom_names, r.elements,
+                                     r.coords + np.array([0.0, 0.0, 6.0])))
+        else:
+            wrecked.append(r)
+    with pytest.raises(D.DesignError, match="RMSD"):
+        D.map_design(wrecked, ref, min_match=10, max_rmsd_A=1.0)
+
+
+def test_a_design_with_no_binder_is_refused():
+    ref = _reference()
+    target_only = S.parse_pdb(_pdb(
+        _chain("C", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("D", TARGET_SEQ, (0, 10, 0), serial=200)))
+    with pytest.raises(D.DesignError, match="no binder"):
+        D.map_design(target_only, ref, min_match=10)
+
+
+def test_a_structure_unrelated_to_the_target_is_refused():
+    ref = _reference()
+    stranger = S.parse_pdb(_pdb(_chain("Z", "GGGGGGGGGGGGGGGGGGGG", serial=1)))
+    with pytest.raises(D.DesignError):
+        D.map_design(stranger, ref, min_match=10)
+
+
+def test_two_design_chains_are_both_treated_as_binder():
+    ref = _reference()
+    lines = (_chain("C", TARGET_SEQ, (0, 0, 0), serial=1)
+             + _chain("D", TARGET_SEQ, (0, 10, 0), serial=200)
+             + _chain("X", TARGET_SEQ[:9], (0, 5, 6), serial=400)
+             + _chain("Y", TARGET_SEQ[:8], (0, 5, 12), serial=500))
+    out = D.map_design(S.parse_pdb(_pdb(lines)), ref, min_match=10)
+    assert out["binder_chains"] == ["X", "Y"]
+    assert out["binder_residues"] == 17
+
+
+def test_a_long_chain_cannot_claim_a_short_one_by_coincidence():
+    """Regression test for a bug that produced confident wrong numbers.
+
+    A global alignment of a long chain against a short one returns matches by
+    chance - a 431-residue T cell receptor chain matched all 14 residues of the
+    insulin peptide, a perfect score against the reference, and tied with the
+    real peptide. It then claimed that chain and displaced the real one, and
+    the design was either refused for a nonsense reason or scored wrongly.
+
+    The fix requires the matched region to cover most of BOTH chains. Here a
+    120-residue decoy is offered a 14-residue reference chain it has no real
+    relationship to, and must not take it.
+    """
+    ref = S.parse_pdb(_pdb(
+        _chain("A", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("B", TARGET_SEQ[:14], (0, 10, 0), serial=300)))
+    # The binder is long and contains the short chain's sequence inside it.
+    long_binder = TARGET_SEQ[:14] + TARGET_SEQ * 2
+    des = S.parse_pdb(_pdb(
+        _chain("C", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("Z", long_binder, (0, 5, 6), serial=300)
+        + _chain("D", TARGET_SEQ[:14], (0, 10, 0), serial=900)))
+    out = D.map_design(des, ref, min_match=10)
+    assert out["target_chain_map"] == {"C": "A", "D": "B"}
+    assert out["binder_chains"] == ["Z"]
+    assert out["rmsd_A"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_identity_must_cover_the_design_chain_too():
+    ref = S.parse_pdb(_pdb(_chain("A", TARGET_SEQ[:14], serial=1)))
+    sprawling = S.parse_pdb(_pdb(_chain("Z", TARGET_SEQ[:14] + TARGET_SEQ * 3,
+                                        serial=1)))
+    # Matches 14/14 of the reference but only 14/74 of itself: not the target.
+    with pytest.raises(D.DesignError):
+        D.map_design(sprawling, ref, min_match=10)
+
+
+def test_each_reference_chain_is_claimed_at_most_once():
+    """Two identical target chains must not both map onto the same reference
+    chain, which would leave the other unmatched and halve the correspondences."""
+    ref = _reference()
+    out = D.map_design(_design(), ref, min_match=10)
+    assert sorted(out["target_chain_map"].values()) == ["A", "B"]
+    assert out["target_correspondences"] == 120  # both chains, all residues
+
+
+# ------------------------------------------------------------- preparation
+
+def _spec(tmp_path: Path, footprint_id="fp-123456789abc") -> Path:
+    root = tmp_path / "camp"
+    root.mkdir()
+    fp = tmp_path / "fp.json"
+    fp.write_text(json.dumps({
+        "frame": "1JK8", "campaign_id": footprint_id,
+        "residues": ["A/5/GLU", "C/2/VAL"], "free_sasa_A2": 100.0}))
+    spec = {
+        "name": "toy-pilot",
+        "question": "q",
+        "inherits": {"footprint_file": str(fp),
+                     "footprint_campaign_id": "fp-123456789abc"},
+        "reference": {"pdb_id": "1JK8", "alpha_chain": "A", "beta_chain": "B",
+                      "peptide_chain": "C",
+                      "groove_domains": {"alpha1": [1, 84], "beta1": [1, 95]}},
+        "design": {"binder_length_range": [85, 115]},
+        "method": {"probe_radius_A": 1.4, "sasa_points_per_atom": 64,
+                   "clash_distance_A": 2.2, "max_frame_rmsd_A": 1.0},
+        "pass_criteria": {"min_coverage_A2": 867.7, "min_specificity": 0.973,
+                          "max_hard_clashes": 0,
+                          "max_abs_confounder_correlation": 0.5},
+    }
+    (root / "campaign.yaml").write_text(yaml.safe_dump(spec))
+    return root / "campaign.yaml"
+
+
+def test_prepare_refuses_a_footprint_from_a_different_campaign(tmp_path):
+    spec_path = _spec(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["inherits"]["footprint_campaign_id"] = "fp-somethingelse"
+    spec_path.write_text(yaml.safe_dump(spec))
+    with pytest.raises(D.DesignError, match="pinned"):
+        D.prepare(spec_path)
+
+
+def test_prepare_refuses_an_edited_campaign(tmp_path):
+    spec_path = _spec(tmp_path)
+    published = spec_path.parent / "published"
+    published.mkdir()
+    (published / "campaign.registered.json").write_text(json.dumps(
+        {"campaign_id": "toy-pilot-000000000000",
+         "definition_sha256": "0" * 64, "definition": {}}))
+    with pytest.raises(D.DesignError, match="append-only"):
+        D.prepare(spec_path)
+
+
+def test_contig_segments_use_the_residues_actually_present():
+    """1JK8's chain A starts at residue 2, not 1. A contig claiming A1-84
+    would ask RFdiffusion3 for a residue the file does not contain."""
+    res = S.parse_pdb(_pdb(_chain("A", "ACDEF", start=7)))
+    assert D._contig_segment("A", res) == "A7-11"
+
+
+def test_score_designs_refuses_before_registration(tmp_path):
+    spec_path = _spec(tmp_path)
+    (tmp_path / "designs").mkdir()
+    with pytest.raises(D.DesignError, match="not registered"):
+        D.score_designs(spec_path, tmp_path / "designs")

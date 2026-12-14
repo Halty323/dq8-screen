@@ -1,0 +1,136 @@
+# A ten-backbone pilot: can anything be designed onto the DQ8 footprint?
+#
+# THE FIRST CAMPAIGN IN THIS PROJECT THAT GENERATES RATHER THAN RANKS.
+#
+# dq8-tcr-footprint measured the surface three diabetogenic T cell receptors
+# share on HLA-DQ8 + insulin B:9-23: 27 residues, 1,853 A^2, nine of them the
+# peptide. dq8-cover-objective fixed how a protein covering it is scored and
+# showed the score separates a real receptor from 1,000 random orientations of
+# the same protein. This campaign runs RFdiffusion3 at the footprint and scores
+# what comes back.
+#
+# It is a PILOT and it is sized like one: ten backbones, not a hundred. Its
+# first purpose is to measure what a design costs in GPU-minutes, so the full
+# run is budgeted from a measurement instead of from an estimate. Its second is
+# to prove the pipeline end to end, including the part most likely to be
+# silently wrong - putting a returned design back into the reference frame.
+#
+# WHAT IS EXPECTED, DECLARED NOW SO IT CANNOT BE SPUN LATER
+#
+# Very probably zero of ten designs will clear the thresholds. The published
+# precedent for this exact kind of task - a de novo mini-binder against a
+# peptide-MHC complex, Science 10.1126/science.adv3813, July 2025 - sampled 100
+# backbones and 4 passed its in-silico filter. At that rate ten backbones yield
+# 0.4 expected passes. A pilot returning nothing that passes is therefore the
+# EXPECTED OUTCOME and is not evidence that the approach fails; it is evidence
+# about cost. Only a full-scale run can say anything about feasibility.
+#
+# Equally: if several of ten designs clear thresholds set at what a real T cell
+# receptor achieves, the first suspicion must be a bug in the scoring, not a
+# breakthrough. The frame check exists for that reason and is a hard refusal
+# rather than a warning.
+#
+# WHY THE DESIGN TARGET IS TRIMMED AND THE SCORING TARGET IS NOT
+#
+# RFdiffusion3 sees only the groove domains and the peptide: 193 residues, so
+# about 293 tokens with a 100-residue binder. The Ig-like domains underneath
+# carry no part of the footprint and would cost every diffusion step dearly for
+# nothing. But a binder that fits the groove face beautifully while passing
+# through the domain below it is useless, so every returned design is checked
+# for clashes against the FULL structure, which the designer never saw.
+#
+# WHY THERE IS NO FORWARD FOLD YET
+#
+# A design that scores well geometrically is worthless if its sequence does not
+# fold into that shape, and checking that is what the precedent spends most of
+# its compute on. RoseTTAFold3 ships in the same package as RFdiffusion3 and
+# will do it. It is deliberately NOT in this pilot: adding it would double the
+# ways a first run can fail while telling us nothing extra about cost per
+# backbone, which is what the pilot is for. No design from this campaign is a
+# candidate for anything until it has been folded independently.
+#
+# THRESHOLDS ARE INHERITED, NOT CHOSEN HERE
+#
+# Coverage and specificity come from dq8-cover-objective, where they were set
+# at the weakest of four real receptors. They are not adjusted for the fact
+# that a designed protein will find them hard.
+
+name: dq8-binder-pilot
+question: >
+  What does one RFdiffusion3 backbone cost at this target, does the whole
+  prepare-design-score pipeline hold together, and do any of ten designs cover
+  the consensus TCR footprint as well as a real T cell receptor does?
+
+inherits:
+  footprint_file: campaigns/dq8-tcr-footprint/published/consensus_footprint.json
+  footprint_campaign_id: dq8-tcr-footprint-74695f935a19
+  objective_campaign_id: dq8-cover-objective-3eca1dfe9e85
+  note: >
+    Thresholds and footprint are taken as published by those campaigns. Both
+    ids are pinned, so a changed footprint or a re-tuned objective makes this a
+    different campaign rather than a quiet revision of this one.
+
+reference:
+  pdb_id: 1JK8
+  alpha_chain: A
+  beta_chain: B
+  peptide_chain: C
+  groove_domains:
+    alpha1: [1, 84]
+    beta1: [1, 95]
+
+design:
+  engine: RFdiffusion3
+  engine_source: >
+    rc-foundry 1.0.0 from PyPI; checkpoint rfd3_foundry_2025_12_01_remapped.ckpt
+    from files.ipd.uw.edu, installed with `foundry install rfd3`.
+  binder_length_range: [85, 115]
+  backbones: 10
+  diffusion_batch_size: 5
+  n_batches: 2
+  num_timesteps: 200
+  step_scale: 1.5
+  hotspots: consensus footprint of dq8-tcr-footprint, all 27 residues
+  infer_ori_strategy: hotspots
+  remote_target_path: target.pdb
+  sequences_per_backbone: 2
+  sequence_engine: ProteinMPNN via the `mpnn` entry point of the same package
+  note: >
+    Binder length is sampled over a range rather than fixed, which is what
+    makes the size confounder measurable at all: with a fixed length there
+    would be no variation to correlate against.
+
+method:
+  probe_radius_A: 1.4
+  sasa_points_per_atom: 256
+  clash_distance_A: 2.2
+  max_frame_rmsd_A: 1.0
+  scoring_target: >
+    groove domains plus peptide, exactly the complex dq8-cover-objective
+    measured its thresholds on; clashes additionally checked against the full
+    1JK8 structure.
+
+pass_criteria:
+  # Inherited from dq8-cover-objective, at the weakest observed receptor.
+  min_coverage_A2: 867.7
+  min_specificity: 0.973
+  max_hard_clashes: 0
+  max_abs_confounder_correlation: 0.5
+  expected_passing_note: >
+    Zero of ten is the expected result. At the published precedent's rate of 4
+    passing backbones per 100, ten backbones give 0.4 expected passes. Report a
+    null result as a cost measurement, not as a verdict on the approach. More
+    than two passing designs should be treated as a suspected scoring bug until
+    the frame RMSDs and the clash counts have been inspected by hand.
+
+reports:
+  - GPU wall-clock per backbone, and the implied cost of a 100-backbone run
+  - coverage and specificity per design, ranked
+  - correlation of coverage with binder length
+  - every design the frame check refused, and why
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true
+  no_medical_claims: true

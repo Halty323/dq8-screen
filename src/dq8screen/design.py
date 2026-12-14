@@ -1,0 +1,361 @@
+"""Track B, campaign 3: prepare a design run, and score what comes back.
+
+This module is the two ends of a pipeline whose middle runs somewhere else.
+RFdiffusion3 needs a CUDA GPU and this container has none, so the design step
+runs on a rented machine. What has to be right, and what can be tested here, is
+everything either side of it:
+
+  design-prepare   writes the target, the contig and the hotspots, so the
+                   remote run is defined by this repository and not by whatever
+                   was typed into a terminal at the time
+  design-score     maps each returned design back into the reference frame and
+                   scores it on the objective registered in dq8-cover-objective
+
+The mapping is the part worth being careful about. RFdiffusion3 relabels
+chains: a contig of "100,/0,A1-84,/0,B1-95,/0,C1-14" comes back with the binder
+as chain A and the target as B, C, D. Scoring a design against footprint labels
+that no longer refer to the same residues would produce numbers that look fine
+and mean nothing, which is the same class of error as the residue-numbering
+trap in dq8-tcr-footprint. So nothing here trusts a chain letter. Each returned
+structure is matched to the reference by sequence, superposed onto it, and the
+superposition RMSD is checked before any score is reported.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from . import footprint as F
+from . import structure as S
+from .structure import Residue
+
+
+class DesignError(RuntimeError):
+    pass
+
+
+# ------------------------------------------------------------ preparation
+
+def _groove_residues(ref_by: dict, spec: dict) -> dict[str, list[Residue]]:
+    g = {k: tuple(v) for k, v in spec["reference"]["groove_domains"].items()}
+    a, b, c = (spec["reference"]["alpha_chain"], spec["reference"]["beta_chain"],
+               spec["reference"]["peptide_chain"])
+    return {
+        a: [r for r in ref_by[a] if F._in_range(r.resid, *g["alpha1"])],
+        b: [r for r in ref_by[b] if F._in_range(r.resid, *g["beta1"])],
+        c: list(ref_by[c]),
+    }
+
+
+def _contig_segment(chain: str, residues: list[Residue]) -> str:
+    """`A1-84`, using the real first and last residue numbers present."""
+    lo = F._resseq(residues[0].resid)
+    hi = F._resseq(residues[-1].resid)
+    return f"{chain}{lo}-{hi}"
+
+
+def prepare(spec_path: str | Path, *, cache: str | Path | None = None) -> dict:
+    """Write everything the remote design run needs, and register the campaign.
+
+    The design target is the groove domains and the peptide only. The Ig-like
+    domains underneath carry no part of the TCR footprint and would add about
+    280 residues to every diffusion step for nothing. They are NOT discarded:
+    design-score checks every returned design against the full structure for
+    clashes, so a binder that would collide with the lower domains is caught
+    even though the designer never saw them.
+    """
+    spec_path = Path(spec_path)
+    root = spec_path.parent
+    spec = yaml.safe_load(spec_path.read_text())
+    digest = hashlib.sha256(F._canonical(spec).encode()).hexdigest()
+    campaign_id = f"{spec['name']}-{digest[:12]}"
+
+    published = root / "published"
+    published.mkdir(parents=True, exist_ok=True)
+    reg = published / "campaign.registered.json"
+    if reg.exists():
+        prior = json.loads(reg.read_text())
+        if prior["definition_sha256"] != digest:
+            raise DesignError(
+                "campaign.yaml has changed since registration.\n"
+                f"  registered: {prior['campaign_id']}\n"
+                f"  current:    {campaign_id}\n"
+                "A campaign is append-only. Copy the directory and register "
+                "the change as a new campaign.")
+    else:
+        reg.write_text(json.dumps({"campaign_id": campaign_id,
+                                   "definition_sha256": digest,
+                                   "definition": spec}, indent=2, sort_keys=True))
+
+    fp_path = Path(spec["inherits"]["footprint_file"])
+    fp = json.loads(fp_path.read_text())
+    if fp.get("campaign_id") != spec["inherits"]["footprint_campaign_id"]:
+        raise DesignError(
+            f"footprint was published by {fp.get('campaign_id')}, but this "
+            f"campaign is pinned to {spec['inherits']['footprint_campaign_id']}")
+
+    work = root / "_work"
+    work.mkdir(parents=True, exist_ok=True)
+    cache_dir = Path(cache) if cache else work / "structures"
+    ref_path = F.fetch(spec["reference"]["pdb_id"], cache_dir)
+    ref_text = ref_path.read_text()
+    ref_by = S.by_chain(S.parse_pdb(ref_text))
+    kept = _groove_residues(ref_by, spec)
+
+    # The trimmed design target, written in the reference's own numbering.
+    lines = []
+    for chain, residues in kept.items():
+        wanted = {(chain, r.resid) for r in residues}
+        for line in ref_text.splitlines():
+            if not line.startswith("ATOM") or len(line) < 54:
+                continue
+            if (line[21], line[22:27].strip()) in wanted:
+                lines.append(line)
+        lines.append(f"TER   {'':>5}      {'':>3} {chain}")
+    target_pdb = work / "target.pdb"
+    target_pdb.write_text("\n".join(lines) + "\nEND\n")
+
+    # Hotspots: the consensus footprint, in input-file residue labels.
+    hotspots = []
+    for label in fp["residues"]:
+        chain, resid, _ = label.split("/")
+        hotspots.append(f"{chain}{resid}")
+    contig_target = ",/0,".join(_contig_segment(ch, rs) for ch, rs in kept.items())
+
+    d = spec["design"]
+    lo, hi = d["binder_length_range"]
+    designs = {
+        spec["name"]: {
+            "input": str(d.get("remote_target_path", "target.pdb")),
+            "contig": f"{lo}-{hi},/0,{contig_target}",
+            "select_hotspots": ",".join(hotspots),
+            "infer_ori_strategy": "hotspots",
+        }
+    }
+    (work / "designs.json").write_text(json.dumps(designs, indent=2))
+
+    manifest = {
+        "campaign_id": campaign_id,
+        "definition_sha256": digest,
+        "reference_pdb": spec["reference"]["pdb_id"],
+        "reference_sha256": hashlib.sha256(ref_text.encode()).hexdigest(),
+        "target_pdb_sha256": hashlib.sha256(target_pdb.read_bytes()).hexdigest(),
+        "target_residues": {ch: len(rs) for ch, rs in kept.items()},
+        "target_residue_total": sum(len(rs) for rs in kept.values()),
+        "tokens_at_max_binder": sum(len(rs) for rs in kept.values()) + hi,
+        "contig": designs[spec["name"]]["contig"],
+        "hotspots": hotspots,
+        "footprint_campaign_id": fp.get("campaign_id"),
+        "thresholds": spec["pass_criteria"],
+    }
+    (published / "prepared.json").write_text(json.dumps(manifest, indent=2))
+    return manifest
+
+
+# ---------------------------------------------------------------- mapping
+
+def map_design(design_res: list[Residue], reference: list[Residue], *,
+               min_match: int = 40, max_rmsd_A: float = 1.0,
+               min_identity_fraction: float = 0.8) -> dict:
+    """Find the target inside a design output and put it in the reference frame.
+
+    Chain letters are ignored. Every chain of the returned structure is aligned
+    against every reference chain; chains that match one become the target, and
+    whatever is left over is the designed binder. The transform that best fits
+    the matched target onto the reference is then applied to the binder.
+
+    RFdiffusion3 holds the input motif fixed, so in practice the transform is
+    close to the identity and the RMSD close to zero. Checking it anyway is the
+    point: a large RMSD means the structure is not what this scoring assumes,
+    and it is better to refuse than to report a confident wrong number.
+    """
+    ref_by = S.by_chain(reference)
+    des_by = S.by_chain(design_res)
+    ref_seqs = {ch: S.sequence(rs) for ch, rs in ref_by.items()}
+
+    # Score every (design chain, reference chain) pair first, then assign
+    # best-first. Assigning in design-chain order instead looks equivalent and
+    # is not: a long designed chain picks up matches by chance against a short
+    # reference chain, and if it is considered first it can claim that chain
+    # and push the real target chain onto the wrong one. A global alignment of
+    # a 431-residue chain against an 84-residue one returns tens of identical
+    # positions purely by coincidence, which is well above any fixed count.
+    #
+    # Hence min_identity_fraction, applied to BOTH chains rather than to the
+    # reference alone. One-sided is not enough, and the known-answer test
+    # proves it: a 431-residue T cell receptor chain matches all 14 residues of
+    # the insulin peptide by coincidence, scoring a perfect 1.00 against the
+    # reference and tying with the real peptide. Requiring the matched region
+    # to cover most of the design chain too says what is actually meant - that
+    # these are the same molecule, not that one contains a lucky echo of the
+    # other. The receptor scores 14/431 = 0.03 on its own side and is dropped.
+    candidates = []
+    for dch, drs in des_by.items():
+        dseq = S.sequence(drs)
+        for rch, rseq in ref_seqs.items():
+            if not rseq or not dseq:
+                continue
+            matched = S.matched_pairs(dseq, rseq)
+            if len(matched) < min(min_match, len(rseq)):
+                continue
+            if len(matched) < min_identity_fraction * len(rseq):
+                continue
+            if len(matched) < min_identity_fraction * len(dseq):
+                continue
+            candidates.append((len(matched), dch, rch, matched))
+    candidates.sort(key=lambda c: -c[0])
+
+    assigned: dict[str, str] = {}
+    pairs: list[tuple[np.ndarray, np.ndarray]] = []
+    for _, dch, rch, matched in candidates:
+        if dch in assigned or rch in assigned.values():
+            continue
+        assigned[dch] = rch
+        drs = des_by[dch]
+        for di, ri in matched:
+            if drs[di].ca is not None and ref_by[rch][ri].ca is not None:
+                pairs.append((drs[di].ca, ref_by[rch][ri].ca))
+
+    if not assigned:
+        raise DesignError(
+            "no chain of the design matches the reference target; the design "
+            "cannot be placed in the reference frame")
+    binder_chains = [ch for ch in des_by if ch not in assigned]
+    if not binder_chains:
+        raise DesignError("every chain matched the target; no binder was found")
+    if len(pairs) < min_match:
+        raise DesignError(
+            f"only {len(pairs)} target correspondences; expected at least {min_match}")
+
+    mobile = np.array([a for a, _ in pairs])
+    target = np.array([b for _, b in pairs])
+    r, t, rmsd = S.kabsch(mobile, target)
+    if rmsd > max_rmsd_A:
+        raise DesignError(
+            f"target superposition RMSD {rmsd:.2f} A exceeds {max_rmsd_A} A. "
+            "The design's target is not the one it was scored against; refusing "
+            "to report a score.")
+    binder = [x for ch in binder_chains for x in des_by[ch]]
+    return {
+        "binder": S.apply_transform(binder, r, t),
+        "binder_residues": len(binder),
+        "binder_chains": sorted(binder_chains),
+        "target_chain_map": assigned,
+        "target_correspondences": len(pairs),
+        "rmsd_A": round(rmsd, 4),
+    }
+
+
+# ---------------------------------------------------------------- scoring
+
+def score_designs(spec_path: str | Path, design_dir: str | Path, *,
+                  cache: str | Path | None = None) -> dict:
+    """Score every design in a directory against the registered objective."""
+    spec_path = Path(spec_path)
+    root = spec_path.parent
+    spec = yaml.safe_load(spec_path.read_text())
+    digest = hashlib.sha256(F._canonical(spec).encode()).hexdigest()
+    published = root / "published"
+    reg = published / "campaign.registered.json"
+    if not reg.exists():
+        raise DesignError("campaign is not registered; run design-prepare first")
+    if json.loads(reg.read_text())["definition_sha256"] != digest:
+        raise DesignError(
+            "campaign.yaml no longer matches its registration; results now "
+            "would not belong to the published campaign")
+    campaign_id = json.loads(reg.read_text())["campaign_id"]
+
+    fp = json.loads(Path(spec["inherits"]["footprint_file"]).read_text())
+    cache_dir = Path(cache) if cache else root / "_work" / "structures"
+    ref_path = F.fetch(spec["reference"]["pdb_id"], cache_dir)
+    ref_all = S.parse_pdb(ref_path.read_text())
+    ref_by = S.by_chain(ref_all)
+    kept = _groove_residues(ref_by, spec)
+    # Exactly the complex dq8-cover-objective measured its thresholds on.
+    ref_complex = [r for rs in kept.values() for r in rs]
+    labels = [f"{r.chain}/{r.resid}/{r.name}" for r in ref_complex]
+    want = set(fp["residues"])
+    fp_idx = [i for i, lab in enumerate(labels) if lab in want]
+    if len(fp_idx) != len(want):
+        raise DesignError("footprint residues are not all present in the reference")
+
+    meth = spec["method"]
+    probe, npts = float(meth["probe_radius_A"]), int(meth["sasa_points_per_atom"])
+    clash_d = float(meth["clash_distance_A"])
+    free = S.residue_sasa(ref_complex, probe=probe, n_points=npts)
+    crit = spec["pass_criteria"]
+
+    paths = sorted(p for p in Path(design_dir).glob("*.pdb"))
+    if not paths:
+        raise DesignError(f"no .pdb files in {design_dir}")
+
+    rows, errors = [], []
+    for p in paths:
+        try:
+            mapped = map_design(S.parse_pdb(p.read_text()), ref_complex,
+                                max_rmsd_A=float(meth["max_frame_rmsd_A"]))
+        except (DesignError, S.StructureError) as exc:
+            errors.append({"design": p.name, "error": str(exc)})
+            continue
+        binder = mapped["binder"]
+        sc = F.score_pose(ref_complex, fp_idx, binder, probe=probe,
+                          n_points=npts, clash_distance=clash_d, free=free)
+        # Clashes against the FULL structure, including the domains the
+        # designer never saw.
+        full_clash = F.score_pose(ref_all, list(range(len(ref_all))), binder,
+                                  probe=probe, n_points=32,
+                                  clash_distance=clash_d)["hard_clashes"]
+        row = {
+            "design": p.name,
+            "binder_residues": mapped["binder_residues"],
+            "frame_rmsd_A": mapped["rmsd_A"],
+            "coverage_A2": sc["coverage_A2"],
+            "specificity": sc["specificity"],
+            "total_buried_A2": sc["total_buried_A2"],
+            "clashes_groove": sc["hard_clashes"],
+            "clashes_full_structure": full_clash,
+        }
+        row["passes"] = bool(
+            row["coverage_A2"] >= crit["min_coverage_A2"]
+            and row["specificity"] >= crit["min_specificity"]
+            and full_clash <= crit["max_hard_clashes"])
+        rows.append(row)
+
+    rows.sort(key=lambda r: (-r["coverage_A2"], -r["specificity"]))
+    cov = np.array([r["coverage_A2"] for r in rows], dtype=float)
+    size = np.array([r["binder_residues"] for r in rows], dtype=float)
+    r_cov_size = (round(float(np.corrcoef(cov, size)[0, 1]), 4)
+                  if len(rows) > 2 and cov.std() > 0 and size.std() > 0 else None)
+
+    report = {
+        "campaign_id": campaign_id,
+        "designs_scored": len(rows),
+        "designs_rejected": len(errors),
+        "rejections": errors,
+        "passing": sum(1 for r in rows if r["passes"]),
+        "thresholds": {k: crit[k] for k in
+                       ("min_coverage_A2", "min_specificity", "max_hard_clashes")},
+        "expected_passing": crit.get("expected_passing_note"),
+        "confounder": {
+            "r_coverage_vs_binder_residues": r_cov_size,
+            "limit": crit.get("max_abs_confounder_correlation"),
+            "pass": (None if r_cov_size is None
+                     else abs(r_cov_size) < crit["max_abs_confounder_correlation"]),
+        },
+        "best": rows[0] if rows else None,
+        "designs": rows,
+    }
+    published.mkdir(parents=True, exist_ok=True)
+    (published / "designs.json").write_text(json.dumps(report, indent=2))
+    if rows:
+        with (published / "designs.csv").open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    return report

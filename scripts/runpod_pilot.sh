@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+# dq8-binder-pilot: ten RFdiffusion3 backbones at the DQ8 TCR footprint.
+#
+# Paste this into a rented GPU box (RTX 4090 / 24 GB is plenty) and run it.
+# It installs everything, runs the pilot, scores the designs and leaves one
+# tarball to bring home. Nothing here is interactive.
+#
+#   bash runpod_pilot.sh
+#
+# What it needs: an NVIDIA GPU with CUDA 12.x, Python 3.12+, ~60 GB of disk,
+# and outbound access to pypi.org, github.com and files.ipd.uw.edu.
+#
+# What it produces: /workspace/dq8-pilot/pilot-results.tar.gz containing the
+# designs, the scores, and timing.json with the measured cost per backbone -
+# which is the pilot's actual purpose.
+#
+# This script is deliberately loud and fails early. It has never been run
+# against a real GPU, because the container it was written in has none, so
+# every step checks itself rather than assuming the previous one worked.
+
+set -euo pipefail
+
+WORK="${WORK:-/workspace/dq8-pilot}"
+REPO="${REPO:-https://github.com/Halty323/dq8-screen.git}"
+CAMPAIGN="campaigns/dq8-binder-pilot"
+CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
+
+say() { printf '\n=== %s ===\n' "$*"; }
+die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
+
+# ----------------------------------------------------------------- 0. checks
+say "0. environment"
+command -v nvidia-smi >/dev/null || die "no nvidia-smi: this box has no NVIDIA GPU."
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader \
+  || die "nvidia-smi failed"
+VRAM_MB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)
+[ "$VRAM_MB" -ge 15000 ] || die "only ${VRAM_MB} MB of VRAM; need at least ~16 GB."
+PYV=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+python3 -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3,12) else 1)' \
+  || die "Python $PYV; rc-foundry needs 3.12 or newer."
+echo "python $PYV, ${VRAM_MB} MB VRAM, $(df -BG --output=avail "$(dirname "$WORK")" | tail -1 | tr -d ' ') free"
+
+mkdir -p "$WORK" && cd "$WORK"
+
+# ------------------------------------------------------------- 1. the code
+say "1. dq8-screen"
+if [ -d dq8-screen/.git ]; then
+  git -C dq8-screen pull --ff-only
+else
+  git clone --depth 1 "$REPO" dq8-screen
+fi
+cd dq8-screen
+[ -f "$CAMPAIGN/campaign.yaml" ] \
+  || die "$CAMPAIGN/campaign.yaml not found. Is this branch merged yet?"
+python3 -m pip install -q --upgrade pip
+# Scoring needs numpy and pyyaml only; no rdkit, no meeko, no licence.
+python3 -m pip install -q numpy pyyaml
+
+# ------------------------------------------------- 2. target, contig, hotspots
+# Done here rather than typed by hand so the design target is defined by the
+# repository and hashed into the campaign id.
+say "2. prepare the target"
+PYTHONPATH=src python3 -c "
+import sys; sys.path.insert(0,'src')
+from dq8screen import design
+m = design.prepare('$CAMPAIGN/campaign.yaml')
+print('campaign :', m['campaign_id'])
+print('target   :', m['target_residue_total'], 'residues', m['target_residues'])
+print('tokens   :', m['tokens_at_max_binder'], 'at the longest binder')
+print('contig   :', m['contig'])
+print('hotspots :', len(m['hotspots']))
+" || die "design-prepare failed"
+
+cp "$CAMPAIGN/_work/target.pdb" "$CAMPAIGN/_work/designs.json" "$WORK/"
+cd "$WORK"
+
+# --------------------------------------------------------- 3. RFdiffusion3
+say "3. install RFdiffusion3 (this is the slow part, ~5-10 min)"
+python3 -m pip install -q "rc-foundry[rfd3]" || die "pip install rc-foundry failed"
+python3 -c 'import torch; assert torch.cuda.is_available(), "torch cannot see the GPU"; \
+print("torch", torch.__version__, "| cuda", torch.version.cuda, "|", torch.cuda.get_device_name(0))' \
+  || die "torch is installed but cannot use the GPU. Wrong CUDA build?"
+
+say "4. download checkpoints (~several GB, from files.ipd.uw.edu)"
+mkdir -p "$CKPT_DIR"
+foundry install rfd3 --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
+foundry install mpnn --checkpoint-dir "$CKPT_DIR" || echo "note: mpnn checkpoint step returned non-zero; continuing, the sequence step will tell us"
+
+# ------------------------------------------------------------- 5. the run
+# n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
+say "5. design 10 backbones"
+START=$(date +%s)
+rfd3 design \
+  inputs="$WORK/designs.json" \
+  out_dir="$WORK/designs" \
+  ckpt_path="$CKPT_DIR" \
+  n_batches=2 \
+  diffusion_batch_size=5 \
+  inference_sampler.num_timesteps=200 \
+  inference_sampler.step_scale=1.5 \
+  prevalidate_inputs=True \
+  2>&1 | tee "$WORK/rfd3.log" || die "rfd3 design failed; see $WORK/rfd3.log"
+END=$(date +%s)
+ELAPSED=$((END - START))
+
+N_BACKBONES=$(find "$WORK/designs" -name '*.pdb' | wc -l)
+[ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no PDB files; see $WORK/rfd3.log"
+PER=$(python3 -c "print(round($ELAPSED / max($N_BACKBONES,1), 1))")
+echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
+
+# --------------------------------------------------------- 6. sequences
+say "6. ProteinMPNN sequences"
+mkdir -p "$WORK/sequences"
+SEQ_OK=0
+for pdb in "$WORK"/designs/*.pdb; do
+  # Chain A is the designed binder; everything else is the fixed target.
+  mpnn --structure_path "$pdb" \
+       --out_directory "$WORK/sequences" \
+       --designed_chains A \
+       --number_of_batches 2 \
+       --write_fasta 1 \
+    >>"$WORK/mpnn.log" 2>&1 && SEQ_OK=$((SEQ_OK+1)) || true
+done
+echo "sequences written for $SEQ_OK of $N_BACKBONES backbones (see $WORK/mpnn.log)"
+
+# ------------------------------------------------------------ 7. scoring
+# Pure geometry, no GPU. Each design is put back into 1JK8's frame by sequence
+# alignment and Kabsch before anything is reported; a design whose target does
+# not superpose is refused rather than scored.
+# A spiked unit: a real T cell receptor, scored as if it were a design. Its
+# answer is already published, so if this machine disagrees, nothing else it
+# computes should be believed.
+say "7. known-answer check"
+cd "$WORK/dq8-screen"
+python3 scripts/known_answer_check.py \
+  || die "the known-answer check failed: scoring on this box is wrong, so the design scores would be too."
+
+say "8. score against the registered objective"
+PYTHONPATH=src python3 -c "
+import sys, json; sys.path.insert(0,'src')
+from dq8screen import design
+r = design.score_designs('$CAMPAIGN/campaign.yaml', '$WORK/designs')
+print('scored  :', r['designs_scored'], ' refused:', r['designs_rejected'])
+print('passing :', r['passing'], 'of', r['designs_scored'])
+print('thresholds:', r['thresholds'])
+print('r(coverage, binder length):', r['confounder']['r_coverage_vs_binder_residues'])
+print()
+print('%-34s %6s %9s %7s %7s' % ('design','len','coverage','spec','clash'))
+for d in r['designs'][:15]:
+    print('%-34s %6d %9.1f %7.3f %7d' % (d['design'][:34], d['binder_residues'],
+          d['coverage_A2'], d['specificity'], d['clashes_full_structure']))
+for e in r['rejections'][:5]:
+    print('REFUSED', e['design'], '-', e['error'][:100])
+" || die "scoring failed"
+
+# ------------------------------------------------------------- 8. package
+say "9. package"
+python3 - "$WORK" "$ELAPSED" "$N_BACKBONES" "$PER" <<'PY'
+import json, subprocess, sys
+work, elapsed, n, per = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4])
+gpu = subprocess.run(["nvidia-smi","--query-gpu=name,memory.total",
+                      "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
+json.dump({
+    "gpu": gpu,
+    "backbones": n,
+    "design_seconds_total": elapsed,
+    "design_seconds_per_backbone": per,
+    "projected_100_backbone_hours": round(per * 100 / 3600, 2),
+    "note": "Design step only. Install, checkpoint download and scoring excluded.",
+}, open(f"{work}/timing.json", "w"), indent=2)
+print(open(f"{work}/timing.json").read())
+PY
+
+cd "$WORK"
+cp dq8-screen/"$CAMPAIGN"/published/designs.json . 2>/dev/null || true
+cp dq8-screen/"$CAMPAIGN"/published/designs.csv . 2>/dev/null || true
+tar czf pilot-results.tar.gz \
+  designs sequences timing.json designs.json designs.csv \
+  rfd3.log mpnn.log designs.json target.pdb 2>/dev/null || \
+tar czf pilot-results.tar.gz designs timing.json rfd3.log
+
+say "done"
+echo "Bring this back: $WORK/pilot-results.tar.gz"
+ls -lh "$WORK/pilot-results.tar.gz"
+echo
+echo "STOP THE POD when the download finishes - it bills until you do."

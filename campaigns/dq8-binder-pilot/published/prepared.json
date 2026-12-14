@@ -1,0 +1,52 @@
+{
+  "campaign_id": "dq8-binder-pilot-f837ffcff076",
+  "definition_sha256": "f837ffcff0762e4f0fd31df6efbb0568c4a4552b1ea0c39518459e84b75b2cc8",
+  "reference_pdb": "1JK8",
+  "reference_sha256": "15ef365cfd53b02c1e91498b449fbdb684ab2ebc19bb72430eddeddd251820d7",
+  "target_pdb_sha256": "4587f955082c4a77e8af39bf6825d8f097851b988d298ffc77d7b13fbe98b7f7",
+  "target_residues": {
+    "A": 84,
+    "B": 93,
+    "C": 14
+  },
+  "target_residue_total": 191,
+  "tokens_at_max_binder": 306,
+  "contig": "85-115,/0,A2-84,/0,B3-95,/0,C1-14",
+  "hotspots": [
+    "A55",
+    "A57",
+    "A58",
+    "A61",
+    "A62",
+    "A64",
+    "A65",
+    "A68",
+    "B60",
+    "B64",
+    "B66",
+    "B67",
+    "B69",
+    "B70",
+    "B73",
+    "B76",
+    "B77",
+    "B81",
+    "C1",
+    "C2",
+    "C5",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "footprint_campaign_id": "dq8-tcr-footprint-74695f935a19",
+  "thresholds": {
+    "min_coverage_A2": 867.7,
+    "min_specificity": 0.973,
+    "max_hard_clashes": 0,
+    "max_abs_confounder_correlation": 0.5,
+    "expected_passing_note": "Zero of ten is the expected result. At the published precedent's rate of 4 passing backbones per 100, ten backbones give 0.4 expected passes. Report a null result as a cost measurement, not as a verdict on the approach. More than two passing designs should be treated as a suspected scoring bug until the frame RMSDs and the clash counts have been inspected by hand.\n"
+  }
+}

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import dock, footprint, pannet, peptide, publish, receptor, validate, verify
+from . import design, dock, footprint, pannet, peptide, publish, receptor, validate, verify
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -290,6 +290,39 @@ def cmd_cover_score(args) -> int:
     return 0
 
 
+def cmd_design_prepare(args) -> int:
+    """Write the target, contig and hotspots for a remote design run."""
+    m = design.prepare(Path(args.campaign) / "campaign.yaml")
+    print(f"campaign:   {m['campaign_id']}")
+    print(f"target:     {m['target_residue_total']} residues {m['target_residues']}")
+    print(f"tokens:     {m['tokens_at_max_binder']} at the longest binder")
+    print(f"contig:     {m['contig']}")
+    print(f"hotspots:   {len(m['hotspots'])} residues")
+    print(f"\nwritten to {Path(args.campaign) / '_work'}: target.pdb, designs.json")
+    return 0
+
+
+def cmd_design_score(args) -> int:
+    """Score designs returned from a remote run."""
+    r = design.score_designs(Path(args.campaign) / "campaign.yaml", args.designs)
+    print(f"campaign:   {r['campaign_id']}")
+    print(f"scored:     {r['designs_scored']}   refused: {r['designs_rejected']}")
+    print(f"passing:    {r['passing']} of {r['designs_scored']}   "
+          f"thresholds {r['thresholds']}")
+    c = r["confounder"]
+    print(f"r(coverage, binder length): {c['r_coverage_vs_binder_residues']} "
+          f"(limit {c['limit']})")
+    print()
+    print(f"{'design':<34}{'len':>5}{'coverage':>10}{'spec':>8}{'clash':>7}")
+    for d in r["designs"]:
+        print(f"{d['design'][:34]:<34}{d['binder_residues']:>5}"
+              f"{d['coverage_A2']:>10.1f}{d['specificity']:>8.3f}"
+              f"{d['clashes_full_structure']:>7d}")
+    for e in r["rejections"]:
+        print(f"REFUSED {e['design']}: {e['error']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dq8screen", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -318,6 +351,10 @@ def main(argv: list[str] | None = None) -> int:
          "track B: calibrate the covering objective against random poses"),
         ("cover-score", cmd_cover_score,
          "track B: score one designed protein against the published footprint"),
+        ("design-prepare", cmd_design_prepare,
+         "track B: write the target, contig and hotspots for a GPU design run"),
+        ("design-score", cmd_design_score,
+         "track B: score designs returned from a GPU run"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:
@@ -329,6 +366,9 @@ def main(argv: list[str] | None = None) -> int:
         if name == "run":
             sp.add_argument("--unit", type=int, default=None,
                             help="unit index; omit to run every unit")
+        if name == "design-score":
+            sp.add_argument("--designs", required=True,
+                            help="directory of design PDBs from the GPU run")
         if name == "cover-score":
             sp.add_argument("--target", required=True,
                             help="the complex the footprint was published in")
@@ -340,7 +380,8 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     try:
         return args.func(args)
-    except (CampaignError, footprint.FootprintError) as exc:
+    except (CampaignError, footprint.FootprintError,
+            design.DesignError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
