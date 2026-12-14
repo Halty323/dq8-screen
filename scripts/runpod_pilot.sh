@@ -111,6 +111,26 @@ python3 -c 'import torch; assert torch.cuda.is_available(), "torch cannot see th
 print("torch", torch.__version__, "| cuda", torch.version.cuda, "|", torch.cuda.get_device_name(0))' \
   || die "torch is installed but cannot use the GPU. Wrong CUDA build?"
 
+# rc-foundry needs torch >= 2.11. A rented box usually ships an older torch
+# with a torchvision compiled against it, and pip upgrades torch without
+# touching torchvision. The broken torchvision then fails to import halfway
+# through, and because torchmetrics imports it from inside lightning, the
+# failure surfaces as "partially initialized module 'torchvision' has no
+# attribute 'extension'" during `rfd3 design` - nothing to do with rfd3.
+#
+# Nothing in this pipeline uses torchvision: rc-foundry does not depend on it
+# and torchmetrics only touches it when it is importable. So remove it rather
+# than spend several more GB matching its version.
+if python3 -c 'import torchvision' 2>/dev/null; then
+  echo "torchvision imports cleanly; leaving it in place"
+elif python3 -c 'import importlib.util,sys; sys.exit(0 if importlib.util.find_spec("torchvision") else 1)'; then
+  echo "torchvision is installed but broken against this torch; removing it"
+  python3 -m pip uninstall -y -q torchvision torchaudio || true
+  python3 -c 'import importlib.util,sys; sys.exit(1 if importlib.util.find_spec("torchvision") else 0)' \
+    || die "could not remove the broken torchvision"
+fi
+python3 -c 'import lightning' || die "lightning cannot be imported; see the traceback above"
+
 say "4. download checkpoints (~several GB, from files.ipd.uw.edu)"
 mkdir -p "$CKPT_DIR"
 # Both tools look in $FOUNDRY_CHECKPOINT_DIRS before ~/.foundry/checkpoints, so
