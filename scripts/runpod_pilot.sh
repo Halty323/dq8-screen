@@ -228,6 +228,28 @@ foundry install rfd3 proteinmpnn --checkpoint-dir "$CKPT_DIR" \
   || die "checkpoint download failed"
 ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 
+# `foundry install` decides a checkpoint is present by asking whether the file
+# exists. It never checks the size, and every RegisteredCheckpoint carries
+# sha256=None, so nothing is verified. An interrupted download leaves a stub it
+# skips forever while printing "Installation complete!". Seen for real: a 27 MB
+# rfd3_latest.ckpt in place of 2.7 GB, which then kills step 5 with no useful
+# message, after the GPU is rented and the environment is built.
+#
+# So compare what is on disk with what the server says, and if it disagrees,
+# download it again - once. A second failure is not a flaky connection.
+VERIFY="$WORK/dq8-screen/scripts/verify_checkpoints.py"
+if [ ! -f "$VERIFY" ]; then
+  echo "note: $VERIFY not found, skipping the size check"
+elif ! python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn; then
+  echo "re-downloading the checkpoints that did not verify"
+  heartbeat_start "downloading checkpoints"
+  foundry install rfd3 proteinmpnn --force --checkpoint-dir "$CKPT_DIR" \
+    || { heartbeat_stop; die "checkpoint re-download failed"; }
+  heartbeat_stop
+  python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn \
+    || die "checkpoints still do not match the server after re-downloading."
+fi
+
 # ------------------------------------------------------------- 5. the run
 # n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
 say "5. design 10 backbones"
