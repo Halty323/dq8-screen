@@ -237,7 +237,7 @@ ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 #
 # So compare what is on disk with what the server says, and if it disagrees,
 # download it again - once. A second failure is not a flaky connection.
-VERIFY="$WORK/dq8-screen/scripts/verify_checkpoints.py"
+VERIFY="$SRC/scripts/verify_checkpoints.py"
 if [ ! -f "$VERIFY" ]; then
   echo "note: $VERIFY not found, skipping the size check"
 elif ! python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn; then
