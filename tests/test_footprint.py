@@ -121,6 +121,45 @@ def test_clashes_are_counted():
     assert sc["hard_clashes"] >= 1
 
 
+def test_count_clashes_agrees_with_score_pose_exactly():
+    """score_designs wants the clash count against the full structure and
+    nothing else from it. It used to get that by calling score_pose, which
+    recomputed the whole structure's free surface area once per design and
+    threw the answer away - two thirds of the time a design took to score. The
+    two must give the same count, at every distance, or the speed-up has moved
+    a number.
+    """
+    surface = S.parse_pdb(_pdb(_grid("A", 5, 5, 0.0)))
+    for z in (0.5, 1.0, 2.0, 2.3, 4.0, 40.0):
+        candidate = S.parse_pdb(_pdb(
+            [atom(900 + i, "CA", "GLY", "Z", 900 + i, 3.8 * i, 0.0, z)
+             for i in range(3)]))
+        for distance in (1.0, 2.2, 3.5):
+            sc = F.score_pose(surface, [0], candidate, n_points=32,
+                              clash_distance=distance)
+            assert F.count_clashes(surface, candidate,
+                                   clash_distance=distance) == sc["hard_clashes"]
+
+
+def test_count_clashes_is_empty_safe():
+    surface = S.parse_pdb(_pdb(_grid("A", 3, 3, 0.0)))
+    assert F.count_clashes(surface, []) == 0
+    assert F.count_clashes([], surface) == 0
+
+
+def test_candidate_atoms_is_still_reported():
+    """It used to be read off the clash calculation's atom table. That table
+    moved into count_clashes, and a count of atoms is not something to lose
+    quietly from a published row."""
+    surface = S.parse_pdb(_pdb(_grid("A", 3, 3, 0.0)))
+    candidate = S.parse_pdb(_pdb(
+        [atom(900 + i, "CA", "GLY", "Z", 900 + i, 3.8 * i, 0.0, 6.0)
+         for i in range(4)]))
+    sc = F.score_pose(surface, [0], candidate, n_points=32)
+    assert sc["candidate_atoms"] == 4
+    assert sc["candidate_residues"] == 4
+
+
 def test_the_near_residue_shortcut_matches_the_full_calculation():
     """The speed-up must not change a single number.
 

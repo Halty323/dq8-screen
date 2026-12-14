@@ -435,6 +435,28 @@ def _residues_near(complex_res: list[Residue], candidate: list[Residue],
     return sorted(hit)
 
 
+def count_clashes(complex_res: list[Residue], candidate: list[Residue], *,
+                  clash_distance: float = 2.2) -> int:
+    """Atom pairs closer than `clash_distance` between a candidate and a target.
+
+    Pure geometry, and the only part of score_pose that does not need a surface
+    area. Separate because score_designs wants the clash count against the FULL
+    structure - including the domains the designer never saw - and nothing else
+    from it: calling score_pose for that recomputed the whole structure's free
+    surface area on every design and threw the answer away.
+    """
+    cc, _, _ = S.atom_table(complex_res)
+    dc, _, _ = S.atom_table(candidate)
+    if not len(cc) or not len(dc):
+        return 0
+    clashes = 0
+    step = 2048
+    for s in range(0, len(dc), step):
+        d2 = ((dc[s:s + step, None, :] - cc[None, :, :]) ** 2).sum(axis=2)
+        clashes += int((d2 < clash_distance ** 2).sum())
+    return clashes
+
+
 def score_pose(complex_res: list[Residue], footprint_idx: list[int],
                candidate: list[Residue], *, probe: float = 1.4,
                n_points: int = 256, clash_distance: float = 2.2,
@@ -461,14 +483,9 @@ def score_pose(complex_res: list[Residue], footprint_idx: list[int],
     fp = np.array(sorted(footprint_idx), dtype=int)
     total_buried = float(buried.sum())
     fp_buried = float(buried[fp].sum())
-    cc, _, _ = S.atom_table(complex_res)
-    dc, _, _ = S.atom_table(candidate)
-    clashes = 0
-    if len(cc) and len(dc):
-        step = 2048
-        for s in range(0, len(dc), step):
-            d2 = ((dc[s:s + step, None, :] - cc[None, :, :]) ** 2).sum(axis=2)
-            clashes += int((d2 < clash_distance ** 2).sum())
+    clashes = count_clashes(complex_res, candidate,
+                            clash_distance=clash_distance)
+    n_atoms = sum(len(r.coords) for r in candidate)
     return {
         "coverage_A2": round(fp_buried, 1),
         "coverage_fraction_of_footprint": round(fp_buried / float(free[fp].sum()), 4),
@@ -476,7 +493,7 @@ def score_pose(complex_res: list[Residue], footprint_idx: list[int],
         "specificity": round(fp_buried / total_buried, 4) if total_buried > 0 else 0.0,
         "off_footprint_buried_A2": round(total_buried - fp_buried, 1),
         "candidate_residues": len(candidate),
-        "candidate_atoms": int(len(dc)),
+        "candidate_atoms": int(n_atoms),
         "hard_clashes": clashes,
     }
 

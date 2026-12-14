@@ -585,6 +585,32 @@ rf3 fold \
   skip_existing=true \
   || { heartbeat_stop; echo "note: the scramble control did not run"; }
 heartbeat_stop
+# And score them. Folding the decoys without scoring them produces no control
+# at all: the registered limit is a count of how many clear the filter, and
+# until this ran the tarball carried ten predictions and no verdict.
+PYTHONPATH=src python3 -c "
+import sys, json; sys.path.insert(0,'src')
+from dq8screen import fold
+r = fold.score_folds('$CAMPAIGN/campaign.yaml', '$WORK/sequences',
+                     '$WORK/folds_scramble', mode='scramble')
+d = r['decoy']
+print('decoys scored:', d['scrambles_scored'],
+      ' clearing the filter:', d['scrambles_clearing_the_filter'])
+print()
+for row in r['predictions']:
+    print('  %-30s scRMSD %6.3f  pLDDT %s  clears: %s' % (
+        row['design'][:30], row['self_consistency_rmsd_A'],
+        '-' if row['overall_plddt'] is None else '%.3f' % row['overall_plddt'],
+        'YES' if row['folds'] else 'no'))
+print()
+if d['filter_discriminates']:
+    print('CONTROL PASSES: the self-consistency filter is not passing shuffles.')
+else:
+    print('CONTROL FAILS. More than one decoy cleared the filter, so the')
+    print('monomer arm is measuring how foldable an amino-acid composition is,')
+    print('not whether a design folds. Do not report the monomer arm as a')
+    print('screen. The peptide track failed in exactly this way.')
+" || echo "note: scoring the scramble control failed"
 
 # --------------------------------- 13. is the complex arm interpretable?
 say "13. target control: can RF3 fold DQ8 from sequence alone?"
@@ -611,19 +637,32 @@ say "14. complex arm, for whatever survived"
 if [ "${SKIP_COMPLEX:-0}" = 1 ]; then
   echo "SKIP_COMPLEX=1; not run"
 else
-  N_SURVIVORS=$(PYTHONPATH=src python3 -c "
+  # A crash here used to be swallowed and reported as zero survivors, which
+  # reads identically to the pre-registered expected outcome. It is not the
+  # same thing at all, so the two are now told apart.
+  if PYTHONPATH=src python3 -c "
 import sys, json; sys.path.insert(0,'src')
 from pathlib import Path
 from dq8screen import fold
 s = fold.survivors('$CAMPAIGN/campaign.yaml', mode='monomer')
 Path('$WORK/survivors.json').write_text(json.dumps(s['designs'], indent=2))
 print(s['count'])
-" 2>/dev/null || echo 0)
-  echo "$N_SURVIVORS sequence(s) cleared both the geometry and the monomer filter"
-  if [ "${N_SURVIVORS:-0}" -eq 0 ]; then
+" > "$WORK/survivors.count" 2> "$WORK/survivors.err"; then
+    N_SURVIVORS=$(cat "$WORK/survivors.count")
+  else
+    N_SURVIVORS=error
+    echo "THE SURVIVOR GATE FAILED TO RUN. This is not the expected zero:"
+    sed 's/^/    /' "$WORK/survivors.err" | tail -20
+  fi
+  if [ "$N_SURVIVORS" = error ]; then
+    echo "The complex arm is not run, and its absence must be reported as a"
+    echo "step that did not run - not as nothing having survived."
+  elif [ "${N_SURVIVORS:-0}" -eq 0 ]; then
+    echo "0 sequences cleared both the geometry and the monomer filter."
     echo "Nothing to fold as a complex. This is the pre-registered expected"
     echo "outcome, not a failure of the run."
   else
+    echo "$N_SURVIVORS sequence(s) cleared both the geometry and the monomer filter"
     PYTHONPATH=src python3 -c "
 import sys, json; sys.path.insert(0,'src')
 from pathlib import Path

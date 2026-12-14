@@ -289,3 +289,94 @@ def test_prepared_target_has_no_insertion_codes(tmp_path):
     again = S.parse_pdb(out["text"])
     assert [r.resid for r in again] == ["1", "2", "3"]
     assert S.sequence(again) == S.sequence(res)
+
+
+# ------------------------------------- a control must not overwrite results
+# known_answer_check.py scores ONE spiked receptor through score_designs. With
+# publishing on, that single row replaced the campaign's published/designs.json
+# and designs.csv - and for the pilot those two files are the only surviving
+# record of a run on rented hardware that cannot be reproduced, because no seed
+# was registered. Nothing raised; the files were simply the control's.
+
+
+def _local_spec(tmp_path: Path) -> Path:
+    """A registered campaign with a local reference, so nothing is fetched."""
+    structures = tmp_path / "structures"
+    structures.mkdir(exist_ok=True)
+    (structures / "TST.pdb").write_text(_pdb(
+        _chain("A", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("B", TARGET_SEQ, (0, 10, 0), serial=200)
+        + _chain("C", TARGET_SEQ[:14], (0, 20, 0), serial=400)))
+    fp = tmp_path / "fp.json"
+    fp.write_text(json.dumps({"frame": "TST", "campaign_id": "fp-123456789abc",
+                              "residues": ["A/1/ALA", "A/2/CYS", "A/3/ASP"]}))
+    spec = {
+        "name": "toy-publish",
+        "inherits": {"footprint_file": str(fp),
+                     "footprint_campaign_id": "fp-123456789abc"},
+        "reference": {"pdb_id": "TST", "alpha_chain": "A", "beta_chain": "B",
+                      "peptide_chain": "C",
+                      "groove_domains": {"alpha1": [1, 60], "beta1": [1, 60]}},
+        "design": {"binder_length_range": [10, 20]},
+        "method": {"probe_radius_A": 1.4, "sasa_points_per_atom": 32,
+                   "clash_distance_A": 2.2, "max_frame_rmsd_A": 1.0},
+        "pass_criteria": {"min_coverage_A2": 867.7, "min_specificity": 0.973,
+                          "max_hard_clashes": 0,
+                          "max_abs_confounder_correlation": 0.5},
+    }
+    root = tmp_path / "camp"
+    root.mkdir(exist_ok=True)
+    (root / "campaign.yaml").write_text(yaml.safe_dump(spec, sort_keys=True))
+    from dq8screen import footprint as F
+    digest = __import__("hashlib").sha256(F._canonical(spec).encode()).hexdigest()
+    published = root / "published"
+    published.mkdir(exist_ok=True)
+    (published / "campaign.registered.json").write_text(json.dumps({
+        "campaign_id": f"toy-publish-{digest[:12]}",
+        "definition_sha256": digest, "definition": spec}))
+    return root / "campaign.yaml"
+
+
+def _one_design(design_dir: Path, name: str) -> None:
+    design_dir.mkdir(parents=True, exist_ok=True)
+    (design_dir / f"{name}.pdb").write_text(_pdb(
+        _chain("B", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("C", TARGET_SEQ, (0, 10, 0), serial=200)
+        + _chain("D", TARGET_SEQ[:14], (0, 20, 0), serial=400)
+        + _chain("A", "YWVTSRQPNMLK", (0, 3, 3), serial=600)))
+
+
+def test_score_designs_publishes_by_default(tmp_path):
+    spec = _local_spec(tmp_path)
+    _one_design(tmp_path / "designs", "0_model_0")
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures")
+    assert report["designs_scored"] == 1
+    published = spec.parent / "published"
+    assert (published / "designs.json").is_file()
+    assert (published / "designs.csv").is_file()
+
+
+def test_a_control_can_score_without_touching_the_published_results(tmp_path):
+    spec = _local_spec(tmp_path)
+    _one_design(tmp_path / "designs", "0_model_0")
+    published = spec.parent / "published"
+    (published / "designs.json").write_text('{"the real run": true}')
+    (published / "designs.csv").write_text("the real run\n")
+
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+
+    assert report["designs_scored"] == 1          # it still scores
+    assert json.loads((published / "designs.json").read_text()) == {
+        "the real run": True}
+    assert (published / "designs.csv").read_text() == "the real run\n"
+
+
+def test_the_known_answer_control_does_not_publish():
+    """Read off the script itself: the control calls score_designs with a
+    default campaign argument of the PILOT, whose published results are
+    committed to this repository."""
+    source = (Path(__file__).resolve().parents[1] / "scripts"
+              / "known_answer_check.py").read_text()
+    assert "publish=False" in source

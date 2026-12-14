@@ -610,3 +610,281 @@ def test_survivors_refuses_before_both_arms_are_scored(tmp_path):
     (published / "designs.json").write_text(json.dumps({"designs": []}))
     with pytest.raises(FO.FoldError, match="folds_monomer.json"):
         FO.survivors(tmp_path / "campaign" / "campaign.yaml")
+
+
+# ---------------------------------------------- the complex arm's own gate
+# Three of this campaign's registered pass criteria - ipTM, the worst
+# binder-to-target PAE, and the requirement that the PREDICTED complex itself
+# clear coverage and specificity - apply only to the complex arm. They sat in
+# campaign.yaml for a day with no code reading them: score_folds put ipTM and
+# the interface PAE in every row as columns and never compared either with its
+# threshold. A run would have reported "0 passing" for the right reason and
+# the criteria would still have been unimplemented.
+
+
+def _complex_spec(tmp_path: Path, **crit) -> Path:
+    """A campaign with a footprint file and the complex arm's thresholds."""
+    spec_path = _spec(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    reference = S.parse_pdb((tmp_path / "structures" / "TST.pdb").read_text())
+    by = S.by_chain(reference)
+    groove = (by["A"][:60] + by["B"][:60] + by["C"])
+    footprint = tmp_path / "footprint.json"
+    # The footprint is the stretch of the alpha chain the binder sits over.
+    footprint.write_text(json.dumps({"residues": [
+        f"{r.chain}/{r.resid}/{r.name}" for r in groove[:12]]}))
+    spec["inherits"] = {"footprint_file": str(footprint)}
+    spec["pass_criteria"].update({
+        "min_coverage_A2": 1.0, "min_specificity": 0.0, "max_hard_clashes": 0,
+        "min_iptm": 0.50, "max_interface_pae_A": 10.0,
+        "predicted_complex_must_clear_geometry": True,
+    })
+    spec["pass_criteria"].update(crit)
+    root = spec_path.parent
+    (root / "campaign.yaml").write_text(yaml.safe_dump(spec, sort_keys=True))
+    from dq8screen import footprint as F
+    digest = __import__("hashlib").sha256(F._canonical(spec).encode()).hexdigest()
+    (root / "published" / "campaign.registered.json").write_text(json.dumps({
+        "campaign_id": f"test-fold-{digest[:12]}",
+        "definition_sha256": digest, "definition": spec}))
+    return spec_path
+
+
+def _write_complex_prediction(fold_dir: Path, example_id: str,
+                              binder_origin, confidences: dict) -> None:
+    """RF3's complex output: the binder plus the three target chains.
+
+    Written in a rotated, translated frame, because RF3 predicts in its own
+    frame and the scorer has to recover the reference frame by sequence rather
+    than be handed it.
+    """
+    lines = (_chain("B", TARGET_SEQ, (0, 0, 0), serial=1)
+             + _chain("C", TARGET_SEQ, (0, 10, 0), serial=200)
+             + _chain("D", TARGET_SEQ[:14], (0, 20, 0), serial=400)
+             + _chain("A", BINDER_SEQ, binder_origin, serial=600))
+    moved = S.apply_transform(S.parse_pdb(_pdb(lines)), _rotation(1.1),
+                              np.array([30.0, -7.0, 2.0]))
+    base = fold_dir / example_id
+    base.mkdir(parents=True, exist_ok=True)
+    out = []
+    for i, residue in enumerate(moved):
+        ca = residue.ca
+        out.append(
+            f"ATOM  {i + 1:5d}  CA  {residue.name} {residue.chain}{i + 1:4d}    "
+            f"{ca[0]:8.3f}{ca[1]:8.3f}{ca[2]:8.3f}  1.00  0.00           C")
+    (base / f"{example_id}_model.pdb").write_text(_pdb(out))
+    (base / f"{example_id}_summary_confidences.json").write_text(
+        json.dumps(confidences))
+
+
+def _conf(iptm: float, pae: float, plddt: float = 0.91) -> dict:
+    return {"overall_plddt": plddt, "ptm": 0.8, "iptm": iptm,
+            "has_clash": False, "ranking_score": 0.8,
+            "chain_pair_pae": [[None, pae, 3.0, 4.0],
+                               [pae, None, 3.0, 4.0],
+                               [3.0, 3.0, None, 3.0],
+                               [4.0, 4.0, 3.0, None]]}
+
+
+def _complex_run(tmp_path: Path, cases: dict, **crit) -> dict:
+    seqs = tmp_path / "seqs"
+    seqs.mkdir(exist_ok=True)
+    folds = tmp_path / "folds_complex"
+    folds.mkdir(exist_ok=True)
+    spec = _complex_spec(tmp_path, **crit)
+    for name, (origin, conf) in cases.items():
+        _mpnn_design(seqs, name, BINDER_SEQ)
+        _write_complex_prediction(folds, f"{name}__complex", origin, conf)
+    return FO.score_folds(spec, seqs, folds, mode="complex",
+                          cache=tmp_path / "structures")
+
+
+ON_THE_PATCH = (0, 3.0, 3.0)      # close enough to bury area, no clash
+BURIED_IN_IT = (0, 0.0, 0.4)      # inside the target: clashes
+
+
+def test_the_complex_arm_applies_all_four_registered_criteria(tmp_path):
+    """Every one of them can fail on its own, and all of them are conjunctive."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0)),   # passes
+        "0_model_0_b0_d1": (ON_THE_PATCH, _conf(0.20, 6.0)),   # ipTM too low
+        "0_model_0_b0_d2": (ON_THE_PATCH, _conf(0.80, 19.0)),  # PAE too high
+        "0_model_0_b0_d3": (BURIED_IN_IT, _conf(0.80, 6.0)),   # clashes
+        "0_model_0_b0_d4": (ON_THE_PATCH, _conf(0.80, 6.0, plddt=0.40)),
+    })
+    rows = {r["design"]: r for r in report["predictions"]}
+    assert report["predictions_scored"] == 5
+
+    good = rows["0_model_0_b0_d0"]
+    assert good["predicted_coverage_A2"] > 0
+    assert good["predicted_clashes_full_structure"] == 0
+    assert good["predicted_complex_clears_geometry"] is True
+    assert good["iptm_ok"] is True and good["interface_pae_ok"] is True
+    assert good["folds"] is True
+
+    low_iptm = rows["0_model_0_b0_d1"]
+    assert low_iptm["iptm_ok"] is False
+    assert low_iptm["predicted_complex_clears_geometry"] is True
+    assert low_iptm["folds"] is False
+
+    bad_pae = rows["0_model_0_b0_d2"]
+    assert bad_pae["interface_pae_ok"] is False
+    assert bad_pae["iptm_ok"] is True
+    assert bad_pae["folds"] is False
+
+    clashing = rows["0_model_0_b0_d3"]
+    assert clashing["predicted_clashes_full_structure"] > 0
+    assert clashing["predicted_complex_clears_geometry"] is False
+    assert clashing["folds"] is False
+
+    # And the fold criteria still bite in this arm.
+    assert rows["0_model_0_b0_d4"]["folds"] is False
+    assert report["folding"] == 1
+
+
+def test_the_complex_arm_recovers_the_frame_it_was_given(tmp_path):
+    """The prediction is written rotated and translated. If the frame were not
+    recovered the binder would be measured somewhere off the target and every
+    coverage would be zero, with no error raised."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))})
+    row = report["predictions"][0]
+    assert row["predicted_frame_rmsd_A"] == pytest.approx(0.0, abs=1e-2)
+    assert row["predicted_coverage_A2"] > 0
+
+
+def test_a_predicted_complex_that_misses_the_footprint_fails_on_coverage(tmp_path):
+    """Nothing in the monomer arm can catch this: the sequence folds, the
+    model is confident, and the binder is simply not on the patch."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": ((0, 40.0, 40.0), _conf(0.80, 6.0))},
+        min_coverage_A2=1.0)
+    row = report["predictions"][0]
+    assert row["self_consistency_rmsd_A"] == pytest.approx(0.0, abs=1e-2)
+    assert row["predicted_coverage_A2"] == 0.0
+    assert row["predicted_complex_clears_geometry"] is False
+    assert row["folds"] is False
+
+
+def test_the_monomer_arm_says_which_criteria_it_did_not_apply(tmp_path):
+    """A monomer has no target in it, so ipTM, the interface PAE and the
+    geometry of the predicted complex cannot be judged there. The report says
+    so rather than leaving a reader to assume every registered criterion was
+    checked."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    folds = tmp_path / "folds"
+    folds.mkdir()
+    spec = _complex_spec(tmp_path)
+    good = _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    _write_prediction(folds, "0_model_0_b0_d0__monomer",
+                      _binder_only(good),
+                      {"overall_plddt": 0.91, "ptm": 0.8, "iptm": None,
+                       "has_clash": False, "ranking_score": 0.8})
+    report = FO.score_folds(spec, seqs, folds, mode="monomer",
+                            cache=tmp_path / "structures")
+    assert report["thresholds"]["not_applied_in_this_arm"] == [
+        "min_iptm", "max_interface_pae_A",
+        "predicted_complex_must_clear_geometry"]
+    row = report["predictions"][0]
+    assert "predicted_coverage_A2" not in row
+    assert row["folds"] is True
+
+
+# ------------------------------------------------------- the decoy control
+# The campaign registers ten composition-preserving shuffles through the same
+# monomer path, and reads the control off how many clear the filter. The
+# scrambles were being folded and never scored: the run produced ten
+# predictions and no verdict, and the control the peptide track was saved by
+# would have been reported as "run".
+
+
+def test_scramble_consistency_is_positional_and_exact():
+    binder = _helixish(BINDER_SEQ, seed=1)
+    moved = S.apply_transform(binder, _rotation(0.9), np.array([4.0, -2.0, 7.0]))
+    got = FO.scramble_consistency(moved, binder)
+    assert got["rmsd_A"] == pytest.approx(0.0, abs=1e-6)
+    assert got["aligned_residues"] == len(BINDER_SEQ)
+    assert got["identity"] is None
+
+
+def test_scramble_consistency_refuses_a_different_length():
+    binder = _helixish(BINDER_SEQ, seed=1)
+    with pytest.raises(FO.FoldError, match="same length"):
+        FO.scramble_consistency(binder[:-3], binder)
+
+
+def test_an_alignment_would_not_survive_a_shuffle():
+    """Why the decoy gets a positional rule and not self_consistency's.
+
+    The decoy's sequence is a permutation of the design's, so a global
+    alignment of the two finds only what the shuffle left collinear. On this
+    sequence it falls under the minimum overlap and self_consistency refuses -
+    the control would return an error instead of a number, for every decoy
+    unlucky enough to shuffle badly, and a number for the rest. Two different
+    correspondence rules inside one control is worse than either.
+    """
+    design = _helixish(BINDER_SEQ, seed=1)
+    shuffled = FO.scramble(BINDER_SEQ, 20261214)
+    assert sorted(shuffled) == sorted(BINDER_SEQ)
+    prediction = _helixish(shuffled, seed=1)
+    with pytest.raises(FO.FoldError):
+        FO.self_consistency(prediction, design)
+    # The positional rule gives the same answer it would for any decoy.
+    assert FO.scramble_consistency(prediction, design)["rmsd_A"] == pytest.approx(
+        0.0, abs=1e-6)
+
+
+def _decoy_run(tmp_path: Path, plddts: list[float], jitters: list[float]) -> dict:
+    seqs = tmp_path / "seqs"
+    seqs.mkdir(exist_ok=True)
+    folds = tmp_path / "folds_scramble"
+    folds.mkdir(exist_ok=True)
+    spec = _spec(tmp_path)
+    for i, (plddt, jitter) in enumerate(zip(plddts, jitters)):
+        name = f"0_model_{i}_b0_d0"
+        design = _mpnn_design(seqs, name, BINDER_SEQ)
+        binder = _binder_only(design)
+        shape = (binder if jitter == 0.0
+                 else _helixish(BINDER_SEQ, jitter=jitter, seed=i + 2))
+        _write_prediction(folds, f"{name}__scramble", shape,
+                          {"overall_plddt": plddt, "ptm": 0.5, "iptm": None,
+                           "has_clash": False, "ranking_score": 0.5})
+    return FO.score_folds(spec, seqs, folds, mode="scramble",
+                          cache=tmp_path / "structures")
+
+
+def test_the_decoy_control_states_its_verdict(tmp_path):
+    """One decoy clearing the filter is within the registered limit."""
+    report = _decoy_run(tmp_path,
+                        plddts=[0.91] + [0.30] * 9,
+                        jitters=[0.0] + [4.0] * 9)
+    assert report["predictions_scored"] == 10
+    decoy = report["decoy"]
+    assert decoy["scrambles_scored"] == 10
+    assert decoy["scrambles_clearing_the_filter"] == 1
+    assert decoy["filter_discriminates"] is True
+    assert "caveat" not in decoy
+
+
+def test_the_decoy_control_fails_when_the_filter_passes_shuffles(tmp_path):
+    """Two of ten is over the limit, and the verdict says so rather than
+    leaving a table of ten rows for a reader to judge."""
+    report = _decoy_run(tmp_path,
+                        plddts=[0.91, 0.88] + [0.30] * 8,
+                        jitters=[0.0, 0.0] + [4.0] * 8)
+    decoy = report["decoy"]
+    assert decoy["scrambles_clearing_the_filter"] == 2
+    assert decoy["filter_discriminates"] is False
+
+
+def test_the_decoy_control_says_when_it_did_not_get_ten(tmp_path):
+    report = _decoy_run(tmp_path, plddts=[0.30] * 4, jitters=[4.0] * 4)
+    assert "caveat" in report["decoy"]
+    assert "ten" in report["decoy"]["caveat"]
+
+
+def test_score_folds_refuses_an_unknown_mode(tmp_path):
+    spec = _spec(tmp_path)
+    with pytest.raises(FO.FoldError, match="monomer, complex or scramble"):
+        FO.score_folds(spec, tmp_path, tmp_path, mode="dimer")
