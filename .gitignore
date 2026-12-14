@@ -10,9 +10,16 @@ bin/
 # campaigns/dq8-peptide-competition/SURVEY.md
 peptide-data
 
-# Output of scripts/runpod_pilot.sh when it is run from inside the checkout:
-# designs, sequences, checkpoints, logs and the tarball to bring home.
-dq8-pilot/
+# Output of the pod scripts when they are run from inside the checkout:
+# designs, sequences, predictions, checkpoints and the tarball to bring home.
+# ANCHORED WITH A LEADING SLASH ON PURPOSE. Unanchored, `dq8-binder-fold/`
+# matches a directory of that name at any depth, which silently excluded the
+# whole of campaigns/dq8-binder-fold/ - campaign definition, registration and
+# write-up - from `git add -A`. Caught by `git check-ignore`, not by anything
+# complaining.
+/dq8-pilot/
+/dq8-binder-fold/
+/dq8-assets/
 
 # Editable install metadata
 *.egg-info/

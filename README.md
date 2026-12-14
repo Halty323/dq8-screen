@@ -331,13 +331,64 @@ No design here is a candidate for anything. An independent forward fold has not
 been run, so these are shapes, not proteins.
 
 ```
+bash scripts/fetch_assets.sh /workspace # the big downloads, on a cheap box first
 bash scripts/runpod_pilot.sh            # paste-and-run on a rented GPU box
 python3 scripts/known_answer_check.py   # spiked real receptor, must score 878.7 Å²
 ```
 
-**What this track still needs.** An independent forward fold: predicting whether
-each designed sequence folds into the backbone it was scored on, by a model that
-did not generate it. RoseTTAFold3 ships in the same package and has not been run.
+**Fetch the weights before renting the GPU.** The pipeline needs 5.7 GB of
+checkpoints and 3-4 GB of pip wheels, and on a GPU pod all of that downloads
+while the GPU sits idle and bills.
+[`scripts/fetch_assets.sh`](scripts/fetch_assets.sh) puts them on a volume from
+anywhere — a CPU-only pod, a volume terminal, a laptop — and
+[`scripts/runpod_pilot.sh`](scripts/runpod_pilot.sh) finds them and skips the
+download. It is plain `curl` and does not chmod anything, because a RunPod
+network volume at `/workspace` refuses chmod and kills anything that tries
+(`git clone` included); the one step that might chmod, `pip`, is staged
+elsewhere and copied across.
+
+Sizes and SHA-256s for every checkpoint are pinned in
+[`data/checkpoints.json`](data/checkpoints.json), which exists because nothing
+upstream verifies them: every `RegisteredCheckpoint` in rc-foundry carries
+`sha256=None`, and `foundry install` decides a checkpoint is present by asking
+whether the file exists. A GPU run on 14 December died on a 27 MB
+`rfd3_latest.ckpt` standing in for 2.7 GB, after `foundry install` had printed
+"Installation complete!" over it.
+[`scripts/verify_checkpoints.py`](scripts/verify_checkpoints.py) checks a
+directory against that pin, against the server's `Content-Length`, and against
+the URLs in the installed package — the last of those so that upstream moving a
+file is a loud failure rather than a pin that has quietly stopped describing
+anything. `proteinmpnn` and `solublempnn` are both exactly 6,681,301 bytes and
+are different files, which is the short argument for hashes over sizes.
+
+**[`dq8-binder-fold/REGISTERED.md`](campaigns/dq8-binder-fold/REGISTERED.md)** —
+the next campaign, **registered and not yet run**. Campaign id
+`dq8-binder-fold-bc136b1ae82c`. Three changes from the pilot, each argued from
+its numbers rather than guessed: binders of **60–85 aa** instead of 85–115,
+because 90 residues already spills off the patch; **100 backbones** instead of
+ten, because ten could never say anything about yield; and **the forward fold**,
+which is the point — RoseTTAFold3 on every designed sequence, asking whether it
+comes back as the backbone it was written for. Plus a seed, registered before
+the run this time.
+
+It carries one sharp prediction with its comparison numbers already inside the
+hash (H1: shorter binders spill less, one-sided Mann-Whitney against the
+pilot's ten off-footprint values), four controls that can each refuse an arm
+rather than caveat it, and four confounder limits. Expected outcome: zero
+designs passing. More than ten passing is registered in advance as a suspected
+bug rather than a result.
+
+The one number nobody has is what a forward fold costs: it has never been run
+here, and 400 sequences could be twenty minutes or eight hours. So the script
+folds five, measures, projects, and stops if the projection exceeds the
+registered budget. That measurement is the campaign's floor — even with nothing
+passing, the run returns what a fold costs on known hardware, which is what any
+later design round has to be budgeted from.
+
+```
+bash scripts/fetch_assets.sh /workspace   # the big downloads, off-GPU, first
+bash scripts/runpod_fold.sh               # then design, sequence, score, fold
+```
 
 ## The volunteer compute application
 
@@ -429,7 +480,20 @@ src/dq8screen/
   publish.py    the public record
   structure.py  PDB parsing, sequence alignment, Kabsch, Shrake-Rupley SASA
   footprint.py  the covering track: TCR footprint, objective, random-pose null
+  design.py     prepare a remote design run, score what comes back
+  fold.py       the forward fold: self-consistency, controls, the survivors gate
   cli.py        the commands above
+
+scripts/
+  fetch_assets.sh         the big downloads, before a GPU is rented
+  runpod_pilot.sh         paste-and-run design + score on a rented GPU box
+  runpod_fold.sh          the same, plus sequences and the forward fold
+  fold_controls.py        the target-interpretability control for the fold arm
+  verify_checkpoints.py   size, hash and URL checks for the checkpoints
+  known_answer_check.py   a real receptor through the scorer, must give 878.7 Å²
+
+data/
+  checkpoints.json        pinned size + SHA-256 for every checkpoint used
 
 src/dq8net/      the volunteer compute application (see docs/dq8net.md)
   protocol.py    what a work unit is, how it is hashed, how answers are compared

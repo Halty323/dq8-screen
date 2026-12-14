@@ -357,6 +357,12 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             "coverage_A2": sc["coverage_A2"],
             "specificity": sc["specificity"],
             "total_buried_A2": sc["total_buried_A2"],
+            # Area buried somewhere other than the footprint. Derived, not
+            # measured separately, but worth a column of its own: it is the
+            # quantity the pilot actually failed on, and reading it off two
+            # other columns by hand is how a comparison gets mistyped.
+            "off_footprint_A2": round(
+                sc["total_buried_A2"] - sc["coverage_A2"], 1),
             "clashes_groove": sc["hard_clashes"],
             "clashes_full_structure": full_clash,
         }
@@ -390,6 +396,28 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
         "best": rows[0] if rows else None,
         "designs": rows,
     }
+
+    # Registered hypotheses, if this campaign has any. The comparison values
+    # live in campaign.yaml and are therefore inside the hash: they cannot be
+    # chosen after the result is known, which is the only thing that makes a
+    # comparison against an earlier campaign's published numbers worth making.
+    hypotheses = spec.get("hypotheses") or {}
+    h1 = hypotheses.get("H1_shorter_binders_spill_less")
+    if h1 and len(rows) > 2:
+        from . import fold as FO  # local: only campaigns with an H1 need it
+        here = [r["off_footprint_A2"] for r in rows]
+        there = [float(v) for v in h1["pilot_off_footprint_A2"]]
+        result = FO.mann_whitney_u(here, there, alternative="less")
+        result.update({
+            "prediction": h1["prediction"],
+            "this_campaign_median_A2": round(float(np.median(here)), 1),
+            "comparison_median_A2": round(float(np.median(there)), 1),
+            "comparison_group": h1.get("comparison_group"),
+            "alpha": 0.05,
+            "supported": bool(result["p"] < 0.05),
+            "caveat": h1.get("caveat"),
+        })
+        report["H1_shorter_binders_spill_less"] = result
     published.mkdir(parents=True, exist_ok=True)
     (published / "designs.json").write_text(json.dumps(report, indent=2))
     if rows:
