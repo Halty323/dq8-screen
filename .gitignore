@@ -9,3 +9,7 @@ bin/
 # Peptide data: large downloads, fetched by the commands in
 # campaigns/dq8-peptide-competition/SURVEY.md
 peptide-data
+
+# Output of scripts/runpod_pilot.sh when it is run from inside the checkout:
+# designs, sequences, checkpoints, logs and the tarball to bring home.
+dq8-pilot/
