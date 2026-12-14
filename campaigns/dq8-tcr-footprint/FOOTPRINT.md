@@ -81,9 +81,18 @@ surface being small.
 
 **The consensus footprint, in 1JK8 numbering:**
 
-- DQα (8): Gln57, Thr61, Asn62, Val65, Ala68, Lys69, Arg70, Ala72
-- DQβ (10): Glu66, Glu69, Thr71, Thr77, Arg79, Arg80, Thr81, Leu85, Gln87, Arg89
+- DQα (8): Asp55, Gln57, Phe58, Thr61, Asn62, Ala64, Val65, His68
+- DQβ (10): Tyr60, Gln64, Glu66, Val67, Glu69, Arg70, Ala73, Asp76, Thr77, His81
 - insulin peptide (9): Leu1, Val2, Leu5, Leu7, Val8, Gly10, Glu11, Arg12, Gly13
+
+> **Correction, 14 December 2026.** The first version of this file, merged in
+> PR 5, gave wrong residue identities on the DQα and DQβ lines. They were not
+> read from `published/consensus_footprint.json`; they were written from
+> memory of a diagnostic printout and were partly invented. The peptide line
+> was correct. No computed result is affected — every number in this report
+> came from the run, and `consensus_footprint.json` has been right throughout,
+> which is what the code and the hotspot selection read. Only this prose list
+> was wrong. The authoritative list is the JSON file, not this file.
 
 Nine of 27 residues are the peptide itself. That is the clinically important
 part of this result and the reason P5 was a pass/fail criterion rather than an

@@ -1,0 +1,75 @@
+{
+  "campaign_id": "dq8-binder-pilot-f837ffcff076",
+  "definition": {
+    "design": {
+      "backbones": 10,
+      "binder_length_range": [
+        85,
+        115
+      ],
+      "diffusion_batch_size": 5,
+      "engine": "RFdiffusion3",
+      "engine_source": "rc-foundry 1.0.0 from PyPI; checkpoint rfd3_foundry_2025_12_01_remapped.ckpt from files.ipd.uw.edu, installed with `foundry install rfd3`.\n",
+      "hotspots": "consensus footprint of dq8-tcr-footprint, all 27 residues",
+      "infer_ori_strategy": "hotspots",
+      "n_batches": 2,
+      "note": "Binder length is sampled over a range rather than fixed, which is what makes the size confounder measurable at all: with a fixed length there would be no variation to correlate against.\n",
+      "num_timesteps": 200,
+      "remote_target_path": "target.pdb",
+      "sequence_engine": "ProteinMPNN via the `mpnn` entry point of the same package",
+      "sequences_per_backbone": 2,
+      "step_scale": 1.5
+    },
+    "inherits": {
+      "footprint_campaign_id": "dq8-tcr-footprint-74695f935a19",
+      "footprint_file": "campaigns/dq8-tcr-footprint/published/consensus_footprint.json",
+      "note": "Thresholds and footprint are taken as published by those campaigns. Both ids are pinned, so a changed footprint or a re-tuned objective makes this a different campaign rather than a quiet revision of this one.\n",
+      "objective_campaign_id": "dq8-cover-objective-3eca1dfe9e85"
+    },
+    "method": {
+      "clash_distance_A": 2.2,
+      "max_frame_rmsd_A": 1.0,
+      "probe_radius_A": 1.4,
+      "sasa_points_per_atom": 256,
+      "scoring_target": "groove domains plus peptide, exactly the complex dq8-cover-objective measured its thresholds on; clashes additionally checked against the full 1JK8 structure.\n"
+    },
+    "name": "dq8-binder-pilot",
+    "pass_criteria": {
+      "expected_passing_note": "Zero of ten is the expected result. At the published precedent's rate of 4 passing backbones per 100, ten backbones give 0.4 expected passes. Report a null result as a cost measurement, not as a verdict on the approach. More than two passing designs should be treated as a suspected scoring bug until the frame RMSDs and the clash counts have been inspected by hand.\n",
+      "max_abs_confounder_correlation": 0.5,
+      "max_hard_clashes": 0,
+      "min_coverage_A2": 867.7,
+      "min_specificity": 0.973
+    },
+    "publishing": {
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "no_medical_claims": true,
+      "publish_negatives": true
+    },
+    "question": "What does one RFdiffusion3 backbone cost at this target, does the whole prepare-design-score pipeline hold together, and do any of ten designs cover the consensus TCR footprint as well as a real T cell receptor does?\n",
+    "reference": {
+      "alpha_chain": "A",
+      "beta_chain": "B",
+      "groove_domains": {
+        "alpha1": [
+          1,
+          84
+        ],
+        "beta1": [
+          1,
+          95
+        ]
+      },
+      "pdb_id": "1JK8",
+      "peptide_chain": "C"
+    },
+    "reports": [
+      "GPU wall-clock per backbone, and the implied cost of a 100-backbone run",
+      "coverage and specificity per design, ranked",
+      "correlation of coverage with binder length",
+      "every design the frame check refused, and why"
+    ]
+  },
+  "definition_sha256": "f837ffcff0762e4f0fd31df6efbb0568c4a4552b1ea0c39518459e84b75b2cc8"
+}
