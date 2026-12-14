@@ -187,3 +187,85 @@ def test_contacts_are_symmetric_and_respect_the_cutoff():
     hit_a, hit_b = S.contact_residues(a, b, cutoff=4.5)
     assert hit_a == {0} and hit_b == {0}
     assert S.contact_residues(a, b, cutoff=3.5) == (set(), set())
+
+
+# ----------------------------------------------------------------- mmCIF
+
+def _cif(rows: list[str], columns: list[str] | None = None) -> str:
+    cols = columns or [
+        "group_PDB", "id", "type_symbol", "label_atom_id", "label_alt_id",
+        "label_comp_id", "label_asym_id", "label_seq_id", "Cartn_x",
+        "Cartn_y", "Cartn_z", "pdbx_PDB_model_num"]
+    head = "\n".join(f"_atom_site.{c}" for c in cols)
+    return f"data_test\n#\nloop_\n{head}\n" + "\n".join(rows) + "\n#\n"
+
+
+def test_mmcif_without_auth_fields_still_parses():
+    """A design written by the diffusion tool need not carry auth_* columns,
+    only label_*. Falling back to those is what makes its output readable."""
+    res = S.parse_mmcif(_cif([
+        "ATOM 1 N N . ALA A 1 0.000 0.000 0.000 1",
+        "ATOM 2 C CA . ALA A 1 1.500 0.000 0.000 1",
+        "ATOM 3 C CA . GLY A 2 4.000 0.000 0.000 1",
+    ]))
+    assert S.sequence(res) == "AG"
+    assert [r.chain for r in res] == ["A", "A"]
+    assert [r.resid for r in res] == ["1", "2"]
+    assert np.allclose(res[0].ca, [1.5, 0, 0])
+
+
+def test_mmcif_stops_after_the_first_model():
+    res = S.parse_mmcif(_cif([
+        "ATOM 1 C CA . ALA A 1 0.000 0.000 0.000 1",
+        "ATOM 2 C CA . GLY A 2 4.000 0.000 0.000 1",
+        "ATOM 3 C CA . TRP A 1 9.000 0.000 0.000 2",
+    ]))
+    assert S.sequence(res) == "AG"
+
+
+def test_mmcif_drops_hydrogens_waters_and_second_altlocs():
+    res = S.parse_mmcif(_cif([
+        "ATOM 1 C CA A ALA A 1 1.000 0.000 0.000 1",
+        "ATOM 2 C CA B ALA A 1 9.000 9.000 9.000 1",
+        "ATOM 3 H HA . ALA A 1 2.000 0.000 0.000 1",
+        "HETATM 4 O O . HOH A 2 5.000 0.000 0.000 1",
+    ]))
+    assert len(res) == 1
+    assert res[0].atom_names == ("CA",)
+    assert np.allclose(res[0].ca, [1, 0, 0])
+
+
+def test_mmcif_quoted_atom_names_do_not_break_the_row():
+    res = S.parse_mmcif(_cif([
+        "ATOM 1 C CA . ALA A 1 0.000 0.000 0.000 1",
+        "ATOM 2 C \"C1'\" . ALA A 1 1.000 0.000 0.000 1",
+    ]))
+    assert res[0].atom_names == ("CA", "C1'")
+
+
+def test_mmcif_prefers_auth_numbering_when_it_is_present():
+    cols = ["group_PDB", "id", "type_symbol", "label_atom_id", "label_alt_id",
+            "label_comp_id", "label_asym_id", "label_seq_id", "auth_asym_id",
+            "auth_seq_id", "Cartn_x", "Cartn_y", "Cartn_z", "pdbx_PDB_model_num"]
+    res = S.parse_mmcif(_cif(
+        ["ATOM 1 C CA . ALA A 1 B 57 0.000 0.000 0.000 1"], cols))
+    assert res[0].chain == "B"
+    assert res[0].resid == "57"
+
+
+def test_an_empty_cif_is_an_error_not_an_empty_list():
+    with pytest.raises(S.StructureError):
+        S.parse_mmcif("data_test\n#\n")
+
+
+def test_read_structure_dispatches_on_extension(tmp_path):
+    import gzip
+    pdb = tmp_path / "a.pdb"
+    pdb.write_text(_pdb([atom(1, "CA", "GLY", "A", 1, 0, 0, 0)]))
+    assert S.sequence(S.read_structure(pdb)) == "G"
+    cif = tmp_path / "b.cif"
+    cif.write_text(_cif(["ATOM 1 C CA . TRP A 1 0.000 0.000 0.000 1"]))
+    assert S.sequence(S.read_structure(cif)) == "W"
+    gz = tmp_path / "c.cif.gz"
+    gz.write_bytes(gzip.compress(cif.read_bytes()))
+    assert S.sequence(S.read_structure(gz)) == "W"

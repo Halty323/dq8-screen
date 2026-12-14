@@ -153,6 +153,164 @@ def parse_pdb(text: str, *, chains: set[str] | None = None,
     return out
 
 
+def _cif_rows(text: str):
+    """Yield the _atom_site loop of an mmCIF as dicts, keys without the prefix.
+
+    A deliberately small parser. RFdiffusion3 writes gzipped mmCIF and nothing
+    else, so without this the scoring half of Track B cannot read its own
+    pipeline's output - and it would discover that only after the design run
+    had been paid for. Handling the one loop that matters keeps structure.py
+    dependency-free, which is the property that lets a volunteer client
+    recompute a score.
+    """
+    lines = text.splitlines()
+    i, n = 0, len(lines)
+    while i < n:
+        if lines[i].strip() != "loop_":
+            i += 1
+            continue
+        i += 1
+        columns: list[str] = []
+        while i < n and lines[i].lstrip().startswith("_"):
+            columns.append(lines[i].strip())
+            i += 1
+        if not columns or not columns[0].startswith("_atom_site."):
+            continue
+        names = [c.split(".", 1)[1] for c in columns]
+        while i < n:
+            line = lines[i]
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or stripped == "loop_" \
+                    or stripped.startswith("_") or stripped.startswith("data_"):
+                break
+            values = _split_cif(stripped)
+            i += 1
+            if len(values) != len(names):
+                continue
+            yield dict(zip(names, values))
+        return
+
+
+def _split_cif(line: str) -> list[str]:
+    """Whitespace split that respects mmCIF's single and double quoting."""
+    out, cur, quote = [], [], ""
+    for ch in line:
+        if quote:
+            if ch == quote:
+                quote = ""
+                out.append("".join(cur))
+                cur = []
+            else:
+                cur.append(ch)
+        elif ch in "'\"":
+            quote = ch
+        elif ch.isspace():
+            if cur:
+                out.append("".join(cur))
+                cur = []
+        else:
+            cur.append(ch)
+    if cur:
+        out.append("".join(cur))
+    return out
+
+
+def _cif_value(row: dict, *keys: str) -> str:
+    for k in keys:
+        v = row.get(k)
+        if v not in (None, ".", "?", ""):
+            return v
+    return ""
+
+
+def parse_mmcif(text: str, *, chains: set[str] | None = None) -> list[Residue]:
+    """Residues from an mmCIF's _atom_site loop. First model only.
+
+    auth_* fields are preferred over label_* where present, because auth_*
+    carries the numbering a PDB file would show and the footprint is expressed
+    in exactly that numbering.
+    """
+    out: list[Residue] = []
+    cur_key = None
+    names: list[str] = []
+    els: list[str] = []
+    xyz: list[list[float]] = []
+    cur_chain = cur_resid = cur_name = ""
+    seen: set[str] = set()
+    model = None
+
+    def flush() -> None:
+        if cur_key is None or not names:
+            return
+        out.append(Residue(cur_chain, cur_resid, cur_name,
+                           AA3.get(cur_name, "X"), tuple(names), tuple(els),
+                           np.array(xyz, dtype=float)))
+
+    for row in _cif_rows(text):
+        this_model = row.get("pdbx_PDB_model_num", "1")
+        if model is None:
+            model = this_model
+        elif this_model != model:
+            break
+        resname = _cif_value(row, "auth_comp_id", "label_comp_id")
+        if resname not in AA3:
+            continue
+        element = _cif_value(row, "type_symbol").upper()
+        if element == "H":
+            continue
+        chain = _cif_value(row, "auth_asym_id", "label_asym_id")
+        if chains is not None and chain not in chains:
+            continue
+        atom_name = _cif_value(row, "auth_atom_id", "label_atom_id")
+        seq = _cif_value(row, "auth_seq_id", "label_seq_id")
+        icode = _cif_value(row, "pdbx_PDB_ins_code")
+        resid = f"{seq}{icode}"
+        altloc = _cif_value(row, "label_alt_id")
+        key = (chain, resid)
+        if key != cur_key:
+            flush()
+            cur_key = key
+            cur_chain, cur_resid, cur_name = chain, resid, resname
+            names, els, xyz, seen = [], [], [], set()
+        if altloc and altloc not in ("A", "1"):
+            continue
+        if atom_name in seen:
+            continue
+        seen.add(atom_name)
+        names.append(atom_name)
+        els.append(element or "C")
+        try:
+            xyz.append([float(row["Cartn_x"]), float(row["Cartn_y"]),
+                        float(row["Cartn_z"])])
+        except (KeyError, ValueError):
+            names.pop(), els.pop()
+            continue
+    flush()
+    if not out:
+        raise StructureError("no protein residues parsed from mmCIF")
+    return out
+
+
+def read_structure(path, *, chains: set[str] | None = None) -> list[Residue]:
+    """Parse .pdb, .cif or .cif.gz by extension. RFdiffusion3 writes .cif.gz."""
+    import gzip
+    from pathlib import Path as _Path
+
+    path = _Path(path)
+    name = path.name.lower()
+    if name.endswith(".gz"):
+        text = gzip.decompress(path.read_bytes()).decode("utf-8", "replace")
+        name = name[:-3]
+    else:
+        text = path.read_text()
+    if name.endswith((".cif", ".bcif", ".mmcif")):
+        return parse_mmcif(text, chains=chains)
+    return parse_pdb(text, chains=chains)
+
+
+STRUCTURE_SUFFIXES = ("*.pdb", "*.cif", "*.cif.gz", "*.pdb.gz")
+
+
 def by_chain(residues: list[Residue]) -> dict[str, list[Residue]]:
     d: dict[str, list[Residue]] = {}
     for r in residues:

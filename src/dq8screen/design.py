@@ -291,14 +291,20 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
     free = S.residue_sasa(ref_complex, probe=probe, n_points=npts)
     crit = spec["pass_criteria"]
 
-    paths = sorted(p for p in Path(design_dir).glob("*.pdb"))
+    # RFdiffusion3 writes gzipped mmCIF, one model per file, so globbing for
+    # *.pdb alone finds nothing at all - and would do so only after the design
+    # run had been paid for.
+    paths = sorted({p for pattern in S.STRUCTURE_SUFFIXES
+                    for p in Path(design_dir).glob(pattern)})
     if not paths:
-        raise DesignError(f"no .pdb files in {design_dir}")
+        raise DesignError(
+            f"no structures in {design_dir}. Looked for "
+            f"{', '.join(S.STRUCTURE_SUFFIXES)}.")
 
     rows, errors = [], []
     for p in paths:
         try:
-            mapped = map_design(S.parse_pdb(p.read_text()), ref_complex,
+            mapped = map_design(S.read_structure(p), ref_complex,
                                 max_rmsd_A=float(meth["max_frame_rmsd_A"]))
         except (DesignError, S.StructureError) as exc:
             errors.append({"design": p.name, "error": str(exc)})

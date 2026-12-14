@@ -83,8 +83,13 @@ print("torch", torch.__version__, "| cuda", torch.version.cuda, "|", torch.cuda.
 
 say "4. download checkpoints (~several GB, from files.ipd.uw.edu)"
 mkdir -p "$CKPT_DIR"
-foundry install rfd3 --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
-foundry install mpnn --checkpoint-dir "$CKPT_DIR" || echo "note: mpnn checkpoint step returned non-zero; continuing, the sequence step will tell us"
+# Both tools look in $FOUNDRY_CHECKPOINT_DIRS before ~/.foundry/checkpoints, so
+# exporting it is what lets them find these without being told a path each time.
+# Note rfd3's own `ckpt_path` wants a FILE, not a directory - passing the
+# directory there is a silent way to lose an afternoon.
+export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
+foundry install rfd3 mpnn --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
+ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 
 # ------------------------------------------------------------- 5. the run
 # n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
@@ -93,7 +98,6 @@ START=$(date +%s)
 rfd3 design \
   inputs="$WORK/designs.json" \
   out_dir="$WORK/designs" \
-  ckpt_path="$CKPT_DIR" \
   n_batches=2 \
   diffusion_batch_size=5 \
   inference_sampler.num_timesteps=200 \
@@ -103,8 +107,9 @@ rfd3 design \
 END=$(date +%s)
 ELAPSED=$((END - START))
 
-N_BACKBONES=$(find "$WORK/designs" -name '*.pdb' | wc -l)
-[ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no PDB files; see $WORK/rfd3.log"
+# RFdiffusion3 writes gzipped mmCIF (one model per file), NOT PDB.
+N_BACKBONES=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) | wc -l)
+[ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no structures; see $WORK/rfd3.log"
 PER=$(python3 -c "print(round($ELAPSED / max($N_BACKBONES,1), 1))")
 echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
 
@@ -112,7 +117,8 @@ echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
 say "6. ProteinMPNN sequences"
 mkdir -p "$WORK/sequences"
 SEQ_OK=0
-for pdb in "$WORK"/designs/*.pdb; do
+shopt -s nullglob
+for pdb in "$WORK"/designs/*.cif.gz "$WORK"/designs/*.cif "$WORK"/designs/*.pdb; do
   # Chain A is the designed binder; everything else is the fixed target.
   mpnn --structure_path "$pdb" \
        --out_directory "$WORK/sequences" \
