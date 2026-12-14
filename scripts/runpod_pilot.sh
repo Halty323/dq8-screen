@@ -5,7 +5,17 @@
 # It installs everything, runs the pilot, scores the designs and leaves one
 # tarball to bring home. Nothing here is interactive.
 #
-#   bash runpod_pilot.sh
+#   bash scripts/runpod_pilot.sh      # from a dq8-screen checkout
+#   bash runpod_pilot.sh              # from anywhere; clones one for itself
+#
+# No arguments and no environment variables. It works out where it is: if it
+# can find a dq8-screen checkout - its own, or one in the current directory -
+# it uses that, and only clones when there is none. Everything it writes goes
+# in ./dq8-pilot under wherever you ran it.
+#
+# Override if you want to: WORK=/some/dir, CKPT_DIR=/some/dir (checkpoints are
+# 2.7 GB, so pointing this at a volume you keep saves re-downloading them),
+# DQ8_REPO=/path/to/checkout, REPO=<git url>.
 #
 # What it needs: an NVIDIA GPU with CUDA 12.x, Python 3.12+, ~60 GB of disk,
 # and outbound access to pypi.org, github.com and files.ipd.uw.edu.
@@ -68,14 +78,18 @@ heartbeat_stop() {
 # Only ever kills the heartbeat this script started.
 trap heartbeat_stop EXIT
 
+# Where you ran this from. Captured before anything cd's.
+START_PWD="$PWD"
+
 # Pick a working directory whose filesystem supports chmod. A RunPod network
 # volume mounted at /workspace often does not: `git clone` then dies with
 # "chmod on .git/config.lock failed: Operation not permitted", because git
-# chmods every file it writes. The container disk always works, so probe
-# rather than assume. $WORK still wins if it is set and usable.
+# chmods every file it writes. So prefer where you ran from, but probe rather
+# than assume, and fall back rather than fail. $WORK still wins if it is set
+# and usable.
 pick_work() {
   local cand probe
-  for cand in ${WORK:+"$WORK"} /workspace/dq8-pilot /root/dq8-pilot /tmp/dq8-pilot; do
+  for cand in ${WORK:+"$WORK"} "$START_PWD/dq8-pilot" /root/dq8-pilot /tmp/dq8-pilot; do
     mkdir -p "$cand" 2>/dev/null || continue
     probe="$cand/.chmod-probe"
     if : >"$probe" 2>/dev/null && chmod 600 "$probe" 2>/dev/null; then
@@ -88,7 +102,7 @@ pick_work() {
   done
   return 1
 }
-WORK="$(pick_work)" || die "no writable directory that supports chmod (tried /workspace, /root, /tmp)."
+WORK="$(pick_work)" || die "no writable directory that supports chmod."
 CKPT_DIR="${CKPT_DIR:-$WORK/checkpoints}"
 echo "working directory: $WORK"
 
@@ -106,24 +120,42 @@ FREE_GB=$(df -BG --output=avail "$WORK" | tail -1 | tr -d ' G')
 echo "python $PYV, ${VRAM_MB} MB VRAM, ${FREE_GB}G free on $WORK"
 [ "${FREE_GB:-0}" -ge 20 ] || die "only ${FREE_GB}G free on $WORK; the weights alone need ~15 G."
 
-cd "$WORK"
-
 # ------------------------------------------------------------- 1. the code
 say "1. dq8-screen"
-if [ -d dq8-screen/.git ]; then
-  # Do not let this kill the run. A detached HEAD - which is what you get after
-  # checking out a branch by FETCH_HEAD to pick up a fix - has no upstream, so
-  # the pull fails and `set -e` would end the script at step 1. Whatever is
-  # checked out is what the operator asked for.
-  git -C dq8-screen pull --ff-only \
-    || echo "note: could not pull; using the checked-out revision as it stands"
+
+# Use a checkout that is already here rather than cloning a second copy beside
+# it. A directory counts as one when it holds this campaign and the package.
+# Deliberately NOT pulled: whatever is checked out is what you asked to run,
+# and bash reads a script as it executes it, so updating the file mid-run is a
+# way to have it misread. Pull before you start if you want the latest.
+is_checkout() {
+  [ -f "$1/$CAMPAIGN/campaign.yaml" ] && [ -f "$1/src/dq8screen/design.py" ]
+}
+find_checkout() {
+  local here cand
+  # The directory holding this script, when it was run as a file rather than
+  # pasted into a shell.
+  here=""
+  if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+    here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)" || here=""
+  fi
+  for cand in ${DQ8_REPO:+"$DQ8_REPO"} ${here:+"$here"} "$START_PWD" \
+              "$START_PWD/dq8-screen" "$WORK/dq8-screen"; do
+    if is_checkout "$cand"; then printf '%s' "$cand"; return 0; fi
+  done
+  return 1
+}
+
+if SRC="$(find_checkout)"; then
+  echo "using the checkout at $SRC"
 else
-  git clone --depth 1 "$REPO" dq8-screen
+  SRC="$WORK/dq8-screen"
+  echo "no checkout found; cloning into $SRC"
+  git clone --depth 1 "$REPO" "$SRC" || die "git clone failed"
+  is_checkout "$SRC" || die "$SRC does not contain $CAMPAIGN/campaign.yaml"
 fi
-git -C dq8-screen --no-pager log --oneline -1 || true
-cd dq8-screen
-[ -f "$CAMPAIGN/campaign.yaml" ] \
-  || die "$CAMPAIGN/campaign.yaml not found. Is this branch merged yet?"
+git -C "$SRC" --no-pager log --oneline -1 || true
+cd "$SRC"
 python3 -m pip install -q --upgrade pip
 # Scoring needs numpy and pyyaml only; no rdkit, no meeko, no licence.
 python3 -m pip install -q numpy pyyaml
@@ -143,7 +175,7 @@ print('contig   :', m['contig'])
 print('hotspots :', len(m['hotspots']))
 " || die "design-prepare failed"
 
-cp "$CAMPAIGN/_work/target.pdb" "$CAMPAIGN/_work/designs.json" "$WORK/"
+cp "$SRC/$CAMPAIGN/_work/target.pdb" "$SRC/$CAMPAIGN/_work/designs.json" "$WORK/"
 cd "$WORK"
 
 # --------------------------------------------------------- 3. RFdiffusion3
@@ -195,6 +227,28 @@ export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
 foundry install rfd3 proteinmpnn --checkpoint-dir "$CKPT_DIR" \
   || die "checkpoint download failed"
 ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
+
+# `foundry install` decides a checkpoint is present by asking whether the file
+# exists. It never checks the size, and every RegisteredCheckpoint carries
+# sha256=None, so nothing is verified. An interrupted download leaves a stub it
+# skips forever while printing "Installation complete!". Seen for real: a 27 MB
+# rfd3_latest.ckpt in place of 2.7 GB, which then kills step 5 with no useful
+# message, after the GPU is rented and the environment is built.
+#
+# So compare what is on disk with what the server says, and if it disagrees,
+# download it again - once. A second failure is not a flaky connection.
+VERIFY="$SRC/scripts/verify_checkpoints.py"
+if [ ! -f "$VERIFY" ]; then
+  echo "note: $VERIFY not found, skipping the size check"
+elif ! python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn; then
+  echo "re-downloading the checkpoints that did not verify"
+  heartbeat_start "downloading checkpoints"
+  foundry install rfd3 proteinmpnn --force --checkpoint-dir "$CKPT_DIR" \
+    || { heartbeat_stop; die "checkpoint re-download failed"; }
+  heartbeat_stop
+  python3 "$VERIFY" "$CKPT_DIR" rfd3 proteinmpnn \
+    || die "checkpoints still do not match the server after re-downloading."
+fi
 
 # ------------------------------------------------------------- 5. the run
 # n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
@@ -266,7 +320,7 @@ echo "sequences written for $SEQ_OK of $N_BACKBONES backbones (see $WORK/mpnn.lo
 # answer is already published, so if this machine disagrees, nothing else it
 # computes should be believed.
 say "7. known-answer check"
-cd "$WORK/dq8-screen"
+cd "$SRC"
 python3 scripts/known_answer_check.py \
   || die "the known-answer check failed: scoring on this box is wrong, so the design scores would be too."
 
@@ -326,8 +380,8 @@ print(open(path).read())
 PY
 
 cd "$WORK"
-cp dq8-screen/"$CAMPAIGN"/published/designs.json . 2>/dev/null || true
-cp dq8-screen/"$CAMPAIGN"/published/designs.csv . 2>/dev/null || true
+cp "$SRC/$CAMPAIGN/published/designs.json" . 2>/dev/null || true
+cp "$SRC/$CAMPAIGN/published/designs.csv" . 2>/dev/null || true
 tar czf pilot-results.tar.gz \
   designs sequences timing.json designs.json designs.csv \
   rfd3.log mpnn.log designs.json target.pdb 2>/dev/null || \
