@@ -1,0 +1,2 @@
+design,binder_residues,frame_rmsd_A,coverage_A2,specificity,total_buried_A2,clashes_groove,clashes_full_structure,passes
+known_answer_tcr.cif.gz,431,0.0,878.7,0.9737,902.5,4,4,False

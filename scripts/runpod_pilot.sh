@@ -107,8 +107,9 @@ rfd3 design \
 END=$(date +%s)
 ELAPSED=$((END - START))
 
-N_BACKBONES=$(find "$WORK/designs" -name '*.pdb' | wc -l)
-[ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no PDB files; see $WORK/rfd3.log"
+# RFdiffusion3 writes gzipped mmCIF (one model per file), NOT PDB.
+N_BACKBONES=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) | wc -l)
+[ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no structures; see $WORK/rfd3.log"
 PER=$(python3 -c "print(round($ELAPSED / max($N_BACKBONES,1), 1))")
 echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
 
@@ -116,7 +117,8 @@ echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
 say "6. ProteinMPNN sequences"
 mkdir -p "$WORK/sequences"
 SEQ_OK=0
-for pdb in "$WORK"/designs/*.pdb; do
+shopt -s nullglob
+for pdb in "$WORK"/designs/*.cif.gz "$WORK"/designs/*.cif "$WORK"/designs/*.pdb; do
   # Chain A is the designed binder; everything else is the fixed target.
   mpnn --structure_path "$pdb" \
        --out_directory "$WORK/sequences" \

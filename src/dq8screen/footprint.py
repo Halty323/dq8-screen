@@ -486,7 +486,7 @@ def score_design(target_pdb: str | Path, design_pdb: str | Path,
     """score_pose from files, for a design produced outside this process."""
     fp = json.loads(Path(footprint_json).read_text())
     want = set(fp["residues"])
-    target = S.parse_pdb(Path(target_pdb).read_text())
+    target = S.read_structure(Path(target_pdb))
     labels = [f"{r.chain}/{r.resid}/{r.name}" for r in target]
     idx = [i for i, lab in enumerate(labels) if lab in want]
     missing = want - {labels[i] for i in idx}
@@ -495,7 +495,7 @@ def score_design(target_pdb: str | Path, design_pdb: str | Path,
             f"{len(missing)} footprint residues are not in {target_pdb}: "
             f"{sorted(missing)[:5]}. The design must be scored against the same "
             "frame the footprint was published in.")
-    design = S.parse_pdb(Path(design_pdb).read_text())
+    design = S.read_structure(Path(design_pdb))
     out = score_pose(target, idx, design, **kw)
     out["frame"] = fp.get("frame")
     out["footprint_campaign_id"] = fp.get("campaign_id")

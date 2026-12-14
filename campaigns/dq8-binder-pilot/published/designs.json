@@ -1,0 +1,42 @@
+{
+  "campaign_id": "dq8-binder-pilot-f837ffcff076",
+  "designs_scored": 1,
+  "designs_rejected": 0,
+  "rejections": [],
+  "passing": 0,
+  "thresholds": {
+    "min_coverage_A2": 867.7,
+    "min_specificity": 0.973,
+    "max_hard_clashes": 0
+  },
+  "expected_passing": "Zero of ten is the expected result. At the published precedent's rate of 4 passing backbones per 100, ten backbones give 0.4 expected passes. Report a null result as a cost measurement, not as a verdict on the approach. More than two passing designs should be treated as a suspected scoring bug until the frame RMSDs and the clash counts have been inspected by hand.\n",
+  "confounder": {
+    "r_coverage_vs_binder_residues": null,
+    "limit": 0.5,
+    "pass": null
+  },
+  "best": {
+    "design": "known_answer_tcr.cif.gz",
+    "binder_residues": 431,
+    "frame_rmsd_A": 0.0,
+    "coverage_A2": 878.7,
+    "specificity": 0.9737,
+    "total_buried_A2": 902.5,
+    "clashes_groove": 4,
+    "clashes_full_structure": 4,
+    "passes": false
+  },
+  "designs": [
+    {
+      "design": "known_answer_tcr.cif.gz",
+      "binder_residues": 431,
+      "frame_rmsd_A": 0.0,
+      "coverage_A2": 878.7,
+      "specificity": 0.9737,
+      "total_buried_A2": 902.5,
+      "clashes_groove": 4,
+      "clashes_full_structure": 4,
+      "passes": false
+    }
+  ]
+}

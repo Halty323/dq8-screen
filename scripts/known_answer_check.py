@@ -28,6 +28,7 @@ Exit 0 if the scoring reproduces the published value, 1 otherwise.
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -52,28 +53,33 @@ TOLERANCE_SPEC = 0.002
 def write_as_design_output(tcr, kept, path: Path) -> None:
     """Emit the receptor the way RFdiffusion3 emits a design.
 
-    Binder first as chain A, then the target chains relabelled and renumbered
-    from 1, so the mapping has to earn its chain assignment rather than read
-    it off the file.
+    Gzipped mmCIF with label_* columns only, binder first as chain A, target
+    relabelled B/C/D and renumbered from 1. Every one of those is a chance for
+    the scoring to quietly read the wrong thing, which is the point of putting
+    the control through them.
     """
-    lines: list[str] = []
+    cols = ["group_PDB", "id", "type_symbol", "label_atom_id", "label_alt_id",
+            "label_comp_id", "label_asym_id", "label_seq_id",
+            "Cartn_x", "Cartn_y", "Cartn_z", "pdbx_PDB_model_num"]
+    rows: list[str] = []
     serial = 1
 
     def emit(residues, chain: str) -> None:
         nonlocal serial
         for i, r in enumerate(residues, start=1):
             for name, el, xyz in zip(r.atom_names, r.elements, r.coords):
-                lines.append(
-                    f"ATOM  {serial:>5} {name:<4} {r.name:>3} {chain}{i:>4}    "
-                    f"{xyz[0]:>8.3f}{xyz[1]:>8.3f}{xyz[2]:>8.3f}"
-                    f"  1.00  0.00          {el:>2}")
+                quoted = f'"{name}"' if "'" in name else name
+                rows.append(
+                    f"ATOM {serial} {el} {quoted} . {r.name} {chain} {i} "
+                    f"{xyz[0]:.3f} {xyz[1]:.3f} {xyz[2]:.3f} 1")
                 serial += 1
-        lines.append(f"TER   {serial:>5}")
 
     emit(tcr, "A")
     for chain, residues in zip("BCD", kept):
         emit(residues, chain)
-    path.write_text("\n".join(lines) + "\nEND\n")
+    header = "\n".join(f"_atom_site.{c}" for c in cols)
+    text = f"data_known_answer\n#\nloop_\n{header}\n" + "\n".join(rows) + "\n#\n"
+    path.write_bytes(gzip.compress(text.encode()))
 
 
 def main(argv: list[str]) -> int:
@@ -93,7 +99,7 @@ def main(argv: list[str]) -> int:
     out_dir = campaign / "_work" / "known_answer"
     out_dir.mkdir(parents=True, exist_ok=True)
     write_as_design_output(placed["tcr_residues"], kept,
-                           out_dir / "known_answer_tcr.pdb")
+                           out_dir / "known_answer_tcr.cif.gz")
 
     report = D.score_designs(campaign / "campaign.yaml", out_dir)
     if report["designs_rejected"]:
