@@ -1,0 +1,72 @@
+[
+  {
+    "id": "quercetin",
+    "label": "decoy-control",
+    "value": 0.515625,
+    "dG": -7.4806875,
+    "prob": 0.5390625,
+    "ic50_uM": 3.2781211513934587,
+    "iptm": 0.837,
+    "conf": 0.88
+  },
+  {
+    "id": "methyldopa-ethyl-ester",
+    "label": "active",
+    "value": 1.375,
+    "dG": -6.3085,
+    "prob": 0.16015625,
+    "ic50_uM": 23.71373705661655,
+    "iptm": 0.911,
+    "conf": 0.929
+  },
+  {
+    "id": "methyldopa",
+    "label": "active",
+    "value": 1.3984375,
+    "dG": -6.276531250000001,
+    "prob": 0.34375,
+    "ic50_uM": 25.028654311746077,
+    "iptm": 0.879,
+    "conf": 0.919
+  },
+  {
+    "id": "alpha-methylnorepinephrine",
+    "label": "inactive",
+    "value": 1.421875,
+    "dG": -6.244562500000001,
+    "prob": 0.5703125,
+    "ic50_uM": 26.416483203860924,
+    "iptm": 0.916,
+    "conf": 0.924
+  },
+  {
+    "id": "3-O-methyl-methyldopa",
+    "label": "inactive",
+    "value": 1.875,
+    "dG": -5.6265,
+    "prob": 0.1923828125,
+    "ic50_uM": 74.98942093324558,
+    "iptm": 0.893,
+    "conf": 0.923
+  },
+  {
+    "id": "alpha-methyl-phenylalanine",
+    "label": "inactive",
+    "value": 1.8828125,
+    "dG": -5.615843750000001,
+    "prob": 0.2060546875,
+    "ic50_uM": 76.35060803383345,
+    "iptm": 0.934,
+    "conf": 0.931
+  },
+  {
+    "id": "alpha-methyl-tyrosine",
+    "label": "inactive",
+    "value": 1.96875,
+    "dG": -5.4986250000000005,
+    "prob": 0.1787109375,
+    "ic50_uM": 93.0572040929699,
+    "iptm": 0.881,
+    "conf": 0.917
+  }
+]
