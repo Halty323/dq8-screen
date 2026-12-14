@@ -3,8 +3,14 @@
 Pre-registered in `preregistration.json`, committed before any inference ran (commit
 `1631d80`). Raw outputs in `out/`, parsed numbers in `results_full.json`.
 
-**Verdict: the headline metric passes and the result does not survive its own controls.
-Boltz-2 becomes the fifth scoring function to rank this groove by molecular size.**
+**Verdict: the headline metric passes and the result does not survive its own controls.**
+
+> **CORRECTED 14 Dec 2026.** This file originally ended that sentence with "Boltz-2 becomes
+> the fifth scoring function to rank this groove by molecular size." The 19-compound
+> confounder run shows that is wrong — the size correlation collapses from -0.824 to -0.093
+> when quercetin alone is removed, and three of the four compounds that outrank methyldopa
+> are *smaller* than it. The claim is withdrawn. See `CONFOUNDER19.md`; the section
+> "Size, again" below is superseded by it.
 
 ## What was run
 
@@ -60,7 +66,11 @@ near 1.4 (ethyl ester, methyldopa, alpha-methylnorepinephrine — one of them a 
 inactive) and three near 1.9. The 2-vs-4 label boundary happens to fall inside the upper
 group by 0.023.
 
-**4. Size, again.** r(prediction, heavy atoms) = -0.824 across the seven, the same sign and
+**4. Size, again — WITHDRAWN, see `CONFOUNDER19.md`.** On seven compounds this read as
+decisive and it does not hold on nineteen. Left here unedited because it is what the
+seven-compound evidence supported, and the correction is part of the record.
+
+**4 (as originally written).** r(prediction, heavy atoms) = -0.824 across the seven, the same sign and
 magnitude as smina-AD4 (-0.75), Vina (-0.70), Vina 1.2.5 (-0.71) and Vinardo (-0.42).
 Within the congeneric series alone it is only -0.281 — which is the point of a congeneric
 series, the members are all the same size, so size cannot sort them. Admit one

@@ -1,0 +1,15 @@
+aspirin
+caffeine
+carbidopa
+dopamine
+ibuprofen
+l-phenylalanine
+l-tryptophan
+levodopa
+metformin
+methyldopa-des-carboxy
+naproxen
+nicotine
+paracetamol
+salicylic-acid
+theophylline
