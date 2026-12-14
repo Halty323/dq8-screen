@@ -40,7 +40,16 @@ set -euo pipefail
 
 REPO="${REPO:-https://github.com/Halty323/dq8-screen.git}"
 CAMPAIGN="campaigns/dq8-binder-pilot"
+# Each campaign gets its own working directory. Sharing one would let a
+# previous campaign's backbones sit in ./designs, where this run would
+# count them, score them and fold them as if it had made them.
+WORK_SUBDIR="dq8-pilot"
 
+# >>> SHARED PROLOGUE: keep byte-identical with runpod_fold.sh.
+# tests/test_assets.py fails if the two ever drift apart. Both scripts have
+# to carry it rather than source it, because both run before any checkout of
+# this repository exists. Everything campaign-specific is a variable set
+# above it ($CAMPAIGN) or a step below it.
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
@@ -97,7 +106,8 @@ START_PWD="$PWD"
 # and usable.
 pick_work() {
   local cand probe
-  for cand in ${WORK:+"$WORK"} "$START_PWD/dq8-pilot" /root/dq8-pilot /tmp/dq8-pilot; do
+  for cand in ${WORK:+"$WORK"} "$START_PWD/$WORK_SUBDIR" \
+              "/root/$WORK_SUBDIR" "/tmp/$WORK_SUBDIR"; do
     mkdir -p "$cand" 2>/dev/null || continue
     probe="$cand/.chmod-probe"
     if : >"$probe" 2>/dev/null && chmod 600 "$probe" 2>/dev/null; then
@@ -277,6 +287,7 @@ elif python3 -c 'import importlib.util,sys; sys.exit(0 if importlib.util.find_sp
 fi
 python3 -c 'import lightning' || die "lightning cannot be imported; see the traceback above"
 
+# <<< SHARED PROLOGUE
 say "4. download checkpoints (~several GB, from files.ipd.uw.edu)"
 mkdir -p "$CKPT_DIR"
 # Both tools look in $FOUNDRY_CHECKPOINT_DIRS before ~/.foundry/checkpoints, so

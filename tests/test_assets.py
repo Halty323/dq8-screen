@@ -244,3 +244,125 @@ def test_fetch_script_is_syntactically_valid():
     assert subprocess.run(["bash", "-n", str(FETCH)]).returncode == 0
     assert subprocess.run(
         ["bash", "-n", str(ROOT / "scripts" / "runpod_pilot.sh")]).returncode == 0
+
+
+# --------------------------------------------- the two GPU scripts agree
+
+FOLD_SCRIPT = ROOT / "scripts" / "runpod_fold.sh"
+PILOT_SCRIPT = ROOT / "scripts" / "runpod_pilot.sh"
+BEGIN = "# >>> SHARED PROLOGUE"
+END = "# <<< SHARED PROLOGUE"
+
+
+def _shared_block(path: Path) -> str:
+    text = path.read_text()
+    start = text.index(BEGIN)
+    start = text.index("\n", text.index("\n", start) + 1)  # past the comment
+    start = text.index("say() {", start)
+    end = text.index(END, start)
+    return text[start:end]
+
+
+def test_the_two_pod_scripts_share_one_prologue():
+    """Both scripts have to carry the work-directory probe, the asset
+    discovery, the checkout search and the install step, because both run
+    before any checkout of this repository exists and so neither can source a
+    file from it. Duplication is therefore unavoidable; drift is not."""
+    pilot = _shared_block(PILOT_SCRIPT)
+    fold = _shared_block(FOLD_SCRIPT)
+    assert pilot == fold, (
+        "the shared prologue has drifted between runpod_pilot.sh and "
+        "runpod_fold.sh; copy one over the other")
+    assert "pick_work" in pilot and "pick_assets" in pilot
+    assert "heartbeat_start" in pilot
+
+
+def test_both_scripts_set_their_own_campaign():
+    for path, campaign in ((PILOT_SCRIPT, "campaigns/dq8-binder-pilot"),
+                           (FOLD_SCRIPT, "campaigns/dq8-binder-fold")):
+        text = path.read_text()
+        assert f'CAMPAIGN="{campaign}"' in text, path.name
+        # ...and before the shared block, which refers to it.
+        assert text.index(f'CAMPAIGN="{campaign}"') < text.index(BEGIN)
+
+
+def _python_blocks(path: Path) -> list[str]:
+    """Every `python3 -c "..."` body in a shell script."""
+    text = path.read_text()
+    blocks, index = [], 0
+    needle = 'python3 -c "'
+    while True:
+        start = text.find(needle, index)
+        if start == -1:
+            return blocks
+        start += len(needle)
+        # Every one of these bodies quotes with ' inside, so the next
+        # unescaped " closes it. Asserted below, because if one ever uses a
+        # double quote this extractor would silently return a truncated block
+        # and the test would pass on nothing.
+        end = start
+        while True:
+            end = text.index('"', end)
+            if text[end - 1] != "\\":
+                break
+            end += 1
+        blocks.append(text[start:end])
+        index = end + 1
+
+
+def test_every_embedded_python_block_compiles():
+    """A syntax error in one of these would surface on a GPU that bills by the
+    hour, several steps into a run, after the weights had been downloaded."""
+    import re
+    found = 0
+    for path in (PILOT_SCRIPT, FOLD_SCRIPT, FETCH):
+        blocks = _python_blocks(path)
+        found += len(blocks)
+        for i, block in enumerate(blocks):
+            # A body containing a double quote would have been cut short by
+            # the extractor above, and this test would then pass on a
+            # fragment. Catch that rather than discover it on the pod.
+            assert '"' not in block, f"{path.name} block {i} contains a quote"
+            # Shell expansions, replaced with something Python can parse:
+            # $(...) becomes a word, $VAR becomes 0 (valid inside a string
+            # literal and valid as a number outside one).
+            source = re.sub(r"\$\([^)]*\)", "X", block)
+            source = re.sub(r"\$\{?[A-Za-z_][A-Za-z0-9_]*\}?", "0", source)
+            try:
+                compile(source, f"{path.name}:block{i}", "exec")
+            except SyntaxError as exc:  # pragma: no cover - the point of the test
+                raise AssertionError(
+                    f"{path.name} block {i} does not compile: {exc}\n"
+                    f"{source[:400]}") from exc
+    # Not a vacuous pass: the fold script alone carries more than a dozen.
+    assert found >= 15, f"only {found} python blocks found; the extractor broke"
+
+
+def test_the_fold_script_measures_before_it_spends():
+    """The cost of a forward fold is unknown to within an order of magnitude.
+    The script must fold a handful, measure, and compare with the registered
+    budget before committing to the rest."""
+    text = FOLD_SCRIPT.read_text()
+    assert "fold_probe.json" in text
+    assert "PROJECTED_MIN" in text
+    assert "FOLD_BUDGET_MIN" in text
+    # The probe's output has to be kept, not thrown away: skip_existing means
+    # the five measured are five of the set eventually folded.
+    assert "skip_existing=true" in text
+    assert text.index("fold_probe.json") < text.index("fold the rest")
+
+
+def test_the_pod_work_directories_are_ignored_at_the_root_only():
+    """An unanchored `dq8-binder-fold/` in .gitignore matches a directory of
+    that name at ANY depth, which silently excluded the whole of
+    campaigns/dq8-binder-fold/ - definition, registration and write-up - from
+    `git add -A`. Nothing complained; `git check-ignore` found it."""
+    import subprocess
+    for path in ("campaigns/dq8-binder-fold/campaign.yaml",
+                 "campaigns/dq8-binder-pilot/campaign.yaml"):
+        done = subprocess.run(["git", "check-ignore", "-q", path],
+                              cwd=ROOT, capture_output=True)
+        assert done.returncode != 0, f".gitignore excludes {path}"
+    text = (ROOT / ".gitignore").read_text()
+    for pattern in ("dq8-pilot/", "dq8-binder-fold/", "dq8-assets/"):
+        assert f"/{pattern}" in text, f"{pattern} must be anchored to the root"

@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 from .campaign import Campaign, CampaignError
-from . import design, dock, footprint, pannet, peptide, publish, receptor, validate, verify
+from . import (design, dock, fold, footprint, pannet, peptide, publish,
+               receptor, validate, verify)
 
 DEFAULT_CAMPAIGN = "campaigns/dq8-p1-pilot"
 
@@ -323,6 +324,62 @@ def cmd_design_score(args) -> int:
     return 0
 
 
+def cmd_fold_inputs(args) -> int:
+    """Write RF3's input JSON for every designed sequence."""
+    out = Path(args.out) if args.out else (
+        Path(args.campaign) / "_work" / f"fold_inputs_{args.mode}.json")
+    if args.scramble:
+        r = fold.write_scramble_inputs(
+            Path(args.campaign) / "campaign.yaml", args.sequences, out,
+            count=args.count)
+        print(f"scramble control: {r['written']} sequences -> {r['path']}")
+        print(f"order seed:       {r['order_seed']}")
+        return 0
+    r = fold.fold_inputs(Path(args.campaign) / "campaign.yaml", args.sequences,
+                         out, mode=args.mode, limit=args.limit)
+    print(f"campaign:   {r['campaign_id']}")
+    print(f"mode:       {r['mode']}")
+    print(f"written:    {r['written']} -> {r['path']}")
+    print(f"order seed: {r['order_seed']} (so a budget that runs out leaves a "
+          f"random subset, not a selected one)")
+    for e in r["refused"]:
+        print(f"REFUSED {e['design']}: {e['error']}")
+    return 0
+
+
+def cmd_fold_score(args) -> int:
+    """Score predictions returned from a remote fold run."""
+    r = fold.score_folds(Path(args.campaign) / "campaign.yaml", args.sequences,
+                         args.folds, mode=args.mode)
+    print(f"campaign:   {r['campaign_id']}")
+    print(f"mode:       {r['mode']}")
+    print(f"scored:     {r['predictions_scored']}   "
+          f"missing: {r['predictions_missing']} "
+          f"(early stopped: {r['early_stopped']})")
+    print(f"folding:    {r['folding']} of {r['predictions_scored']} sequences, "
+          f"on {r['backbones_with_a_folding_sequence']} of "
+          f"{r['backbones_seen']} backbones")
+    print(f"thresholds: {r['thresholds']}")
+    c = r["confounder"]
+    print(f"r(RMSD, binder length):  {c['r_rmsd_vs_binder_residues']} "
+          f"(limit {c['limit']})")
+    print(f"r(pLDDT, binder length): {c['r_plddt_vs_binder_residues']} "
+          f"(limit {c['limit']})")
+    print()
+    print(f"{'design':<30}{'len':>5}{'scRMSD':>9}{'pLDDT':>8}{'ipTM':>7}"
+          f"{'iPAE':>7}  folds")
+    for d in r["predictions"]:
+        plddt = "-" if d["overall_plddt"] is None else f"{d['overall_plddt']:.3f}"
+        iptm = "-" if d["iptm"] is None else f"{d['iptm']:.3f}"
+        ipae = "-" if d["interface_pae_A"] is None else f"{d['interface_pae_A']:.1f}"
+        print(f"{d['design'][:30]:<30}{d['binder_residues']:>5}"
+              f"{d['self_consistency_rmsd_A']:>9.3f}{plddt:>8}{iptm:>7}{ipae:>7}"
+              f"  {'yes' if d['folds'] else 'no'}")
+    for e in r["failures"]:
+        print(f"NO MODEL {e['design']}: {e['error']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dq8screen", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -355,6 +412,10 @@ def main(argv: list[str] | None = None) -> int:
          "track B: write the target, contig and hotspots for a GPU design run"),
         ("design-score", cmd_design_score,
          "track B: score designs returned from a GPU run"),
+        ("fold-inputs", cmd_fold_inputs,
+         "track B: write RF3's input JSON for the designed sequences"),
+        ("fold-score", cmd_fold_score,
+         "track B: score forward folds against the registered criteria"),
         ("status", cmd_status, "where this campaign has got to"),
     ]
     for name, fn, help_text in commands:
@@ -369,6 +430,24 @@ def main(argv: list[str] | None = None) -> int:
         if name == "design-score":
             sp.add_argument("--designs", required=True,
                             help="directory of design PDBs from the GPU run")
+        if name in ("fold-inputs", "fold-score"):
+            sp.add_argument("--sequences", required=True,
+                            help="ProteinMPNN output directory (needs "
+                                 "--write_structures 1)")
+            sp.add_argument("--mode", default="monomer",
+                            choices=["monomer", "complex"],
+                            help="fold the binder alone, or with the target")
+        if name == "fold-inputs":
+            sp.add_argument("--out", default=None, help="where to write the JSON")
+            sp.add_argument("--limit", type=int, default=None,
+                            help="write only the first N, in the seeded order")
+            sp.add_argument("--scramble", action="store_true",
+                            help="write the composition-preserving decoy control")
+            sp.add_argument("--count", type=int, default=10,
+                            help="how many scrambles (with --scramble)")
+        if name == "fold-score":
+            sp.add_argument("--folds", required=True,
+                            help="RF3 output directory from the GPU run")
         if name == "cover-score":
             sp.add_argument("--target", required=True,
                             help="the complex the footprint was published in")
@@ -381,7 +460,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.func(args)
     except (CampaignError, footprint.FootprintError,
-            design.DesignError) as exc:
+            design.DesignError, fold.FoldError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
