@@ -112,7 +112,10 @@ mkdir -p "$CKPT_DIR"
 # Note rfd3's own `ckpt_path` wants a FILE, not a directory - passing the
 # directory there is a silent way to lose an afternoon.
 export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
-foundry install rfd3 mpnn --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
+# The registered checkpoint name is "proteinmpnn", not "mpnn" - "mpnn" is only
+# the console script. `foundry install --help` says "mpnn", and is wrong.
+foundry install rfd3 proteinmpnn --checkpoint-dir "$CKPT_DIR" \
+  || die "checkpoint download failed"
 ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 
 # ------------------------------------------------------------- 5. the run
@@ -144,7 +147,11 @@ SEQ_OK=0
 shopt -s nullglob
 for pdb in "$WORK"/designs/*.cif.gz "$WORK"/designs/*.cif "$WORK"/designs/*.pdb; do
   # Chain A is the designed binder; everything else is the fixed target.
-  mpnn --structure_path "$pdb" \
+  # --model_type is required. Its default is None, and the engine then does
+  # None.replace("_", "") looking up the checkpoint, so leaving it out is an
+  # AttributeError rather than a sensible default.
+  mpnn --model_type protein_mpnn \
+       --structure_path "$pdb" \
        --out_directory "$WORK/sequences" \
        --designed_chains A \
        --number_of_batches 2 \
@@ -152,6 +159,9 @@ for pdb in "$WORK"/designs/*.cif.gz "$WORK"/designs/*.cif "$WORK"/designs/*.pdb;
     >>"$WORK/mpnn.log" 2>&1 && SEQ_OK=$((SEQ_OK+1)) || true
 done
 echo "sequences written for $SEQ_OK of $N_BACKBONES backbones (see $WORK/mpnn.log)"
+# Do not sail past a step that produced nothing; the loop swallows per-file
+# failures on purpose, so the count is the only check there is.
+[ "$SEQ_OK" -gt 0 ] || die "ProteinMPNN produced no sequences. See $WORK/mpnn.log"
 
 # ------------------------------------------------------------ 7. scoring
 # Pure geometry, no GPU. Each design is put back into 1JK8's frame by sequence
