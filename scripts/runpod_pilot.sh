@@ -83,8 +83,13 @@ print("torch", torch.__version__, "| cuda", torch.version.cuda, "|", torch.cuda.
 
 say "4. download checkpoints (~several GB, from files.ipd.uw.edu)"
 mkdir -p "$CKPT_DIR"
-foundry install rfd3 --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
-foundry install mpnn --checkpoint-dir "$CKPT_DIR" || echo "note: mpnn checkpoint step returned non-zero; continuing, the sequence step will tell us"
+# Both tools look in $FOUNDRY_CHECKPOINT_DIRS before ~/.foundry/checkpoints, so
+# exporting it is what lets them find these without being told a path each time.
+# Note rfd3's own `ckpt_path` wants a FILE, not a directory - passing the
+# directory there is a silent way to lose an afternoon.
+export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
+foundry install rfd3 mpnn --checkpoint-dir "$CKPT_DIR" || die "checkpoint download failed"
+ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 
 # ------------------------------------------------------------- 5. the run
 # n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
@@ -93,7 +98,6 @@ START=$(date +%s)
 rfd3 design \
   inputs="$WORK/designs.json" \
   out_dir="$WORK/designs" \
-  ckpt_path="$CKPT_DIR" \
   n_batches=2 \
   diffusion_batch_size=5 \
   inference_sampler.num_timesteps=200 \
