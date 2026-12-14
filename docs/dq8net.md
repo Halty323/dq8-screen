@@ -118,7 +118,12 @@ dq8net-admin designs /tmp/designs --per-unit 8
 ```
 
 That is the pipeline the GPU pilot was missing: the operator rents a GPU for
-the generation, and the network does the scoring.
+the generation, and the network does the scoring. It takes whatever a pod
+produces, `.pdb`, `.cif` or the gzipped mmCIF RFdiffusion3 actually writes.
+
+The forward fold a design still owes before it is called a candidate is
+campaign `dq8-binder-fold`, registered on main and run on the GPU box, not
+here: it needs the model weights and a CUDA card. dq8net scores geometry.
 
 A note that looks like a bug and is not: the real T1D3 receptor itself scores
 `0 passing`. It clears coverage and specificity but has a handful of atom pairs
