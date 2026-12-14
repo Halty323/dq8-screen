@@ -243,11 +243,12 @@ def test_prepare_refuses_an_edited_campaign(tmp_path):
         D.prepare(spec_path)
 
 
-def test_contig_segments_use_the_residues_actually_present():
-    """1JK8's chain A starts at residue 2, not 1. A contig claiming A1-84
-    would ask RFdiffusion3 for a residue the file does not contain."""
+def test_contig_segments_match_the_renumbered_target():
+    """`prepare` writes the target renumbered from 1, so the contig counts
+    residues rather than quoting the reference's own numbering. A contig in
+    1JK8's numbering would name residues the file does not contain."""
     res = S.parse_pdb(_pdb(_chain("A", "ACDEF", start=7)))
-    assert D._contig_segment("A", res) == "A7-11"
+    assert D._contig_segment("A", res) == "A1-5"
 
 
 def test_score_designs_refuses_before_registration(tmp_path):
@@ -255,3 +256,36 @@ def test_score_designs_refuses_before_registration(tmp_path):
     (tmp_path / "designs").mkdir()
     with pytest.raises(D.DesignError, match="not registered"):
         D.score_designs(spec_path, tmp_path / "designs")
+
+
+def test_prepared_target_has_no_insertion_codes(tmp_path):
+    """RFdiffusion3 tokenises one residue per residue number and asserts it.
+    1JK8 numbers two residues A9 and A9A; left in, the run dies inside a
+    DataLoader worker with "Mismatch in number of residues: expected 1, got 2"
+    after the model is loaded and the GPU is billing."""
+    chain = _chain("A", "ACD", start=8)
+    # third residue carries an insertion code, as A9A does in 1JK8
+    lines = []
+    for line in chain:
+        if line[22:27].strip() == "10":
+            line = line[:22] + "   9A" + line[27:]
+        lines.append(line)
+    res = S.parse_pdb(_pdb(lines))
+    assert [r.resid for r in res] == ["8", "9", "9A"]
+
+    out = D._renumbered_target({"A": res}, _pdb(lines))
+    assert out["mapping"] == {"A": {"8": 1, "9": 2, "9A": 3}}
+
+    # Only the residue-number field may change: everything on either side of
+    # it, the coordinates above all, must survive byte for byte.
+    before = [ln for ln in lines if ln.startswith("ATOM")]
+    after = [ln for ln in out["text"].splitlines() if ln.startswith("ATOM")]
+    assert len(after) == len(before)
+    for old_line, new_line in zip(before, after):
+        assert new_line[26] == " ", new_line
+        assert new_line[:22] == old_line[:22]
+        assert new_line[27:] == old_line[27:]
+
+    again = S.parse_pdb(out["text"])
+    assert [r.resid for r in again] == ["1", "2", "3"]
+    assert S.sequence(again) == S.sequence(res)

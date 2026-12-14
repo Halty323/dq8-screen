@@ -54,10 +54,46 @@ def _groove_residues(ref_by: dict, spec: dict) -> dict[str, list[Residue]]:
 
 
 def _contig_segment(chain: str, residues: list[Residue]) -> str:
-    """`A1-84`, using the real first and last residue numbers present."""
-    lo = F._resseq(residues[0].resid)
-    hi = F._resseq(residues[-1].resid)
-    return f"{chain}{lo}-{hi}"
+    """`A1-84`. The target is written renumbered from 1 (see `prepare`), so a
+    contig in the reference's own numbering would name residues the file given
+    to RFdiffusion3 does not contain."""
+    return f"{chain}1-{len(residues)}"
+
+
+def _renumbered_target(kept: dict[str, list[Residue]], ref_text: str) -> dict:
+    """Write the trimmed target renumbered 1..N per chain, with a mapping back.
+
+    It would read better in the reference's own numbering, and that is what
+    this used to do. RFdiffusion3 refuses it. 1JK8 numbers two residues A9 and
+    A9A, and rfd3 tokenises strictly one residue per residue number, asserting
+    it; left in, the run dies inside a DataLoader worker with "Mismatch in
+    number of residues: expected 1, got 2" - after the model is loaded and the
+    GPU is billing. Insertion codes are ordinary in crystallographic numbering,
+    so strip them here rather than hope the next structure has none.
+
+    Nothing is moved or dropped, and this numbering never reaches a result:
+    scoring puts each returned design back into the reference frame by sequence
+    alignment and Kabsch, neither of which reads a residue number.
+    """
+    mapping: dict[str, dict[str, int]] = {}
+    lines: list[str] = []
+    for chain, residues in kept.items():
+        chain_map = {r.resid: i for i, r in enumerate(residues, start=1)}
+        if len(chain_map) != len(residues):
+            raise DesignError(f"chain {chain} has duplicate residue labels")
+        mapping[chain] = chain_map
+        for line in ref_text.splitlines():
+            if not line.startswith("ATOM") or len(line) < 54:
+                continue
+            if line[21] != chain:
+                continue
+            new_num = chain_map.get(line[22:27].strip())
+            if new_num is None:
+                continue
+            # cols 23-26 hold the residue number, col 27 the insertion code.
+            lines.append(f"{line[:22]}{new_num:>4} {line[27:]}")
+        lines.append(f"TER   {'':>5}      {'':>3} {chain}")
+    return {"text": "\n".join(lines) + "\nEND\n", "mapping": mapping}
 
 
 def prepare(spec_path: str | Path, *, cache: str | Path | None = None) -> dict:
@@ -108,24 +144,21 @@ def prepare(spec_path: str | Path, *, cache: str | Path | None = None) -> dict:
     ref_by = S.by_chain(S.parse_pdb(ref_text))
     kept = _groove_residues(ref_by, spec)
 
-    # The trimmed design target, written in the reference's own numbering.
-    lines = []
-    for chain, residues in kept.items():
-        wanted = {(chain, r.resid) for r in residues}
-        for line in ref_text.splitlines():
-            if not line.startswith("ATOM") or len(line) < 54:
-                continue
-            if (line[21], line[22:27].strip()) in wanted:
-                lines.append(line)
-        lines.append(f"TER   {'':>5}      {'':>3} {chain}")
+    target = _renumbered_target(kept, ref_text)
+    renumber = target["mapping"]
     target_pdb = work / "target.pdb"
-    target_pdb.write_text("\n".join(lines) + "\nEND\n")
+    target_pdb.write_text(target["text"])
 
-    # Hotspots: the consensus footprint, in input-file residue labels.
+    # Hotspots: the consensus footprint, in the renumbered target's labels.
     hotspots = []
     for label in fp["residues"]:
         chain, resid, _ = label.split("/")
-        hotspots.append(f"{chain}{resid}")
+        new_num = renumber.get(chain, {}).get(resid)
+        if new_num is None:
+            raise DesignError(
+                f"footprint residue {label} is not in the design target; "
+                "the groove domains and the footprint disagree")
+        hotspots.append(f"{chain}{new_num}")
     contig_target = ",/0,".join(_contig_segment(ch, rs) for ch, rs in kept.items())
 
     d = spec["design"]
