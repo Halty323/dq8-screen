@@ -147,6 +147,11 @@ ls -lh "$CKPT_DIR" || die "checkpoint directory is empty"
 # ------------------------------------------------------------- 5. the run
 # n_batches=2 x diffusion_batch_size=5 = 10 backbones, matching campaign.yaml.
 say "5. design 10 backbones"
+# rfd3 has skip_existing=True, so a re-run of this script after a later step
+# failed will skip every backbone already on disk and finish in seconds. The
+# cost per backbone is the one number this pilot exists to measure, so count
+# what is already there and refuse to report a timing that was not measured.
+N_BEFORE=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) 2>/dev/null | wc -l)
 START=$(date +%s)
 rfd3 design \
   inputs="$WORK/designs.json" \
@@ -163,20 +168,32 @@ ELAPSED=$((END - START))
 # RFdiffusion3 writes gzipped mmCIF (one model per file), NOT PDB.
 N_BACKBONES=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) | wc -l)
 [ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no structures; see $WORK/rfd3.log"
-PER=$(python3 -c "print(round($ELAPSED / max($N_BACKBONES,1), 1))")
-echo "$N_BACKBONES backbones in ${ELAPSED}s = ${PER}s each"
+N_NEW=$((N_BACKBONES - N_BEFORE))
+if [ "$N_NEW" -gt 0 ]; then
+  PER=$(python3 -c "print(round($ELAPSED / $N_NEW, 1))")
+  echo "$N_NEW backbones in ${ELAPSED}s = ${PER}s each ($N_BACKBONES on disk)"
+else
+  PER=0
+  echo "$N_BACKBONES backbones already on disk; none generated, so this run measures no timing"
+fi
 
 # --------------------------------------------------------- 6. sequences
 say "6. ProteinMPNN sequences"
+MPNN_CKPT="$CKPT_DIR/proteinmpnn_v_48_020.pt"
+[ -f "$MPNN_CKPT" ] || die "ProteinMPNN checkpoint not found at $MPNN_CKPT"
 mkdir -p "$WORK/sequences"
 SEQ_OK=0
 shopt -s nullglob
 for pdb in "$WORK"/designs/*.cif.gz "$WORK"/designs/*.cif "$WORK"/designs/*.pdb; do
   # Chain A is the designed binder; everything else is the fixed target.
-  # --model_type is required. Its default is None, and the engine then does
-  # None.replace("_", "") looking up the checkpoint, so leaving it out is an
-  # AttributeError rather than a sensible default.
+  # The CLI demands all four of model_type, checkpoint_path, is_legacy_weights
+  # and structure_path whenever --config_json is absent; there are no usable
+  # defaults. is_legacy_weights is TRUE for proteinmpnn_v_48_020.pt: its pickle
+  # holds "model_state_dict", the original LigandMPNN-repo layout, where the
+  # non-legacy loader requires a "model" key and raises TypeError without one.
   mpnn --model_type protein_mpnn \
+       --checkpoint_path "$MPNN_CKPT" \
+       --is_legacy_weights 1 \
        --structure_path "$pdb" \
        --out_directory "$WORK/sequences" \
        --designed_chains A \
@@ -221,20 +238,39 @@ for e in r['rejections'][:5]:
 
 # ------------------------------------------------------------- 8. package
 say "9. package"
-python3 - "$WORK" "$ELAPSED" "$N_BACKBONES" "$PER" <<'PY'
-import json, subprocess, sys
-work, elapsed, n, per = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4])
+python3 - "$WORK" "$ELAPSED" "$N_BACKBONES" "$N_NEW" "$PER" <<'PY'
+import json, os, subprocess, sys
+work, elapsed, n, n_new, per = (sys.argv[1], int(sys.argv[2]), int(sys.argv[3]),
+                                int(sys.argv[4]), float(sys.argv[5]))
+path = f"{work}/timing.json"
+
+# A re-run that regenerated nothing measured nothing. Keep the earlier real
+# measurement rather than overwrite it with a few seconds of skipping files.
+if n_new <= 0 and os.path.exists(path):
+    old = json.load(open(path))
+    if old.get("timing_measured"):
+        old["note"] = (old.get("note", "") + " Kept from the run that generated "
+                       "the backbones; a later run skipped them.").strip()
+        json.dump(old, open(path, "w"), indent=2)
+        print(open(path).read())
+        raise SystemExit(0)
+
 gpu = subprocess.run(["nvidia-smi","--query-gpu=name,memory.total",
                       "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
-json.dump({
+record = {
     "gpu": gpu,
     "backbones": n,
-    "design_seconds_total": elapsed,
-    "design_seconds_per_backbone": per,
-    "projected_100_backbone_hours": round(per * 100 / 3600, 2),
-    "note": "Design step only. Install, checkpoint download and scoring excluded.",
-}, open(f"{work}/timing.json", "w"), indent=2)
-print(open(f"{work}/timing.json").read())
+    "backbones_generated_this_run": n_new,
+    "timing_measured": n_new > 0,
+    "design_seconds_total": elapsed if n_new > 0 else None,
+    "design_seconds_per_backbone": per if n_new > 0 else None,
+    "projected_100_backbone_hours": round(per * 100 / 3600, 2) if n_new > 0 else None,
+    "note": ("Design step only. Install, checkpoint download and scoring excluded."
+             if n_new > 0 else
+             "No backbone was generated on this run, so no timing was measured."),
+}
+json.dump(record, open(path, "w"), indent=2)
+print(open(path).read())
 PY
 
 cd "$WORK"
