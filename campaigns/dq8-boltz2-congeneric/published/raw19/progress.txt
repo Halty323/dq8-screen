@@ -1,0 +1,23 @@
+=== START aspirin 02:15:13
+=== DONE  aspirin 02:44:04
+=== START caffeine 02:44:04
+=== START caffeine carbidopa dopamine 02:44:13
+=== DONE  caffeine 03:51:31
+=== DONE  carbidopa 03:51:31
+=== DONE  dopamine 03:51:31
+=== START ibuprofen l-phenylalanine l-tryptophan 03:51:31
+=== DONE  ibuprofen 04:55:15
+=== DONE  l-phenylalanine 04:55:15
+=== DONE  l-tryptophan 04:55:15
+=== START levodopa metformin methyldopa-des-carboxy 04:55:15
+=== DONE  levodopa 06:04:47
+=== DONE  metformin 06:04:47
+=== DONE  methyldopa-des-carboxy 06:04:47
+=== START naproxen nicotine paracetamol 06:04:47
+=== DONE  naproxen 07:20:52
+=== DONE  nicotine 07:20:52
+=== DONE  paracetamol 07:20:52
+=== START salicylic-acid theophylline 07:20:52
+=== DONE  salicylic-acid 08:13:43
+=== DONE  theophylline 08:13:43
+=== ALL FINISHED 08:13:43
