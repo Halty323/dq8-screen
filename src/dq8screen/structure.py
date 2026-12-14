@@ -531,3 +531,41 @@ def contact_residues(a: list[Residue], b: list[Residue], *,
             hit_a.update(ia[s + ai].tolist())
             hit_b.update(ib[bi].tolist())
     return hit_a, hit_b
+
+
+def write_pdb(residues: list[Residue], *, remarks: list[str] | None = None
+              ) -> str:
+    """Serialise residues back to PDB.
+
+    Needed because the volunteer server hands clients a structure it prepared
+    in memory -- a trimmed reference complex, or a receptor moved into that
+    complex's frame -- and a client must receive exactly the atoms that were
+    hashed, not a recipe for reproducing them. Round-trips through parse_pdb
+    to the 0.001 A the format carries.
+    """
+    lines = [f"REMARK   1 {r}"[:80] for r in (remarks or [])]
+    serial = 0
+    last_chain = None
+    for res in residues:
+        if last_chain is not None and res.chain != last_chain:
+            serial += 1
+            lines.append(f"TER   {serial:5d}")
+        last_chain = res.chain
+        num = "".join(c for c in res.resid if c.isdigit() or c == "-")
+        icode = res.resid[len(num):].strip() or " "
+        if not num:
+            raise StructureError(f"residue id {res.resid!r} has no number")
+        for name, element, (x, y, z) in zip(res.atom_names, res.elements,
+                                            res.coords):
+            serial += 1
+            # Atom names of one or two characters start in column 14, longer
+            # ones in column 13; that is what every reader expects.
+            atom = f" {name:<3}" if len(name) < 4 else name
+            lines.append(
+                f"ATOM  {serial:5d} {atom}{' '}{res.name:>3} {res.chain}"
+                f"{int(num):4d}{icode}   {x:8.3f}{y:8.3f}{z:8.3f}"
+                f"{1.0:6.2f}{0.0:6.2f}          {element:>2}")
+    serial += 1
+    lines.append(f"TER   {serial:5d}")
+    lines.append("END")
+    return "\n".join(lines) + "\n"

@@ -13,3 +13,6 @@ peptide-data
 # Output of scripts/runpod_pilot.sh when it is run from inside the checkout:
 # designs, sequences, checkpoints, logs and the tarball to bring home.
 dq8-pilot/
+
+# Editable install metadata
+*.egg-info/
