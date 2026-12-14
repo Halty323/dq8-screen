@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dq8net — open volunteer compute against a type 1 diabetes target</title>
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>dq8net</h1>
+    <span class="sub">open volunteer compute · HLA-DQ8 covering protein</span>
+  </div>
+  <nav>
+    <a href="https://github.com/Halty323/dq8-screen">code &amp; campaigns</a>
+  </nav>
+</header>
+
+<main>
+  <section class="lede card">
+    <h2>What this is</h2>
+    <p>
+      Type 1 diabetes starts when T&nbsp;cells read an insulin fragment held out
+      by an immune receptor called HLA-DQ8. Three T&nbsp;cell receptors
+      crystallised on that complex turn out to read
+      <strong>one shared 27-residue patch</strong> of it. This network looks for
+      a designed protein that covers that patch the way a real receptor does —
+      and only that patch, because covering more would block healthy immune
+      function too.
+    </p>
+    <p>
+      Volunteers compute the scoring half: for each candidate, how much of the
+      footprint it buries (<em>coverage</em>, Å²) and what fraction of everything
+      it buries lands on the footprint (<em>specificity</em>). It is pure
+      geometry — no GPU, no licence, and deterministic, so two volunteers must
+      agree to the decimal or the server notices.
+    </p>
+    <p class="dim">
+      Every campaign is registered, with its pass criteria and its expected
+      outcome, <em>before</em> it runs; negative results are published; nothing
+      here is a medical claim or a treatment. Most campaigns in this project so
+      far have failed, and the failures are in the repository too.
+    </p>
+  </section>
+
+  <section class="grid" id="stats"></section>
+
+  <section>
+    <h2 class="sectionTitle">Campaigns</h2>
+    <div id="campaigns"></div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Contributors</h2>
+      <table id="board"><tbody></tbody></table>
+      <p class="prose dim" style="margin-top:12px">
+        Volunteers are credited as a group author on anything published from
+        this work.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Server activity</h2>
+      <div class="log" id="events"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Join</h2>
+    <pre id="join">pip install dq8screen
+dq8net-worker --server <span id="origin"></span></pre>
+    <p class="prose dim">
+      Linux, macOS and Windows, Python 3.10 or newer. The client opens a control
+      panel in your browser, keeps nothing but a cache of reference structures,
+      and can be stopped mid-unit without losing anyone's work.
+    </p>
+  </section>
+
+  <footer>
+    <span>Apache-2.0 code · CC-BY-4.0 data · no patents</span>
+    <span class="dim" id="clock"></span>
+  </footer>
+</main>
+<script src="dash.js"></script>
+</body>
+</html>

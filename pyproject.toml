@@ -3,11 +3,21 @@ name = "dq8screen"
 version = "0.1.0"
 description = "Open screening pipeline for the HLA-DQ8 P1 pocket"
 requires-python = ">=3.10"
-dependencies = ["rdkit>=2024.3", "meeko>=0.8", "numpy>=1.26", "scipy>=1.11",
-                "gemmi>=0.6", "biopython>=1.81", "pyarrow>=15", "pyyaml>=6"]
+# A volunteer needs numpy and pyyaml and nothing else: dq8screen.structure and
+# dq8screen.footprint, which are what a work unit runs, import nothing more.
+# The docking and peptide tracks are parked, and their heavy dependencies are
+# an extra so that donating compute is not a 400 MB install.
+dependencies = ["numpy>=1.26", "pyyaml>=6"]
+
+[project.optional-dependencies]
+docking = ["rdkit>=2024.3", "meeko>=0.8", "scipy>=1.11", "gemmi>=0.6",
+           "biopython>=1.81", "pyarrow>=15"]
 
 [project.scripts]
 dq8screen = "dq8screen.cli:main"
+dq8net-server = "dq8net.server.__main__:main"
+dq8net-worker = "dq8net.worker.__main__:main"
+dq8net-admin = "dq8net.admin:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -15,3 +25,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+dq8net = ["server/web/*", "worker/web/*"]

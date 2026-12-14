@@ -3,9 +3,14 @@
 Eight pre-registered computational campaigns against HLA-DQ8, published openly, every one
 of them negative.
 
-## Status: parked, December 2026
+## Status: the target is parked; the platform it produced is not
 
-Work on this target stopped after the eighth campaign. It is parked rather than abandoned:
+Work on **this target** stopped after the eighth campaign. The volunteer compute
+application built on top of it — [`dq8net`](docs/dq8net.md), server, desktop
+client and web dashboard — runs, and is described below under
+[The volunteer compute application](#the-volunteer-compute-application).
+
+The target is parked rather than abandoned:
 the code runs, the campaigns reproduce, and every result is recorded below and in
 `campaigns/*/RESULT.md`. What stopped it was not a failure of the pipeline.
 
@@ -385,6 +390,51 @@ bash scripts/fetch_assets.sh /workspace   # the big downloads, off-GPU, first
 bash scripts/runpod_fold.sh               # then design, sequence, score, fold
 ```
 
+## The volunteer compute application
+
+December 2026. The project's original goal was a program that uses a personal
+machine's compute — or a community pool — against a computable method for type 1
+diabetes. That program now exists and runs: **`dq8net`**, a work-unit server, a
+desktop client with a control panel, and a public web dashboard, on top of the
+campaign machinery above. Full documentation: [`docs/dq8net.md`](docs/dq8net.md).
+
+```bash
+pip install -e .                                 # numpy and pyyaml, nothing else
+dq8net-admin seed                                # prepare and queue the campaigns
+dq8net-server --port 8080                        # dashboard on http://127.0.0.1:8080
+dq8net-worker --server http://127.0.0.1:8080     # donate, with a control panel
+```
+
+**What volunteers compute.** The covering-protein objective: for a candidate
+structure on the DQ8-insulin surface, how much of the consensus T cell receptor
+footprint it buries and what fraction of everything it buries lands there. Pure
+geometry, numpy only, about a second a candidate, and deterministic — which is
+what makes a stranger's answer checkable at all.
+
+**A departure from the step-3 architecture, deliberately.** That document chose
+BOINC for the docking track and a custom queue later. The docking track is
+parked. The workload that exists is the binder design track, and it splits into
+a CUDA generation step that stays with whoever rents the GPU and a scoring step
+that any laptop can do. So the custom queue was built first, around scoring.
+
+**How a stranger's answer is trusted.** Sampled redundancy — a tenth of units
+are answered twice and compared, a disagreement buys a third opinion, and a unit
+nobody agrees on is reported unresolved rather than averaged. Spiked
+known-answer units that a client cannot distinguish from real work: the control
+is the real T1D3 receptor, and a volunteer reproduces its published
+878.7 Å² / 0.9737. A client that gets the control wrong is quarantined and
+everything it ever answered goes back in the queue. In the other direction the
+client verifies the payload hash and every input's content hash before it runs
+anything, so the server cannot quietly change what was published.
+
+The pre-registered pass criteria travel inside the payload hash, and the
+dashboard shows each campaign's registered expectation next to its progress bar.
+Three times in this project a confounder limit caught what a headline number
+missed; a page that only showed progress would be the fourth place to be fooled.
+
+**Measured on this container:** about one candidate a second a core, 100
+candidates scored in 1m35s on two threads, units of 20 poses taking 17-20s.
+
 ## Design notes
 
 **The campaign definition is the pre-registration.** `campaign.yaml` is hashed to produce
@@ -444,6 +494,13 @@ scripts/
 
 data/
   checkpoints.json        pinned size + SHA-256 for every checkpoint used
+
+src/dq8net/      the volunteer compute application (see docs/dq8net.md)
+  protocol.py    what a work unit is, how it is hashed, how answers are compared
+  runners.py     the only module that touches science; calls dq8screen
+  admin.py       dq8net-admin: seed campaigns, queue designs, report
+  server/        store.py, campaigns.py, api.py, http.py + the web dashboard
+  worker/        client.py, engine.py, app.py + the desktop control panel
 ```
 
 `structure.py` and `footprint.py` are numpy-only by design and import nothing

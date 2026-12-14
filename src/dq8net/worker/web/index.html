@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dq8net — donate compute</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot" id="dot"></span>
+    <h1>dq8net</h1>
+    <span class="sub">volunteer compute for a type 1 diabetes target</span>
+  </div>
+  <div class="server" id="server"></div>
+</header>
+
+<main>
+  <section class="card hero">
+    <div class="heroText">
+      <div class="state" id="state">starting…</div>
+      <div class="statedetail" id="statedetail"></div>
+    </div>
+    <div class="controls">
+      <button id="primary" class="primary">Pause</button>
+      <button id="stop" class="ghost">Stop</button>
+      <label class="threads">threads
+        <input id="threads" type="number" min="1" max="64" step="1">
+      </label>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card stat"><div class="k" id="t_units">0</div><div class="l">work units done</div></div>
+    <div class="card stat"><div class="k" id="t_items">0</div><div class="l">candidates scored</div></div>
+    <div class="card stat"><div class="k" id="t_seconds">0</div><div class="l">compute donated</div></div>
+    <div class="card stat"><div class="k" id="t_credit">0</div><div class="l">credit</div></div>
+  </section>
+
+  <section class="card" id="activeCard">
+    <h2>Working on</h2>
+    <div id="active"></div>
+  </section>
+
+  <section class="card">
+    <h2>What this machine is computing</h2>
+    <p class="prose" id="question">…</p>
+    <p class="prose dim">
+      Each unit places a candidate protein on the surface of HLA-DQ8 carrying an
+      insulin peptide and measures two numbers: how much of the T&nbsp;cell
+      receptor footprint it buries (coverage, in Å²) and what fraction of
+      everything it buries lands on that footprint (specificity). Pure geometry
+      — no GPU, no licensed software, and the same code that produced the
+      published campaign results, so your answer can be checked against anyone
+      else's to the last decimal.
+    </p>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Recent units</h2>
+      <table id="history"><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>The network</h2>
+      <div id="network"></div>
+      <h3>Top contributors</h3>
+      <table id="board"><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <footer>
+    <span id="machine"></span>
+    <span class="dim">Open science, no medical claims. Results, including
+      negative ones, are published.</span>
+  </footer>
+</main>
+
+<script>window.PANEL_TOKEN = "__PANEL_TOKEN__";</script>
+<script src="panel.js"></script>
+</body>
+</html>
