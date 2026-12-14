@@ -253,7 +253,8 @@ grips a peptide-HLA complex at 9.5 nM in order to *redirect* a T cell to it
 wants the opposite — a protein that *covers* the complex so an autoreactive T
 cell cannot read it.
 
-Two campaigns, both numpy-only, both pre-registered, both reporting a FAIL:
+Three campaigns, all pre-registered, all reporting a FAIL. The first two are
+numpy-only and run anywhere; the third needs a GPU:
 
 **[`dq8-tcr-footprint/FOOTPRINT.md`](campaigns/dq8-tcr-footprint/FOOTPRINT.md)** —
 is "the surface a T cell reads" even one patch? Three diabetogenic T cell
@@ -298,12 +299,40 @@ dq8screen -c campaigns/dq8-cover-objective objective
 dq8screen cover-score --target ... --design ... --footprint ...
 ```
 
-**What this track still needs, and cannot do here.** The objective judges a
-*placed* protein; it neither generates one nor predicts whether a designed
-sequence folds into the shape it was designed for. That needs a generative step
-(RFdiffusion3) and an independent forward fold, on a GPU. The official weights
-for RFdiffusion3, ProteinMPNN and SolubleMPNN are all served from
-`files.ipd.uw.edu`.
+**[`dq8-binder-pilot/PILOT.md`](campaigns/dq8-binder-pilot/PILOT.md)** — ten
+RFdiffusion3 backbones actually designed against that footprint and scored
+against those thresholds, on a rented RTX A5000. **Zero of ten pass, which is
+what the campaign pre-registered as its expected result**; it also registered
+that more than two passing should be read as a suspected scoring bug rather than
+a success.
+
+The useful part is how they fail. RFdiffusion3 found the site — a random pose
+buries a median 43 Å² of the footprint and these bury 769-1060, with eight of ten
+clearing the floor set by a real T cell receptor. All ten fail on specificity
+instead: they bury a median 1,006 Å² where a real receptor buries about 902, and
+a median 90 Å² of that lands off the footprint against a real receptor's ~24.
+They cover the patch and then keep going.
+
+Reported on coverage alone this run reads as eight of ten succeeding on the first
+attempt. That is the third time in this project a pre-registered confounder limit
+has caught what the headline number would have hidden, and the first time the
+thing it caught was not a bulk property standing in for the answer but the
+designer over-reaching a target it had correctly located.
+
+Design cost measured: **14.7 s a backbone**, about 25 minutes for 100. The
+bottleneck is not compute.
+
+No design here is a candidate for anything. An independent forward fold has not
+been run, so these are shapes, not proteins.
+
+```
+bash scripts/runpod_pilot.sh            # paste-and-run on a rented GPU box
+python3 scripts/known_answer_check.py   # spiked real receptor, must score 878.7 Å²
+```
+
+**What this track still needs.** An independent forward fold: predicting whether
+each designed sequence folds into the backbone it was scored on, by a model that
+did not generate it. RoseTTAFold3 ships in the same package and has not been run.
 
 ## Design notes
 
