@@ -78,7 +78,7 @@ python3 -m dq8screen.cli publish       # write the public record
 `DQ8_CLIENT_ID=some-name` labels which machine produced a result. Run the same unit under
 two names to create a replicate.
 
-Tests: `python3 -m pytest tests/ -q` (15 tests, no docking, ~2s).
+Tests: `python3 -m pytest tests/ -q` (134 tests, no docking, ~3s).
 
 ## The pilot result, honestly
 
