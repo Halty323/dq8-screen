@@ -1,0 +1,11 @@
+design,backbone,binder_residues,self_consistency_rmsd_A,aligned_residues,overall_plddt,ptm,iptm,interface_pae_A,has_clash,ranking_score,folds
+designs_dq8-binder-fold_11_model_3_b3_d0,designs_dq8-binder-fold_11_model_3,60,11.6337,60,0.7097,0.3482484519481659,0.0,,False,0.0696,False
+designs_dq8-binder-fold_7_model_4_b0_d0,designs_dq8-binder-fold_7_model_4,79,12.2133,79,0.7348,0.4872261583805084,0.0,,False,0.0974,False
+designs_dq8-binder-fold_18_model_2_b1_d0,designs_dq8-binder-fold_18_model_2,83,12.8778,83,0.6988,0.3416758179664612,0.0,,False,0.0683,False
+designs_dq8-binder-fold_17_model_2_b3_d0,designs_dq8-binder-fold_17_model_2,74,13.8304,74,0.665,0.2672645151615143,0.0,,False,0.0535,False
+designs_dq8-binder-fold_4_model_2_b3_d0,designs_dq8-binder-fold_4_model_2,63,14.1485,63,0.7266,0.4989197552204132,0.0,,False,0.0998,False
+designs_dq8-binder-fold_10_model_1_b3_d0,designs_dq8-binder-fold_10_model_1,80,14.1835,80,0.6691,0.3303411602973938,0.0,,False,0.0661,False
+designs_dq8-binder-fold_1_model_0_b1_d0,designs_dq8-binder-fold_1_model_0,81,14.8731,81,0.6806,0.2987004220485687,0.0,,False,0.0597,False
+designs_dq8-binder-fold_14_model_3_b3_d0,designs_dq8-binder-fold_14_model_3,78,14.9683,78,0.6438,0.34841203689575195,0.0,,False,0.0697,False
+designs_dq8-binder-fold_0_model_4_b2_d0,designs_dq8-binder-fold_0_model_4,62,16.2403,62,0.7888,0.5845234990119934,0.0,,False,0.1169,False
+designs_dq8-binder-fold_9_model_2_b1_d0,designs_dq8-binder-fold_9_model_2,75,19.5951,75,0.7218,0.4453176259994507,0.0,,False,0.0891,False

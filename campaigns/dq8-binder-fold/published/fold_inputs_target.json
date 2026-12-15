@@ -1,0 +1,22 @@
+[
+  {
+    "name": "target_only__control",
+    "components": [
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  }
+]

@@ -387,6 +387,18 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
     size = np.array([r["binder_residues"] for r in rows], dtype=float)
     r_cov_size = (round(float(np.corrcoef(cov, size)[0, 1]), 4)
                   if len(rows) > 2 and cov.std() > 0 and size.std() > 0 else None)
+    # r(specificity, total buried area) is the second confounder this campaign
+    # registers for the geometry arm, and it had no code behind it until the
+    # first real run: the report carried one of the two. It is not expected to
+    # be near zero - the objective is built so that specificity falls when area
+    # is buried off the patch, which is the whole point of the pair - but it is
+    # registered with a limit, and a limit nothing computes is not a limit.
+    # Not `spec`: that name holds the campaign definition in this function.
+    specificity = np.array([r["specificity"] for r in rows], dtype=float)
+    buried = np.array([r["total_buried_A2"] for r in rows], dtype=float)
+    r_spec_buried = (round(float(np.corrcoef(specificity, buried)[0, 1]), 4)
+                     if len(rows) > 2 and specificity.std() > 0
+                     and buried.std() > 0 else None)
 
     report = {
         "campaign_id": campaign_id,
@@ -399,9 +411,13 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
         "expected_passing": crit.get("expected_passing_note"),
         "confounder": {
             "r_coverage_vs_binder_residues": r_cov_size,
+            "r_specificity_vs_total_buried_A2": r_spec_buried,
             "limit": crit.get("max_abs_confounder_correlation"),
             "pass": (None if r_cov_size is None
                      else abs(r_cov_size) < crit["max_abs_confounder_correlation"]),
+            "r_specificity_vs_total_buried_A2_pass": (
+                None if r_spec_buried is None
+                else abs(r_spec_buried) < crit["max_abs_confounder_correlation"]),
         },
         "best": rows[0] if rows else None,
         "designs": rows,

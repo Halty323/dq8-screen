@@ -1,0 +1,18 @@
+{
+  "gpu": "NVIDIA A40",
+  "seed": 20261214,
+  "backbones_generated_this_run": 100,
+  "design_seconds": 1238,
+  "design_seconds_per_backbone": 12.38,
+  "sequence_seconds": 1322,
+  "designed_structures": 500,
+  "fold_probe_seconds": 64,
+  "fold_probe_count": 30,
+  "fold_seconds_per_prediction": 2,
+  "sequences_queued_to_fold": 400,
+  "projected_minutes_for_all": 13,
+  "fold_budget_minutes": 180,
+  "fold_seconds_this_step": 3574,
+  "predictions_on_disk": 2400,
+  "timing_measured": true
+}

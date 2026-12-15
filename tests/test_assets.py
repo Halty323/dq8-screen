@@ -20,6 +20,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -407,3 +408,51 @@ def test_the_rehearsal_cannot_publish_into_the_campaign_it_rehearses():
     assert "shutil.copytree(source / \"published\", campaign / \"published\")" in source
     body = source.split("def main", 1)[1]
     assert "work / source.name" in body
+
+
+# ------------------------------------------- counters the budget guard trusts
+# The fold step folds five, measures, and projects the cost of the rest against
+# a registered budget. The projection is only as good as the count of what was
+# folded, and in the first real run both counters counted FILES where they meant
+# examples: the FASTA mpnn writes per backbone was counted as a designed
+# structure, and rf3's per-sample subdirectories were counted as predictions -
+# six files an example at diffusion_batch_size=5. The measured cost came out six
+# times too cheap and the run was projected at 13 minutes and took 60.
+
+
+def _find_count(root: Path, *args: str) -> int:
+    out = subprocess.run(["find", str(root), *args],
+                         capture_output=True, text=True, check=True)
+    return len([line for line in out.stdout.splitlines() if line.strip()])
+
+
+def test_the_sequence_counter_does_not_count_the_fasta(tmp_path):
+    seqs = tmp_path / "sequences"
+    seqs.mkdir()
+    for i in range(3):
+        (seqs / f"bb_{i}.cif").write_text("x")           # a designed structure
+        (seqs / f"bb_{i}.cif.fa").write_text(">x\nAC\n")  # mpnn's FASTA
+    assert _find_count(seqs, "-name", "*.cif*") == 6          # the old glob
+    assert _find_count(seqs, "(", "-name", "*.cif", "-o",
+                       "-name", "*.cif.gz", ")") == 3          # the fixed one
+    text = FOLD_SCRIPT.read_text()
+    assert "-name '*.cif' -o -name '*.cif.gz'" in text
+    assert "find \"$WORK/sequences\" -name '*.cif*'" not in text
+
+
+def test_the_prediction_counter_does_not_count_per_sample_models(tmp_path):
+    folds = tmp_path / "folds"
+    for i in range(2):
+        example = folds / f"ex{i}__monomer"
+        example.mkdir(parents=True)
+        (example / f"ex{i}__monomer_model.cif").write_text("x")
+        for sample in range(5):
+            sub = example / f"seed-0_sample-{sample}"
+            sub.mkdir()
+            (sub / f"ex{i}__monomer_model.cif").write_text("x")
+    assert _find_count(folds, "-name", "*_model.cif*") == 12       # the old count
+    assert _find_count(folds, "-maxdepth", "2",
+                       "-name", "*_model.cif*") == 2               # one an example
+    text = FOLD_SCRIPT.read_text()
+    assert text.count("find \"$WORK/folds\" -maxdepth 2 -name '*_model.cif*'") == 2
+    assert "find \"$WORK/folds\" -name '*_model.cif*'" not in text

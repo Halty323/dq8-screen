@@ -362,7 +362,8 @@ anything. `proteinmpnn` and `solublempnn` are both exactly 6,681,301 bytes and
 are different files, which is the short argument for hashes over sizes.
 
 **[`dq8-binder-fold/REGISTERED.md`](campaigns/dq8-binder-fold/REGISTERED.md)** —
-the next campaign, **registered and not yet run**. Campaign id
+registered 14 December 2026; the result is in
+**[`FOLD.md`](campaigns/dq8-binder-fold/FOLD.md)**. Campaign id
 `dq8-binder-fold-bc136b1ae82c`. Three changes from the pilot, each argued from
 its numbers rather than guessed: binders of **60–85 aa** instead of 85–115,
 because 90 residues already spills off the patch; **100 backbones** instead of
@@ -389,6 +390,50 @@ later design round has to be budgeted from.
 bash scripts/fetch_assets.sh /workspace   # the big downloads, off-GPU, first
 bash scripts/runpod_fold.sh               # then design, sequence, score, fold
 ```
+
+**[`dq8-binder-fold/FOLD.md`](campaigns/dq8-binder-fold/FOLD.md)** — it ran on
+15 December 2026, on a rented A40, for 1 h 43 m. **Verdict FAIL, 0 of 100
+passing, as registered.** Three things came out of it that the headline does not
+say.
+
+**The decoy control passed, and that is the real result.** Ten
+composition-preserving shuffles of designed sequences, folded the same way,
+scored against the backbone each was shuffled from: shuffles land at a median
+14.17 Å, the designs at 0.94 Å, and **none of the ten cleared the filter**. The
+recurring failure of this project is a score that tracks a bulk property instead
+of the thing it claims to measure — size in four docking arms, hydrophobicity in
+four peptide arms, interface size in the pilot — and a control like this one
+caught every single occurrence. This is the first screen here it has not caught.
+
+**H1 is supported.** Off-footprint area fell from the pilot's median 90.4 Å² to
+65.3 Å² over 100 designs, one-sided Mann-Whitney p = 0.026, effect size −0.376.
+The comparison values were inside the hash before the run. It is the first
+pre-registered hypothesis in this project to survive its own test, and it is a
+modest effect read against a ten-point comparison, not a solved problem.
+
+**The geometry moved and still fails.** 56 of 100 clear the coverage floor
+against the pilot's 8 of 10, and **3 clear specificity, which no design had ever
+done** — the pilot's best was 0.947 against a 0.973 bar, the best here is 0.9814.
+One design clears coverage *and* specificity and fails on two clashing atom
+pairs. The bar stays at zero; a real receptor's clashes come from being
+crystallised on a different peptide, and a design generated against this exact
+target has no such excuse.
+
+**The fourth control refused an arm.** RoseTTAFold3 cannot fold DQ8 from
+sequence alone — no MSA exists for a de novo binder, so none was given to
+anything, and the MHC came back 18.5 Å from its crystal structure. The
+registered rule is that over 3.0 Å the complex arm is **uninterpretable**, so
+ipTM, the interface PAE and the predicted complex's own geometry were not
+applied rather than reported with a caveat. An interface predicted against a
+target in the wrong shape says nothing. So the independent forward fold *of the
+complex* is still owed, and needs either MSAs for the DQ8 chains or a different
+predictor.
+
+Costs, for anyone budgeting a round: 12.4 s a backbone, 3.3 s a sequence,
+**8.9 s a monomer fold** on an A40. Every number was recomputed from the raw
+structures on another machine and all 510 rows agree to the last digit; the
+backbones, sequences and predictions are committed under
+`campaigns/dq8-binder-fold/published/`.
 
 ## The volunteer compute application
 

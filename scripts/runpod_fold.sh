@@ -395,7 +395,9 @@ for cif in "$WORK"/designs/*.cif "$WORK"/designs/*.cif.gz; do
   fi
 done
 SEQ_ELAPSED=$(( $(date +%s) - SEQ_T0 ))
-N_SEQ=$(find "$WORK/sequences" -name '*.cif*' | wc -l)
+# NOT '*.cif*': mpnn writes one FASTA per backbone as <name>.cif.fa, which that
+# glob matched, so this counted 500 "designed structures" for 400 of them.
+N_SEQ=$(find "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
 printf 'sequences for %d backbones in %dm%02ds: %d designed structures\n' \
   "$SEQ_OK" $((SEQ_ELAPSED / 60)) $((SEQ_ELAPSED % 60)) "$N_SEQ"
 [ "$SEQ_OK" -gt 0 ] || die "ProteinMPNN produced nothing. Without this the run
@@ -489,7 +491,12 @@ rf3 fold \
 beyond these five; read the traceback before paying for four hundred."; }
 heartbeat_stop
 PROBE_ELAPSED=$(( $(date +%s) - PROBE_T0 ))
-N_PROBED=$(find "$WORK/folds" -name '*_model.cif*' | wc -l)
+# -maxdepth 2 counts the top-ranked model of each EXAMPLE. Without it the
+# per-sample seed-N_sample-M/ directories are counted too - at
+# diffusion_batch_size=5 that is six files an example, so the measured cost per
+# fold came out six times too cheap and the budget guard projected a run six
+# times shorter than it was. The guard is only as safe as this count.
+N_PROBED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
 printf 'folded %d of 5 in %ds\n' "$N_PROBED" "$PROBE_ELAPSED"
 [ "$N_PROBED" -gt 0 ] || die "the probe produced no model files. Either every
 one early-stopped below the pLDDT threshold, or rf3 wrote somewhere else."
@@ -534,7 +541,7 @@ rf3 fold \
 still in $WORK/folds; re-running skips what is finished."; }
 heartbeat_stop
 FOLD_ELAPSED=$(( $(date +%s) - FOLD_T0 ))
-N_FOLDED=$(find "$WORK/folds" -name '*_model.cif*' | wc -l)
+N_FOLDED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
 printf 'folded %d sequences, %dm%02ds in this step\n' \
   "$N_FOLDED" $((FOLD_ELAPSED / 60)) $((FOLD_ELAPSED % 60))
 
