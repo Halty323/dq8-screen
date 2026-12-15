@@ -288,8 +288,17 @@ def map_design(design_res: list[Residue], reference: list[Residue], *,
 # ---------------------------------------------------------------- scoring
 
 def score_designs(spec_path: str | Path, design_dir: str | Path, *,
-                  cache: str | Path | None = None) -> dict:
-    """Score every design in a directory against the registered objective."""
+                  cache: str | Path | None = None, publish: bool = True) -> dict:
+    """Score every design in a directory against the registered objective.
+
+    `publish=False` scores without writing published/designs.json. The
+    known-answer control scores ONE spiked receptor through this function, and
+    with publishing on it overwrote the campaign's published results with that
+    single row - silently, and for the pilot campaign those results are the
+    only copy of a run that cost real money and cannot be reproduced (no seed
+    was registered). A control must not be able to overwrite the thing it is
+    checking.
+    """
     spec_path = Path(spec_path)
     root = spec_path.parent
     spec = yaml.safe_load(spec_path.read_text())
@@ -346,10 +355,11 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
         sc = F.score_pose(ref_complex, fp_idx, binder, probe=probe,
                           n_points=npts, clash_distance=clash_d, free=free)
         # Clashes against the FULL structure, including the domains the
-        # designer never saw.
-        full_clash = F.score_pose(ref_all, list(range(len(ref_all))), binder,
-                                  probe=probe, n_points=32,
-                                  clash_distance=clash_d)["hard_clashes"]
+        # designer never saw. Only the clash count is wanted here, so this is
+        # a direct distance count: going through score_pose recomputed 1JK8's
+        # whole free surface area once per design and discarded it, which was
+        # two thirds of the time a design took to score.
+        full_clash = F.count_clashes(ref_all, binder, clash_distance=clash_d)
         row = {
             "design": p.name,
             "binder_residues": mapped["binder_residues"],
@@ -418,11 +428,12 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             "caveat": h1.get("caveat"),
         })
         report["H1_shorter_binders_spill_less"] = result
-    published.mkdir(parents=True, exist_ok=True)
-    (published / "designs.json").write_text(json.dumps(report, indent=2))
-    if rows:
-        with (published / "designs.csv").open("w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
+    if publish:
+        published.mkdir(parents=True, exist_ok=True)
+        (published / "designs.json").write_text(json.dumps(report, indent=2))
+        if rows:
+            with (published / "designs.csv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
     return report

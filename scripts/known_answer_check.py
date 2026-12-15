@@ -101,7 +101,10 @@ def main(argv: list[str]) -> int:
     write_as_design_output(placed["tcr_residues"], kept,
                            out_dir / "known_answer_tcr.cif.gz")
 
-    report = D.score_designs(campaign / "campaign.yaml", out_dir)
+    # publish=False: this is a control, and with publishing on it
+    # overwrote the campaign's own published/designs.json with its one row.
+    report = D.score_designs(campaign / "campaign.yaml", out_dir,
+                             publish=False)
     if report["designs_rejected"]:
         print("FAIL: the control was refused by the frame check:")
         for e in report["rejections"]:

@@ -232,6 +232,38 @@ def self_consistency(prediction: list[S.Residue], design_binder: list[S.Residue]
             "identity": round(len(matched) / max(len(design_seq), 1), 4)}
 
 
+def scramble_consistency(prediction: list[S.Residue],
+                         design_binder: list[S.Residue]) -> dict:
+    """CA RMSD of a decoy's prediction against the backbone it was shuffled from.
+
+    Position i against position i, not by alignment. The decoy's sequence is a
+    permutation of the design's, so there is no sequence correspondence to
+    find: a global alignment of a sequence against its own shuffle returns
+    whatever collinear matches the shuffle happened to leave, so the number
+    would depend on the shuffle rather than on the shape, and for some decoys
+    the overlap would fall under self_consistency's minimum and the control
+    would return an error instead of a measurement. Position against position
+    is the same rule for every decoy, and it asks the question the control is
+    for: did a shuffle of this composition fold onto this backbone.
+    """
+    if len(prediction) != len(design_binder):
+        raise FoldError(
+            f"the decoy's prediction has {len(prediction)} residues and the "
+            f"backbone it was shuffled from has {len(design_binder)}. A "
+            "composition-preserving shuffle has the same length, so these are "
+            "not the same design.")
+    pairs = [(p.ca, d.ca) for p, d in zip(prediction, design_binder)
+             if p.ca is not None and d.ca is not None]
+    if len(pairs) < 20:
+        raise FoldError(
+            f"only {len(pairs)} of {len(prediction)} positions have a CA atom "
+            "in both structures")
+    _, _, rmsd = S.kabsch(np.array([a for a, _ in pairs]),
+                          np.array([b for _, b in pairs]))
+    return {"rmsd_A": round(float(rmsd), 4), "aligned_residues": len(pairs),
+            "identity": None}
+
+
 # ------------------------------------------------------------- RF3 output
 
 def read_confidences(path: str | Path) -> dict:
@@ -411,7 +443,17 @@ def _backbone_of(design: str) -> str:
 def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 fold_dir: str | Path, *, mode: str = "monomer",
                 cache: str | Path | None = None) -> dict:
-    """Score every prediction in `fold_dir` against the registered criteria."""
+    """Score every prediction in `fold_dir` against the registered criteria.
+
+    `mode` picks the arm: "monomer" is the self-consistency screen, "complex"
+    adds ipTM, the interface PAE and the geometry of the predicted complex,
+    and "scramble" is the registered decoy control - the same thresholds, on
+    shuffled sequences, with a positional correspondence instead of an
+    alignment (see scramble_consistency).
+    """
+    if mode not in ("monomer", "complex", "scramble"):
+        raise FoldError(
+            f"mode must be monomer, complex or scramble, not {mode!r}")
     spec_path = Path(spec_path)
     root = spec_path.parent
     spec = yaml.safe_load(spec_path.read_text())
@@ -422,9 +464,34 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
 
     cache_dir = Path(cache) if cache else root / "_work" / "structures"
     ref_path = F.fetch(spec["reference"]["pdb_id"], cache_dir)
-    ref_by = S.by_chain(S.parse_pdb(ref_path.read_text()))
+    ref_all = S.parse_pdb(ref_path.read_text())
+    ref_by = S.by_chain(ref_all)
     kept = _groove_residues(ref_by, spec)
     ref_complex = [r for rs in kept.values() for r in rs]
+
+    # The complex arm re-measures the objective on the PREDICTED complex, which
+    # is registered as a pass criterion of its own: a design whose placement
+    # only exists in the structure the designer generated has not been checked
+    # by anything independent. None of this is needed for the monomer arm,
+    # where there is no target in the prediction to measure against.
+    geom = None
+    if mode == "complex":
+        meth = spec["method"]
+        fp = json.loads(Path(spec["inherits"]["footprint_file"]).read_text())
+        labels = [f"{r.chain}/{r.resid}/{r.name}" for r in ref_complex]
+        want = set(fp["residues"])
+        fp_idx = [i for i, lab in enumerate(labels) if lab in want]
+        if len(fp_idx) != len(want):
+            raise FoldError(
+                "footprint residues are not all present in the reference")
+        geom = {
+            "probe": float(meth["probe_radius_A"]),
+            "npts": int(meth["sasa_points_per_atom"]),
+            "clash_d": float(meth["clash_distance_A"]),
+            "fp_idx": fp_idx,
+        }
+        geom["free"] = S.residue_sasa(ref_complex, probe=geom["probe"],
+                                      n_points=geom["npts"])
 
     designs = {}
     for pattern in S.STRUCTURE_SUFFIXES:
@@ -447,11 +514,15 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 designs[name], ref_complex,
                 max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
             predicted = S.read_structure(found["model"])
+            placed = None
             if mode == "complex":
-                predicted = map_design(
+                placed = map_design(
                     predicted, ref_complex,
-                    max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))["binder"]
-            sc = self_consistency(predicted, design_binder["binder"])
+                    max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
+                predicted = placed["binder"]
+            sc = (scramble_consistency(predicted, design_binder["binder"])
+                  if mode == "scramble"
+                  else self_consistency(predicted, design_binder["binder"]))
         except (FoldError, DesignError, S.StructureError) as exc:
             errors.append({"design": name, "example_id": example_id,
                            "error": str(exc), "early_stopped": False})
@@ -476,6 +547,39 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             row["self_consistency_rmsd_A"] <= crit["max_self_consistency_rmsd_A"]
             and plddt is not None
             and plddt >= crit["min_overall_plddt"])
+
+        if geom is not None:
+            # ipTM, interface PAE and the geometry of the predicted complex are
+            # all registered pass criteria and all apply here and only here.
+            # They were in campaign.yaml before any code read them, which is
+            # how this gap was found: the row carried ipTM and interface PAE
+            # as columns and nothing ever compared them with their thresholds.
+            pg = F.score_pose(ref_complex, geom["fp_idx"], predicted,
+                              probe=geom["probe"], n_points=geom["npts"],
+                              clash_distance=geom["clash_d"], free=geom["free"])
+            pclash = F.count_clashes(ref_all, predicted,
+                                     clash_distance=geom["clash_d"])
+            row.update({
+                "predicted_frame_rmsd_A": placed["rmsd_A"],
+                "predicted_coverage_A2": pg["coverage_A2"],
+                "predicted_specificity": pg["specificity"],
+                "predicted_total_buried_A2": pg["total_buried_A2"],
+                "predicted_off_footprint_A2": round(
+                    pg["total_buried_A2"] - pg["coverage_A2"], 1),
+                "predicted_clashes_full_structure": pclash,
+            })
+            row["predicted_complex_clears_geometry"] = bool(
+                pg["coverage_A2"] >= crit["min_coverage_A2"]
+                and pg["specificity"] >= crit["min_specificity"]
+                and pclash <= crit["max_hard_clashes"])
+            row["iptm_ok"] = bool(row["iptm"] is not None
+                                  and row["iptm"] >= crit["min_iptm"])
+            row["interface_pae_ok"] = bool(
+                row["interface_pae_A"] is not None
+                and row["interface_pae_A"] <= crit["max_interface_pae_A"])
+            row["folds"] = bool(
+                row["folds"] and row["iptm_ok"] and row["interface_pae_ok"]
+                and row["predicted_complex_clears_geometry"])
         rows.append(row)
 
     rows.sort(key=lambda r: (r["self_consistency_rmsd_A"],
@@ -497,6 +601,15 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             "max_self_consistency_rmsd_A": crit["max_self_consistency_rmsd_A"],
             "min_overall_plddt": crit["min_overall_plddt"],
             "plddt_scale": "0-1, not 0-100",
+            **({"min_iptm": crit["min_iptm"],
+                "max_interface_pae_A": crit["max_interface_pae_A"],
+                "min_coverage_A2": crit["min_coverage_A2"],
+                "min_specificity": crit["min_specificity"],
+                "max_hard_clashes": crit["max_hard_clashes"]}
+               if mode == "complex" else
+               {"not_applied_in_this_arm": [
+                   "min_iptm", "max_interface_pae_A",
+                   "predicted_complex_must_clear_geometry"]}),
         },
         "confounder": {
             "r_rmsd_vs_binder_residues": _corr(
@@ -509,6 +622,25 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
         "expected_passing": crit.get("expected_passing_note"),
         "predictions": rows,
     }
+    if mode == "scramble":
+        # The verdict the control was registered with, stated here so that a
+        # reader does not have to apply it by eye to a table of ten rows.
+        folding = report["folding"]
+        report["decoy"] = {
+            "registered_limit":
+                "more than one of ten clearing the self-consistency filter "
+                "means the filter is not discriminating and the monomer arm "
+                "fails as a screen, whatever the designs scored",
+            "scrambles_scored": len(rows),
+            "scrambles_clearing_the_filter": folding,
+            "filter_discriminates": bool(folding <= 1),
+            "correspondence": "positional, not aligned - see scramble_consistency",
+        }
+        if len(rows) != 10:
+            report["decoy"]["caveat"] = (
+                f"the limit was registered for ten decoys and {len(rows)} were "
+                "scored; read it as a rate, not as a count")
+
     for key in ("r_rmsd_vs_binder_residues", "r_plddt_vs_binder_residues"):
         value = report["confounder"][key]
         report["confounder"][f"{key}_pass"] = (

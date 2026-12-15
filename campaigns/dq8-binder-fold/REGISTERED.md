@@ -151,10 +151,70 @@ bash scripts/fetch_assets.sh /workspace    # first, on a box that costs cents
 bash scripts/runpod_fold.sh                # then, on the GPU
 ```
 
-Everything either side of the GPU is testable here and is tested: 192 tests,
+Everything either side of the GPU is testable here and is tested: 212 tests,
 including the self-consistency RMSD's invariance to rotation, its refusal of a
 mismatched sequence, the Mann-Whitney implementation against values computed
 with scipy, the survivors gate needing both criteria rather than either, and
 every block of Python embedded in the two pod scripts compiling — a syntax
 error in one of those would otherwise surface on a GPU that bills by the hour,
 several steps into a run, after the weights had been downloaded.
+
+
+## Dress rehearsal, 14 December 2026 — what it found before the GPU did
+
+The whole scoring path was run at this campaign's scale before the campaign
+was: 100 backbones, 400 designed sequences, 400 monomer predictions and 20
+complex predictions, all synthetic but in the formats and at the sizes the real
+run produces — a real 60–85 residue protein as the binder on the real target,
+written as gzipped mmCIF the way RFdiffusion3 writes it, with an RF3 output
+tree beside it. None of the campaign definition changed; nothing here is a
+change to what was registered.
+
+**It costs about one and a half CPU-minutes**, on four cores of a cloud
+container: score_designs over 100 backbones 50 s, fold_inputs over 400
+sequences 18 s, the monomer arm 20 s, the decoy arm under a second, a
+20-complex arm 13 s — 101 s in all. That is small enough that none of it needs
+to move off the GPU box, which was the question. Reproduce it with
+`python3 scripts/rehearse_scoring.py`, which builds the fixture, copies the
+campaign so that no fixture number can reach a published directory, and times
+each arm.
+
+Four things were wrong, none of which any test had reason to catch, and three
+of which would have produced a run that looked finished:
+
+1. **Three registered pass criteria had no code behind them.** ipTM ≥ 0.50, the
+   worst binder-to-target PAE ≤ 10 Å, and the requirement that the *predicted*
+   complex itself clear coverage and specificity are all written above. The
+   scorer put ipTM and the interface PAE in every row as columns and never
+   compared either with its threshold, and nothing re-measured the geometry of
+   a prediction. The complex arm now applies all three, and the monomer arm
+   reports which criteria it did not apply rather than leaving a reader to
+   assume all of them were checked.
+
+2. **The decoy control was folded and never scored.** Ten shuffles went to the
+   GPU and ten predictions came back, and no code turned them into the count
+   the control is read from. It is scored now, with its verdict stated. The
+   correspondence is positional rather than by alignment, which is a choice
+   made after registration and so is recorded here: a decoy's sequence is a
+   permutation of the design's, so aligning the two returns whatever the
+   shuffle happened to leave collinear, and for some decoys the overlap falls
+   below the aligner's minimum and the control returns an error instead of a
+   number. Position against position is the same rule for every decoy.
+
+3. **The known-answer control overwrote the results it was checking.** It
+   scores one spiked receptor through `score_designs`, which published — so a
+   single control row replaced `published/designs.json` and `designs.csv`.
+   For the pilot those two files are the only record of a run on rented
+   hardware that cannot be reproduced, no seed having been registered.
+   `score_designs` now takes `publish=False` and the control passes it.
+
+4. **A crash in the survivor gate was reported as the expected zero.** The pod
+   script swallowed the gate's errors and substituted 0, then printed that
+   nothing had survived and that this was the pre-registered expected outcome.
+   A step that did not run and a step that ran and found nothing are now told
+   apart in the output.
+
+One speed-up, which changes no number and is tested against the old one at
+three clash distances: the clash count against the full structure was taken
+from `score_pose`, which recomputed 1JK8's entire free surface area once per
+design and discarded it — two thirds of the time a design took to score.

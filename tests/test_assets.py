@@ -366,3 +366,44 @@ def test_the_pod_work_directories_are_ignored_at_the_root_only():
     text = (ROOT / ".gitignore").read_text()
     for pattern in ("dq8-pilot/", "dq8-binder-fold/", "dq8-assets/"):
         assert f"/{pattern}" in text, f"{pattern} must be anchored to the root"
+
+
+# ------------------------------- a step that did not run is not a zero result
+# Both of these produced a confident "nothing survived / control run" from a
+# step that had actually failed or never happened, which is the shape of every
+# mistake this project has made: a plausible number where there should have
+# been a refusal.
+
+
+def test_the_survivor_gate_tells_a_crash_apart_from_a_real_zero():
+    text = FOLD_SCRIPT.read_text()
+    gate = text.split("14. complex arm", 1)[1]
+    assert "survivors.err" in gate
+    assert "THE SURVIVOR GATE FAILED TO RUN" in gate
+    # The old form swallowed the error and substituted zero, which the next
+    # line then reported as the pre-registered expected outcome.
+    assert "2>/dev/null || echo 0" not in gate
+    assert (gate.index("N_SURVIVORS=error")
+            < gate.index('echo "Nothing to fold as a complex.'))
+
+
+def test_the_scramble_decoy_is_scored_and_not_only_folded():
+    """Folding ten decoys and never scoring them leaves the control with no
+    number at all, while the run still prints that it ran."""
+    text = FOLD_SCRIPT.read_text()
+    block = text.split("12. scramble decoy control", 1)[1].split("13.", 1)[0]
+    assert "write_scramble_inputs" in block
+    assert "folds_scramble" in block
+    assert "mode='scramble'" in block
+    assert "filter_discriminates" in block
+
+
+def test_the_rehearsal_cannot_publish_into_the_campaign_it_rehearses():
+    """It copies campaign.yaml and published/ into its own work directory,
+    because score_designs and score_folds publish, and a fixture's numbers in
+    a published/ directory are indistinguishable from a run's."""
+    source = (ROOT / "scripts" / "rehearse_scoring.py").read_text()
+    compile(source, "rehearse_scoring.py", "exec")
+    assert "shutil.copytree(source / \"published\", campaign / \"published\")" in source
+    body = source.split("def main", 1)[1]
+    assert "work / source.name" in body
