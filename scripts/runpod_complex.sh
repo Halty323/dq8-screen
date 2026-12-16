@@ -416,6 +416,11 @@ say "4c. target control, with and without alignments"
 python3 scripts/fold_controls.py target-input "$CAMPAIGN" \
   "$WORK/fold_inputs_target.json" --msa-dir "$MSA_DIR" \
   || die "writing the target control failed"
+# Counted before, for the same reason as the fold probe: on a resumed run rf3
+# skips both of these and the elapsed time would be the cost of skipping them.
+# This is the only measurement anyone here has of a complex fold.
+N_TARGET_BEFORE=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' \
+  2>/dev/null | wc -l)
 TARGET_T0=$(date +%s)
 heartbeat_start "folding the target twice"
 rf3 fold \
@@ -428,7 +433,23 @@ rf3 fold \
 heartbeat_stop
 TARGET_ELAPSED=$(( $(date +%s) - TARGET_T0 ))
 N_TARGET=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' | wc -l)
-PER_COMPLEX=$(python3 -c "print(round($TARGET_ELAPSED / max($N_TARGET, 1), 1))")
+N_TARGET_NEW=$(( N_TARGET - N_TARGET_BEFORE ))
+if [ "$N_TARGET_NEW" -gt 0 ]; then
+  COMPLEX_MEASURED=1
+  PER_COMPLEX=$(python3 -c \
+    "print(round($TARGET_ELAPSED / $N_TARGET_NEW, 1))")
+else
+  COMPLEX_MEASURED=0
+  PER_COMPLEX=$(PYTHONPATH=src python3 -c "
+import json, pathlib
+p = pathlib.Path('$CAMPAIGN/published/timing.json')
+v = None
+if p.exists():
+    v = json.loads(p.read_text()).get('complex_fold_seconds_each')
+print(v if v else 0)")
+  echo "the target folds were already on disk, so this run does not measure"
+  echo "what a complex fold costs"
+fi
 printf 'two target folds in %dm%02ds: %s s a complex fold (%d predicted)\n' \
   $((TARGET_ELAPSED / 60)) $((TARGET_ELAPSED % 60)) "$PER_COMPLEX" "$N_TARGET"
 
@@ -519,8 +540,28 @@ say "6. ProteinMPNN sequences (3 per backbone)"
 mkdir -p "$WORK/sequences"
 SEQ_T0=$(date +%s)
 SEQ_OK=0
+SEQ_SKIPPED=0
 for cif in "$WORK"/designs/*.cif "$WORK"/designs/*.cif.gz; do
   [ -e "$cif" ] || continue
+  # mpnn has no skip_existing of its own. A re-run after a dropped connection
+  # would re-derive every sequence - the same answers, since the seed is
+  # registered, for 25 minutes of billing GPU.
+  #
+  # The naming is taken from campaign 4's own published output, not from
+  # memory: X.cif.gz in gives X.cif.fa and X.cif_b{0,1,2}_d0.cif.gz out. The
+  # marker is the FASTA plus the full set of structures, because a backbone
+  # interrupted part way through writing must be redone, not counted. Matched
+  # exactly rather than by prefix: a glob on the stem would let a finished
+  # backbone 10 mark an unfinished backbone 1 as done.
+  SEQ_BASE="$(basename "$cif")"
+  SEQ_BASE="${SEQ_BASE%.gz}"
+  SEQ_WRITTEN=$(find "$WORK/sequences" -maxdepth 1 \
+    -name "${SEQ_BASE}_b*_d0.cif.gz" -size +0c 2>/dev/null | wc -l)
+  if [ -s "$WORK/sequences/$SEQ_BASE.fa" ] \
+     && [ "$SEQ_WRITTEN" -ge 3 ]; then
+    SEQ_SKIPPED=$(( SEQ_SKIPPED + 1 ))
+    continue
+  fi
   if mpnn --model_type protein_mpnn \
           --checkpoint_path "$MPNN_CKPT" \
           --is_legacy_weights 1 \
@@ -537,13 +578,22 @@ for cif in "$WORK"/designs/*.cif "$WORK"/designs/*.cif.gz; do
   fi
 done
 SEQ_ELAPSED=$(( $(date +%s) - SEQ_T0 ))
+if [ "$SEQ_SKIPPED" -gt 0 ]; then
+  SEQ_MEASURED=0
+  printf 'reused the sequences of %d backbones from an earlier run; this run\n' \
+    "$SEQ_SKIPPED"
+  printf 'does not measure what a sequence costs\n'
+else
+  SEQ_MEASURED=1
+fi
 # NOT '*.cif*': mpnn writes one FASTA per backbone as <name>.cif.fa, which that
 # glob matched, so campaign 4 counted 500 "designed structures" for 400.
 N_SEQ=$(find "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
 printf 'sequences for %d backbones in %dm%02ds: %d designed structures\n' \
   "$SEQ_OK" $((SEQ_ELAPSED / 60)) $((SEQ_ELAPSED % 60)) "$N_SEQ"
-[ "$SEQ_OK" -gt 0 ] || die "ProteinMPNN produced nothing. Without this the run
-would tar up a result with no sequences in it and look like it worked."
+[ $(( SEQ_OK + SEQ_SKIPPED )) -gt 0 ] || die "ProteinMPNN produced nothing, and
+nothing was on disk to reuse. Without this the run would tar up a result with
+no sequences in it and look like it worked."
 [ "$N_SEQ" -gt 0 ] || die "ProteinMPNN wrote no structures. Pass
 --write_structures 1; the FASTA alone cannot say where the binder ends."
 
@@ -643,6 +693,11 @@ import json
 doc = json.load(open('$WORK/fold_inputs_monomer.json'))
 json.dump(doc[:5], open('$WORK/fold_probe.json','w'), indent=2)"
 mkdir -p "$WORK/folds"
+# Counted BEFORE the probe. Without this the count is every prediction in the
+# directory, so a resumed run "probes" the four hundred already there in ten
+# seconds and measures a fold at zero.
+N_FOLDED_BEFORE=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' \
+  2>/dev/null | wc -l)
 PROBE_T0=$(date +%s)
 heartbeat_start "folding 5 to measure"
 rf3 fold \
@@ -663,14 +718,43 @@ PROBE_ELAPSED=$(( $(date +%s) - PROBE_T0 ))
 # diffusion_batch_size=5 that is six files an example, so the measured cost per
 # fold came out six times too cheap and the budget guard projected a run six
 # times shorter than it was. The guard is only as safe as this count.
-N_PROBED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
-printf 'folded %d of 5 in %ds\n' "$N_PROBED" "$PROBE_ELAPSED"
-[ "$N_PROBED" -gt 0 ] || die "the probe produced no model files. Either every
-one early-stopped below the pLDDT threshold, or rf3 wrote somewhere else."
+N_PROBE_AFTER=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_PROBED=$(( N_PROBE_AFTER - N_FOLDED_BEFORE ))
+printf 'folded %d new of 5 in %ds (%d predictions on disk)\n' \
+  "$N_PROBED" "$PROBE_ELAPSED" "$N_PROBE_AFTER"
 
-PER_FOLD=$(( PROBE_ELAPSED / (N_PROBED > 0 ? N_PROBED : 1) ))
+if [ "$N_PROBED" -gt 0 ]; then
+  FOLD_MEASURED=1
+  PER_FOLD=$(( PROBE_ELAPSED / N_PROBED ))
+elif [ "$N_PROBE_AFTER" -ge 5 ]; then
+  # Resumed: the probe's five were already on disk, so rf3 skipped them. The
+  # cost of a fold is NOT measured by this run. Reuse what an earlier run
+  # measured rather than reporting the speed of skipping files.
+  FOLD_MEASURED=0
+  PER_FOLD=$(PYTHONPATH=src python3 -c "
+import json, pathlib
+p = pathlib.Path('$CAMPAIGN/published/timing.json')
+v = None
+if p.exists():
+    v = json.loads(p.read_text()).get('fold_seconds_per_prediction')
+print(int(v) if v else 0)")
+  echo
+  echo "RESUMING: the probe's five were already folded, so this run does NOT"
+  echo "measure what a fold costs."
+  if [ "$PER_FOLD" -gt 0 ]; then
+    echo "Using the ${PER_FOLD} s an earlier run measured, for the budget only."
+  else
+    echo "No earlier measurement to reuse, so the budget cannot be projected."
+    echo "Everything queued is folded with skip_existing=true, which means only"
+    echo "what is missing is paid for - bounded by what is already on disk."
+  fi
+else
+  die "the probe produced no model files. Either every one early-stopped below
+the pLDDT threshold, or rf3 wrote somewhere else."
+fi
 PROJECTED_MIN=$(( PER_FOLD * N_TOFOLD / 60 ))
-printf '\nMEASURED: %d s a fold. %d sequences projects to %d minutes.\n' \
+printf '\n%s: %d s a fold. %d sequences projects to %d minutes.\n' \
+  "$([ "$FOLD_MEASURED" -eq 1 ] && echo MEASURED || echo REUSED)" \
   "$PER_FOLD" "$N_TOFOLD" "$PROJECTED_MIN"
 echo "(this is the number the campaign exists to find out, whatever else happens)"
 
@@ -976,19 +1060,39 @@ record = {
   'complex_arm_interpretable': $COMPLEX_OK == 1,
   'fold_seconds_this_step': $FOLD_ELAPSED,
   'predictions_on_disk': $N_FOLDED,
-  'timing_measured': $DESIGN_MEASURED == 1,
 }
-# A run resumed after a dropped connection skips the design step but really
-# does measure the folds. Keep the earlier design numbers instead of the cost
-# of skipping files, and keep this run's fold numbers instead of throwing the
-# whole record away, which is what discarding it wholesale used to do.
-if prior.get('timing_measured') and not record['timing_measured']:
-    for key in ('backbones_generated_this_run', 'design_seconds',
-                'design_seconds_per_backbone'):
-        record[key] = prior.get(key)
-    record['timing_measured'] = True
-    record['design_timing_from_an_earlier_run'] = True
-    print('design timing kept from the earlier run; the fold timing is this one')
+# A run resumed after a dropped connection re-measures only the steps that
+# actually did work; the rest were skipped, and their 'cost' here would be the
+# speed of skipping files. So carry each unmeasured step's numbers over from
+# the last run that did measure them, and keep this run's for the rest.
+# Discarding the whole record, which is what this used to do, would have lost
+# campaign 5's complex-fold cost - the first one this project has measured.
+measured = {
+    'design': $DESIGN_MEASURED == 1,
+    'sequences': $SEQ_MEASURED == 1,
+    'folds': $FOLD_MEASURED == 1,
+    'complex': $COMPLEX_MEASURED == 1,
+}
+carry = {
+    'design': ('backbones_generated_this_run', 'design_seconds',
+               'design_seconds_per_backbone'),
+    'sequences': ('sequence_seconds',),
+    'folds': ('fold_probe_seconds', 'fold_probe_count',
+              'fold_seconds_per_prediction'),
+    'complex': ('target_control_seconds', 'complex_fold_seconds_each'),
+}
+record['steps_measured_this_run'] = measured
+record['timing_measured'] = all(measured.values())
+for step, keys in carry.items():
+    if measured[step]:
+        continue
+    for key in keys:
+        if prior.get(key) is not None:
+            record[key] = prior[key]
+            record.setdefault('carried_from_an_earlier_run', []).append(key)
+if record.get('carried_from_an_earlier_run'):
+    print('carried over from an earlier run:',
+          ', '.join(record['carried_from_an_earlier_run']))
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(record, indent=2))
 print(json.dumps(record, indent=2))
