@@ -77,13 +77,16 @@ ALL_NAMES="rfd3 rf3 proteinmpnn"
 DEST=""
 DO_CKPT=1
 DO_WHEELS=1
+DO_MSAS=1
 FORCE=0
 WANT="$ALL_NAMES"
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --checkpoints|--checkpoints-only) DO_WHEELS=0 ;;
-    --wheels|--wheels-only)           DO_CKPT=0 ;;
+    --checkpoints|--checkpoints-only) DO_WHEELS=0; DO_MSAS=0 ;;
+    --wheels|--wheels-only)           DO_CKPT=0; DO_MSAS=0 ;;
+    --msas|--msas-only)               DO_CKPT=0; DO_WHEELS=0 ;;
+    --no-msas)                        DO_MSAS=0 ;;
     --pilot)                          WANT="$PILOT_NAMES" ;;
     --only)                           shift; [ $# -gt 0 ] || die "--only needs a name"
                                       WANT="$(printf '%s' "$1" | tr ',' ' ')" ;;
@@ -121,6 +124,7 @@ echo "destination:  $ASSETS"
 echo "chmod here:   $([ "$CAN_CHMOD" = 1 ] && echo yes || echo 'NO - network volume, handled')"
 echo "checkpoints:  $([ "$DO_CKPT" = 1 ] && echo "$WANT" || echo skipped)"
 echo "pip wheels:   $([ "$DO_WHEELS" = 1 ] && echo yes || echo skipped)"
+echo "alignments:   $([ "$DO_MSAS" = 1 ] && echo 'yes (3.5 MB)' || echo skipped)"
 
 command -v curl >/dev/null 2>&1 || die "curl is not installed"
 
@@ -298,6 +302,37 @@ if [ "$DO_WHEELS" = 1 ]; then
     echo "files=$(find "$WHEEL_DIR" -maxdepth 1 -type f ! -name ENVIRONMENT.txt | wc -l)"
   } >"$WHEEL_DIR/ENVIRONMENT.txt" || note "could not write ENVIRONMENT.txt (not fatal)"
   du -shL "$WHEEL_DIR" 2>/dev/null || true
+fi
+
+# ---------------------------------------------------------- alignments
+# Campaign 5's complex arm needs one alignment per target chain. Tiny next to
+# the checkpoints - 3.5 MB against 5.7 GB - but it comes from a host the GPU
+# box may not reach, and a chain whose alignment is missing is folded
+# single-sequence with NO error raised. Fetching it here means the GPU run can
+# only find them or fail loudly, never quietly do without them.
+if [ "$DO_MSAS" = 1 ]; then
+  say "alignments for the DQ8 chains (openfold.s3.amazonaws.com)"
+  MSA_SRC=""
+  for candidate in "$PWD/scripts/fetch_msas.py" \
+                   "$(dirname "$0")/fetch_msas.py"; do
+    [ -f "$candidate" ] && { MSA_SRC="$candidate"; break; }
+  done
+  if [ -z "$MSA_SRC" ]; then
+    note "fetch_msas.py not found beside this script; alignments skipped.
+Run it from a dq8-screen checkout: python3 scripts/fetch_msas.py --assets $DEST"
+  elif ! command -v python3 >/dev/null 2>&1; then
+    note "python3 is not installed; alignments skipped"
+  else
+    # --assets only: no campaign argument, so nothing is cropped here. The
+    # crop needs the campaign's own target chains and belongs with the run.
+    if python3 "$MSA_SRC" --download-only --assets "$DEST" \
+         $([ "$FORCE" = 1 ] && echo --force); then
+      du -shL "$ASSETS/dq8-msas" 2>/dev/null || true
+    else
+      note "fetching the alignments failed. The checkpoints above are still
+good; re-run with --msas. Without them campaign 5's complex arm cannot run."
+    fi
+  fi
 fi
 
 say "done"

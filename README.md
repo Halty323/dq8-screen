@@ -435,6 +435,60 @@ structures on another machine and all 510 rows agree to the last digit; the
 backbones, sequences and predictions are committed under
 `campaigns/dq8-binder-fold/published/`.
 
+### Campaign 5: the complex arm, with alignments
+
+**[`dq8-binder-complex/REGISTERED.md`](campaigns/dq8-binder-complex/REGISTERED.md)**
+— registered 16 December 2026, **not yet run**. Campaign id
+`dq8-binder-complex-b0aec2ef71bd`. It exists to do the thing campaign 4 could
+not: check that a designed binder folds *onto* DQ8, not merely into its own
+backbone.
+
+**The fix is that the MHC chains are not de novo.** A designed binder has no
+homologs, which is why nothing was given an alignment and why the target came
+back 18.5 Å from its crystal structure. But DQα, DQβ and insulin are ordinary
+natural proteins, and the alignments computed for 1JK8's own chains already
+exist. `scripts/fetch_msas.py` fetches nine a3m files against pinned sha256s and
+crops them to the campaign's exact target residues — **5,247 rows for DQα,
+10,494 for DQβ, 59 for the insulin fragment**. The binder still gets none, in
+either arm, and the template hit files that ship beside the alignments are
+deliberately not taken: those are coordinates.
+
+Binder length goes to **50–70 residues**, and both sides of that change are
+registered: H1 says they spill less, **H2 says they also cover less**.
+Registering only the benefit would be the dishonest half of the experiment, and
+the reading is registered too — if both hold, length trades spill against
+coverage and the useful range is bracketed between 50 and 83 rather than being
+"as short as possible".
+
+**The complex arm's gate had to change.** Campaign 4 gated it on designs
+clearing every geometry threshold; zero cleared them, as predicted, so the arm
+would have folded nothing even with a working target. A measurement behind a
+gate expected to be empty is not a measurement. The rule is now three declared
+parts: every survivor, the 15 highest specificity (**selected**, and said to
+be), and 10 drawn by the seed (**unselected**, and the only ones the
+complex-arm hypothesis is tested on).
+
+**And the decoy nothing here has ever run.** Five shuffled binders folded *with*
+the target, same path, same alignments. Campaign 4's decoy was the first this
+project did not fail — and it covered the monomer arm only. Nothing has ever
+asked whether ipTM and the interface PAE tell a designed binder from a shuffle
+of it. If they do not, a confident complex means two chains were given to the
+model, and the complex arm is the fourth bulk-property screen here rather than
+the fix for the third.
+
+One control has already run, on CPU, before any GPU time. A thousand random
+placements of the real receptor, from `dq8-cover-objective`'s own procedure and
+seed: **0 clear coverage, 164 clear specificity, 0 clear both.** Specificity
+alone is cleared by one random pose in six — the conjunction is the screen, and
+neither half is. That had been observed since campaign 2 and never
+pre-registered; it is registered now.
+
+Scoring was rehearsed at full scale on synthetic input first: **99 seconds of
+CPU** for the whole campaign, so scoring stays on the GPU box. And
+`tests/test_registered_criteria.py` now fails if any registered criterion,
+hypothesis or control has no code applying it — the fault campaign 4 found
+twice, once in its rehearsal and once in its real run.
+
 ## The volunteer compute application
 
 December 2026. The project's original goal was a program that uses a personal

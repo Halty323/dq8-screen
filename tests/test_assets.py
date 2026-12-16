@@ -251,6 +251,8 @@ def test_fetch_script_is_syntactically_valid():
 
 FOLD_SCRIPT = ROOT / "scripts" / "runpod_fold.sh"
 PILOT_SCRIPT = ROOT / "scripts" / "runpod_pilot.sh"
+COMPLEX_SCRIPT = ROOT / "scripts" / "runpod_complex.sh"
+POD_SCRIPTS = (PILOT_SCRIPT, FOLD_SCRIPT, COMPLEX_SCRIPT)
 BEGIN = "# >>> SHARED PROLOGUE"
 END = "# <<< SHARED PROLOGUE"
 
@@ -264,23 +266,24 @@ def _shared_block(path: Path) -> str:
     return text[start:end]
 
 
-def test_the_two_pod_scripts_share_one_prologue():
-    """Both scripts have to carry the work-directory probe, the asset
-    discovery, the checkout search and the install step, because both run
-    before any checkout of this repository exists and so neither can source a
+def test_the_pod_scripts_share_one_prologue():
+    """Every pod script has to carry the work-directory probe, the asset
+    discovery, the checkout search and the install step, because each runs
+    before any checkout of this repository exists and so none can source a
     file from it. Duplication is therefore unavoidable; drift is not."""
     pilot = _shared_block(PILOT_SCRIPT)
-    fold = _shared_block(FOLD_SCRIPT)
-    assert pilot == fold, (
-        "the shared prologue has drifted between runpod_pilot.sh and "
-        "runpod_fold.sh; copy one over the other")
+    for other in (FOLD_SCRIPT, COMPLEX_SCRIPT):
+        assert pilot == _shared_block(other), (
+            f"the shared prologue has drifted between runpod_pilot.sh and "
+            f"{other.name}; copy one over the other")
     assert "pick_work" in pilot and "pick_assets" in pilot
     assert "heartbeat_start" in pilot
 
 
-def test_both_scripts_set_their_own_campaign():
+def test_each_script_sets_its_own_campaign():
     for path, campaign in ((PILOT_SCRIPT, "campaigns/dq8-binder-pilot"),
-                           (FOLD_SCRIPT, "campaigns/dq8-binder-fold")):
+                           (FOLD_SCRIPT, "campaigns/dq8-binder-fold"),
+                           (COMPLEX_SCRIPT, "campaigns/dq8-binder-complex")):
         text = path.read_text()
         assert f'CAMPAIGN="{campaign}"' in text, path.name
         # ...and before the shared block, which refers to it.
@@ -456,3 +459,70 @@ def test_the_prediction_counter_does_not_count_per_sample_models(tmp_path):
     text = FOLD_SCRIPT.read_text()
     assert text.count("find \"$WORK/folds\" -maxdepth 2 -name '*_model.cif*'") == 2
     assert "find \"$WORK/folds\" -name '*_model.cif*'" not in text
+
+
+# ------------------------------- campaign 5's script: what it must not lose
+# The complex arm is the reason this script exists, and three things in it are
+# easy to drop in an edit and silent when dropped.
+
+def test_the_complex_script_runs_the_target_control_before_designing():
+    """Campaign 4 ran it last and spent a fold budget on an arm already dead."""
+    text = COMPLEX_SCRIPT.read_text()
+    gate = text.index("2. target control, with and without alignments")
+    design = text.index("5. design 150 backbones")
+    assert gate < design, (
+        "the target control must run before any design: it is the gate on the "
+        "arm this campaign exists for")
+
+
+def test_the_complex_script_fetches_the_alignments_before_the_target_fold():
+    text = COMPLEX_SCRIPT.read_text()
+    assert text.index("1b. alignments") < text.index("2. target control")
+    assert "--msa-dir" in text, (
+        "the target control must be folded WITH the alignments; without them "
+        "it is campaign 4's control again")
+
+
+def test_the_complex_script_refuses_to_fold_against_a_refused_target():
+    """An interface predicted against a misfolded target says nothing, and an
+    undelivered alignment must not be written up as 'alignments did not help'."""
+    text = COMPLEX_SCRIPT.read_text()
+    assert 'grep -q "UNINTERPRETABLE"' in text
+    assert 'grep -q "NOT DELIVERED"' in text
+    assert 'elif [ "$COMPLEX_OK" = 0 ]; then' in text
+
+
+def test_the_complex_script_runs_both_decoys():
+    text = COMPLEX_SCRIPT.read_text()
+    assert "mode='scramble'" in text or 'mode="scramble"' in text
+    assert "scramble_complex" in text
+    assert "FAILS AS A SCREEN" in text
+
+
+def test_the_complex_script_uses_the_slate_not_the_pass_gate():
+    """Gating on passing is what left campaign 4's complex arm empty."""
+    text = COMPLEX_SCRIPT.read_text()
+    assert "complex_slate" in text and "cut_slate" in text
+    assert "fold.survivors(" not in text, (
+        "campaign 5 registers a slate; survivors() is campaign 4's rule and "
+        "would fold nothing")
+
+
+def test_the_complex_script_tells_a_crash_from_the_expected_zero():
+    """A crash printing as the pre-registered zero was a real fault here."""
+    text = COMPLEX_SCRIPT.read_text()
+    assert "THE SLATE FAILED TO BUILD" in text
+    assert text.index("THE SLATE FAILED TO BUILD") < text.index(
+        "The registered floor of five best")
+
+
+def test_fetch_assets_also_brings_the_alignments():
+    """A target chain with no alignment is folded single-sequence in silence,
+    so the alignments travel with the checkpoints rather than being fetched on
+    a GPU box that may not reach the host at all."""
+    text = FETCH.read_text()
+    assert "fetch_msas.py" in text
+    assert "--download-only" in text, (
+        "the prefetch box has no campaign to crop against, and a crop one "
+        "column out is worse than no crop")
+    assert "--msas" in text and "--no-msas" in text

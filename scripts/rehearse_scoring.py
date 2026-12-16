@@ -42,6 +42,9 @@ from dq8screen import fold as FO           # noqa: E402
 from dq8screen import footprint as F       # noqa: E402
 from dq8screen import structure as S       # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fold_controls as FC                 # noqa: E402
+
 FOOTPRINT_CAMPAIGN = ROOT / "campaigns" / "dq8-tcr-footprint"
 CONTROL_INTERFACE = "6DFX-copy1"
 COLS = ["group_PDB", "id", "type_symbol", "label_atom_id", "label_alt_id",
@@ -121,7 +124,7 @@ def write_prediction(out: Path, example_id: str, chains, rng, *,
 
 
 def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
-          n_complexes: int, seed: int = 7) -> dict:
+          n_complexes: int, seed: int = 7, n_decoy_complexes: int = 0) -> dict:
     spec = yaml.safe_load((campaign / "campaign.yaml").read_text())
     fspec = yaml.safe_load((FOOTPRINT_CAMPAIGN / "campaign.yaml").read_text())
     groove = {k: tuple(v) for k, v in fspec["reference"]["groove_domains"].items()}
@@ -151,11 +154,14 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
     seqs = work / "sequences"
     folds = work / "folds"
     folds_scramble = work / "folds_scramble"
+    folds_scramble_complex = work / "folds_scramble_complex"
     folds_complex = work / "folds_complex"
-    for d in (designs, seqs, folds, folds_scramble, folds_complex):
+    for d in (designs, seqs, folds, folds_scramble, folds_scramble_complex,
+              folds_complex):
         d.mkdir(parents=True, exist_ok=True)
 
-    n_early = n_scramble = n_complex = 0
+    shapes: dict[str, list] = {}
+    n_early = n_scramble = n_complex = n_scramble_complex = 0
     for i in range(n_backbones):
         length = int(rng.integers(lo, hi + 1))
         start = max(0, min(len(tcr) - length,
@@ -174,6 +180,7 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
                 [("A", binder)] + list(zip("BCD", kept_renum)), name))
             noisy = renumbered(moved(binder, noise=float(rng.uniform(0.2, 2.0)),
                                      rng=rng))
+            shapes[name] = noisy
             early = bool(rng.random() < 0.05)
             n_early += early
             write_prediction(folds / f"{name}__monomer", f"{name}__monomer",
@@ -184,6 +191,19 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
                 write_prediction(folds_scramble / f"{name}__scramble",
                                  f"{name}__scramble", [("A", noisy)], rng)
                 n_scramble += 1
+            if n_scramble_complex < n_decoy_complexes and j == 0:
+                # Campaign 5's second decoy: a shuffled binder folded WITH the
+                # target. It costs a complex fold each, so it is built at the
+                # registered count and no more.
+                turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
+                zero = np.zeros(3)
+                chains = [("A", moved(noisy, turn, None, zero))]
+                chains += [(c, moved(rs, turn, None, zero))
+                           for c, rs in zip("BCD", kept_renum)]
+                write_prediction(
+                    folds_scramble_complex / f"{name}__scramble_complex",
+                    f"{name}__scramble_complex", chains, rng)
+                n_scramble_complex += 1
             if n_complex < n_complexes and j == 0:
                 # In RF3's own frame, so the scorer has to recover ours.
                 turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
@@ -196,7 +216,59 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
                 n_complex += 1
     return {"backbones": n_backbones, "sequences": n_backbones * per_backbone,
             "early_stopped": int(n_early), "scrambles": n_scramble,
-            "complexes": n_complex}
+            "decoy_complexes": n_scramble_complex,
+            "complexes": n_complex,
+            # Kept so the complex arm can be built after the slate is known,
+            # which is the order the pod script runs in: geometry, monomer,
+            # slate, complexes. Building them up front would hide a slate that
+            # names designs nothing ever folded.
+            "_shapes": shapes, "_kept_renum": kept_renum,
+            "_target_chains": [(letter, rs)
+                               for letter, rs in zip("ABC", kept_renum)]}
+
+
+def write_slate_complexes(work: Path, built: dict, names: list[str],
+                          seed: int = 11) -> int:
+    """Complex predictions for exactly the designs the slate named.
+
+    Built after the slate rather than before it, which is the order the pod
+    script runs in. Building them up front would hide the fault this is here to
+    catch: a slate that names designs nothing ever folded.
+    """
+    out = work / "folds_complex"
+    out.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(seed)
+    written = 0
+    for name in names:
+        shape = built["_shapes"].get(name)
+        if shape is None:
+            print(f"  the slate names {name}, which the fixture never built")
+            continue
+        turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
+        zero = np.zeros(3)
+        chains = [("A", moved(shape, turn, None, zero))]
+        chains += [(c, moved(rs, turn, None, zero))
+                   for c, rs in zip("BCD", built["_kept_renum"])]
+        write_prediction(out / f"{name}__complex", f"{name}__complex",
+                         chains, rng)
+        written += 1
+    return written
+
+
+def write_target_controls(work: Path, built: dict, seed: int = 13) -> None:
+    """The target folded twice: with alignments and with them withheld.
+
+    The second is the MSA-delivery control. The fixture gives the two different
+    shapes, because two IDENTICAL predictions are what that control is looking
+    for and a rehearsal that fed it identical ones would report a delivery
+    failure every time.
+    """
+    out = work / "folds_target"
+    rng = np.random.default_rng(seed)
+    for example_id, noise in ((FC.EXAMPLE_MSA, 0.4), (FC.EXAMPLE_NOMSA, 6.0)):
+        chains = [(letter, renumbered(moved(rs, noise=noise, rng=rng)))
+                  for letter, rs in built["_target_chains"]]
+        write_prediction(out / example_id, example_id, chains, rng)
 
 
 def main(argv: list[str]) -> int:
@@ -206,7 +278,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--work", default="/tmp/dq8-rehearsal")
     ap.add_argument("--backbones", type=int, default=100)
     ap.add_argument("--per-backbone", type=int, default=4)
-    ap.add_argument("--complexes", type=int, default=20)
+    ap.add_argument("--complexes", type=int, default=20,
+                    help="ignored when the campaign registers a complex slate")
+    ap.add_argument("--decoy-complexes", type=int, default=0)
     args = ap.parse_args(argv[1:])
 
     source = Path(args.campaign).resolve()
@@ -227,10 +301,18 @@ def main(argv: list[str]) -> int:
         stale.unlink()
     (campaign / "_work").symlink_to(source / "_work")
 
+    spec_doc = yaml.safe_load((campaign / "campaign.yaml").read_text())
+    slate_spec = (spec_doc.get("fold") or {}).get("complex_slate")
+    # A campaign with a registered slate builds its complexes AFTER the slate is
+    # computed, so --complexes does not apply to it.
+    up_front = 0 if slate_spec else args.complexes
+    decoy_complexes = args.decoy_complexes or (5 if slate_spec else 0)
+
     print(f"building the fixture in {work} ...")
     built = build(campaign, work, args.backbones, args.per_backbone,
-                  args.complexes)
-    print("  " + ", ".join(f"{k}: {v}" for k, v in built.items()))
+                  up_front, n_decoy_complexes=decoy_complexes)
+    print("  " + ", ".join(f"{k}: {v}" for k, v in built.items()
+                           if not k.startswith("_")))
     print()
 
     spec = campaign / "campaign.yaml"
@@ -253,13 +335,45 @@ def main(argv: list[str]) -> int:
                   lambda: FO.score_folds(spec, work / "sequences",
                                          work / "folds_scramble",
                                          mode="scramble"))
+    decoy_complex = None
+    if built["decoy_complexes"]:
+        decoy_complex = timed(
+            f"score_folds scramble_complex ({built['decoy_complexes']})",
+            lambda: FO.score_folds(spec, work / "sequences",
+                                   work / "folds_scramble_complex",
+                                   mode="scramble_complex"))
+
+    slate = cut = arm = None
     complexes = None
-    if built["complexes"]:
+    if slate_spec:
+        slate = timed("complex_slate", lambda: FO.complex_slate(spec))
+        cut = FO.cut_slate(slate, budget=len(slate["order"]))
+        timed(f"fold_inputs complex, slate of {len(cut['order'])}",
+              lambda: FO.fold_inputs(spec, work / "sequences",
+                                     work / "inputs_complex.json",
+                                     mode="complex", names=cut["order"],
+                                     msa_dir=campaign / "_work" / "msas"))
+        n = write_slate_complexes(work, built, cut["order"])
+        built["complexes"] = n
+        if n:
+            complexes = timed(f"score_folds complex ({n})",
+                              lambda: FO.score_folds(spec, work / "sequences",
+                                                     work / "folds_complex",
+                                                     mode="complex"))
+        if complexes:
+            arm = timed("complex_arm_report (H4, slates kept apart)",
+                        lambda: FO.complex_arm_report(spec))
+        write_target_controls(work, built)
+        start = time.time()
+        FC.target_check(campaign, work / "folds_target")
+        times["target controls + MSA delivery"] = time.time() - start
+    elif built["complexes"]:
         complexes = timed(f"score_folds complex ({built['complexes']})",
                           lambda: FO.score_folds(spec, work / "sequences",
                                                  work / "folds_complex",
                                                  mode="complex"))
-    timed("survivors", lambda: FO.survivors(spec))
+    if not slate_spec:
+        timed("survivors", lambda: FO.survivors(spec))
 
     print(f"{'step':40s} {'seconds':>8s}")
     for label, seconds in times.items():
@@ -273,6 +387,30 @@ def main(argv: list[str]) -> int:
           f"({monomer['early_stopped']} early stopped)")
     print(f"decoy:    {decoy['decoy']['scrambles_clearing_the_filter']} of "
           f"{decoy['decoy']['scrambles_scored']} cleared the filter")
+    if decoy_complex:
+        d = decoy_complex["decoy"]
+        print(f"complex decoy: {d['scrambles_clearing_the_filter']} of "
+              f"{d['scrambles_scored']} cleared ipTM and interface PAE "
+              f"(discriminates: {d['filter_discriminates']})")
+    if slate:
+        print(f"slate:    {len(slate['survivors'])} survivor(s), "
+              f"{len(slate['best'])} best, {len(slate['random'])} random, "
+              f"from {slate['eligible']} eligible")
+        if slate["short_of_the_registered_best"] or \
+                slate["short_of_the_registered_random"]:
+            print(f"          short of the registered slate by "
+                  f"{slate['short_of_the_registered_best']} best and "
+                  f"{slate['short_of_the_registered_random']} random")
+    if arm:
+        for key in ("best", "random"):
+            a = arm[key]
+            print(f"  {a['slate']:34s} {a['scored']:3d} scored, "
+                  f"{a['clearing_iptm_and_interface_pae']} confident, "
+                  f"{a['passing_every_criterion']} passing")
+        h4 = arm.get("H4_most_complexes_are_not_confident")
+        if h4:
+            print(f"  H4: {h4['clearing_both']} of {h4['scored']} of the "
+                  f"random slate confident (supported: {h4['supported']})")
     if complexes:
         row = complexes["predictions"][0]
         print(f"complex:  {complexes['predictions_scored']} scored, frame "

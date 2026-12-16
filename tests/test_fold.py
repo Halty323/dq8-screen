@@ -15,6 +15,7 @@ pinned against values computed with scipy rather than against themselves.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dq8screen import fold as FO  # noqa: E402
+from dq8screen import footprint as F  # noqa: E402
 from dq8screen import structure as S  # noqa: E402
 from test_design import AA1_3, TARGET_SEQ, _chain, _pdb  # noqa: E402
 
@@ -881,10 +883,483 @@ def test_the_decoy_control_fails_when_the_filter_passes_shuffles(tmp_path):
 def test_the_decoy_control_says_when_it_did_not_get_ten(tmp_path):
     report = _decoy_run(tmp_path, plddts=[0.30] * 4, jitters=[4.0] * 4)
     assert "caveat" in report["decoy"]
-    assert "ten" in report["decoy"]["caveat"]
+    assert "10 decoys" in report["decoy"]["caveat"]
+    assert "4 were scored" in report["decoy"]["caveat"]
 
 
 def test_score_folds_refuses_an_unknown_mode(tmp_path):
     spec = _spec(tmp_path)
-    with pytest.raises(FO.FoldError, match="monomer, complex or scramble"):
+    with pytest.raises(FO.FoldError,
+                       match="monomer, complex, scramble or scramble_complex"):
         FO.score_folds(spec, tmp_path, tmp_path, mode="dimer")
+
+
+# ------------------------------------------------- alignments for the target
+# Campaign 4's complex arm was refused because RF3 folded DQ8 itself to 18.5 A
+# single-sequence. The target can have an alignment; the binder cannot, and
+# must not - it is de novo, nothing is homologous to it, and a self-consistency
+# measurement made against a templated or aligned binder would measure nothing.
+
+
+def _msas(tmp_path: Path, chains: dict[str, str]) -> Path:
+    out = tmp_path / "msas"
+    out.mkdir(exist_ok=True)
+    for chain, sequence in chains.items():
+        (out / f"{chain}.a3m").write_text(
+            f">query\n{sequence}\n>hit\n{'A' * len(sequence)}\n")
+    return out
+
+
+def test_only_the_target_chains_are_given_an_alignment(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    # The reference's chains, which is how an alignment is named: it was
+    # computed for that chain of that structure.
+    msa_dir = _msas(tmp_path, {"A": TARGET_SEQ, "B": TARGET_SEQ,
+                               "C": TARGET_SEQ[:14]})
+    got = FO.fold_inputs(spec, seqs, tmp_path / "in.json", mode="complex",
+                         cache=tmp_path / "structures", msa_dir=msa_dir)
+    assert set(got["alignments"]) == {"A", "B", "C"}
+    assert got["chains_without_an_alignment"] == []
+
+    entry = json.loads((tmp_path / "in.json").read_text())[0]
+    binder, *target = entry["components"]
+    assert binder["seq"] == BINDER_SEQ
+    assert "msa_path" not in binder
+    for component in target:
+        assert Path(component["msa_path"]).is_absolute()
+        records = [line for line in
+                   Path(component["msa_path"]).read_text().splitlines()]
+        assert records[1] == component["seq"]      # query row is this sequence
+
+
+def test_a_chain_with_no_alignment_file_is_reported_not_guessed(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    msa_dir = _msas(tmp_path, {"A": TARGET_SEQ})       # B and C missing
+    got = FO.fold_inputs(spec, seqs, tmp_path / "in.json", mode="complex",
+                         cache=tmp_path / "structures", msa_dir=msa_dir)
+    assert set(got["alignments"]) == {"A"}
+    assert sorted(got["chains_without_an_alignment"]) == ["B", "C"]
+    components = json.loads((tmp_path / "in.json").read_text())[0]["components"]
+    assert sum("msa_path" in c for c in components) == 1
+
+
+def test_an_empty_alignment_directory_is_refused(tmp_path):
+    """Folding the complex with no alignment is what campaign 4 did, and its
+    target control refused the arm. Doing it again silently is worse than
+    stopping."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    empty = tmp_path / "nothing"
+    empty.mkdir()
+    with pytest.raises(FO.FoldError, match="fetch_msas"):
+        FO.fold_inputs(spec, seqs, tmp_path / "in.json", mode="complex",
+                       cache=tmp_path / "structures", msa_dir=empty)
+
+
+def test_the_monomer_arm_refuses_an_alignment(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    msa_dir = _msas(tmp_path, {"A": TARGET_SEQ})
+    with pytest.raises(FO.FoldError, match="only for the complex arm"):
+        FO.fold_inputs(spec, seqs, tmp_path / "in.json", mode="monomer",
+                       cache=tmp_path / "structures", msa_dir=msa_dir)
+
+
+def test_the_fold_input_still_carries_no_coordinates_with_an_alignment(tmp_path):
+    """An alignment is sequences. The leak control asserts that nothing in a
+    fold input is a coordinate, and adding msa_path must not change that: the
+    file it points at is an a3m, and no component gains a structure."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    msa_dir = _msas(tmp_path, {"A": TARGET_SEQ, "B": TARGET_SEQ,
+                               "C": TARGET_SEQ[:14]})
+    FO.fold_inputs(spec, seqs, tmp_path / "in.json", mode="complex",
+                   cache=tmp_path / "structures", msa_dir=msa_dir)
+    doc = json.loads((tmp_path / "in.json").read_text())
+    allowed = {"seq", "chain_id", "chain_type", "msa_path"}
+    for entry in doc:
+        assert set(entry) == {"name", "components"}
+        for component in entry["components"]:
+            assert set(component) <= allowed, set(component) - allowed
+        assert "template_selection" not in entry
+    for path in msa_dir.glob("*.a3m"):
+        text = path.read_text()
+        assert "ATOM" not in text and "HETATM" not in text
+
+
+# ------------------------------------------------- campaign 5: Fisher exact
+# H2 - "shorter binders cover less" - is a proportion against a proportion, and
+# the comparison proportion is itself an estimate from a hundred designs. These
+# values were checked against scipy.stats.fisher_exact(alternative="less") when
+# the function was written; they are pinned here so a later change to the
+# summation cannot drift away from it silently.
+
+def test_fisher_exact_matches_known_values():
+    assert FO.fisher_exact_less(40, 110, 56, 44)["p"] == 3e-06
+    assert FO.fisher_exact_less(56, 44, 56, 44)["p"] == 0.556613
+    # No difference at all in either direction: a one-sided test on equal
+    # proportions must not be significant.
+    assert FO.fisher_exact_less(5, 5, 5, 5)["p"] > 0.5
+
+
+def test_fisher_exact_reports_both_proportions():
+    got = FO.fisher_exact_less(40, 110, 56, 44)
+    assert got["proportion_here"] == round(40 / 150, 4)
+    assert got["proportion_there"] == 0.56
+    assert got["table"] == [[40, 110], [56, 44]]
+    assert got["alternative"] == "less"
+
+
+def test_fisher_exact_handles_a_zero_margin():
+    """Nobody clears it anywhere: there is only one table and nothing to test."""
+    got = FO.fisher_exact_less(0, 10, 0, 10)
+    assert got["p"] == 1.0
+    assert "zero margin" in got["note"]
+
+
+def test_fisher_exact_refuses_a_negative_count():
+    with pytest.raises(FO.FoldError, match="non-negative"):
+        FO.fisher_exact_less(-1, 10, 5, 5)
+
+
+def test_fisher_exact_is_monotone_in_the_observed_count():
+    """Fewer successes here can only make the one-sided p smaller."""
+    ps = [FO.fisher_exact_less(k, 100 - k, 56, 44)["p"] for k in range(0, 60, 10)]
+    assert ps == sorted(ps)
+
+
+# ------------------------------------------------ campaign 5: the slate
+# Campaign 4 gated its complex arm on designs clearing every geometry
+# threshold, and zero cleared them, so the arm would have folded nothing even
+# with an interpretable target. These tests pin the rule that replaced it.
+
+def _slate_campaign(tmp_path: Path, designs: list[dict], predictions: list[dict],
+                    *, best: int = 2, random: int = 2) -> Path:
+    spec = _spec(tmp_path)
+    doc = yaml.safe_load(spec.read_text())
+    doc["fold"]["complex_slate"] = {"best": best, "random": random,
+                                    "ranking": "specificity, descending"}
+    spec.write_text(yaml.safe_dump(doc))
+    published = spec.parent / "published"
+    published.mkdir(parents=True, exist_ok=True)
+    (published / "campaign.registered.json").write_text(json.dumps({
+        "campaign_id": "test-fold-slate",
+        "definition_sha256": hashlib.sha256(
+            F._canonical(doc).encode()).hexdigest(),
+        "definition": doc}))
+    (published / "designs.json").write_text(json.dumps({"designs": designs}))
+    (published / "folds_monomer.json").write_text(
+        json.dumps({"predictions": predictions}))
+    return spec
+
+
+def _geom(backbone: str, specificity: float, *, passes: bool = False) -> dict:
+    """A geometry row, named the way rfd3's output is: `<backbone>.cif.gz`.
+
+    The fold arm's `backbone` column is the same stem without the suffix, which
+    is how the two arms are joined; a fixture that got this wrong would pass
+    while the real join silently matched nothing.
+    """
+    return {"design": f"{backbone}.cif.gz", "coverage_A2": 900.0,
+            "specificity": specificity, "clashes_full_structure": 0,
+            "passes": passes}
+
+
+def _pred(name: str, rmsd: float = 0.5, folds: bool = True) -> dict:
+    return {"design": name, "backbone": FO._backbone_of(name),
+            "self_consistency_rmsd_A": rmsd, "folds": folds}
+
+
+def test_the_slate_separates_survivors_best_and_random(tmp_path):
+    designs = [_geom(f"{i}_model_0", round(0.90 + i / 100, 2)) for i in range(6)]
+    designs[5]["passes"] = True
+    preds = [_pred(f"{i}_model_0_b0_d0") for i in range(6)]
+    spec = _slate_campaign(tmp_path, designs, preds, best=2, random=2)
+
+    got = FO.complex_slate(spec)
+    assert got["eligible"] == 6
+    assert [e["design"] for e in got["survivors"]] == ["5_model_0_b0_d0"]
+    # The best slate is the highest specificity among those left: 0.94, 0.93.
+    assert [e["specificity"] for e in got["best"]] == [0.94, 0.93]
+    assert len(got["random"]) == 2
+    names = ([e["design"] for e in got["survivors"]]
+             + [e["design"] for e in got["best"]]
+             + [e["design"] for e in got["random"]])
+    assert len(names) == len(set(names)), "a design must appear in one slate only"
+    assert got["order"] == names
+
+
+def test_the_slate_does_not_gate_on_geometry(tmp_path):
+    """The whole point: a design that fails geometry can still be folded."""
+    designs = [_geom("0_model_0", 0.5), _geom("1_model_0", 0.4)]
+    preds = [_pred("0_model_0_b0_d0"), _pred("1_model_0_b0_d0")]
+    spec = _slate_campaign(tmp_path, designs, preds, best=1, random=1)
+    got = FO.complex_slate(spec)
+    assert got["survivors"] == []
+    assert got["backbones_passing_geometry"] == 0
+    assert len(got["best"]) == 1 and len(got["random"]) == 1
+    assert all(not e["passes_geometry"] for e in got["best"] + got["random"])
+
+
+def test_the_slate_keeps_one_sequence_per_design_the_best_folding_one(tmp_path):
+    designs = [_geom("0_model_0", 0.9)]
+    preds = [_pred("0_model_0_b0_d0", rmsd=1.9),
+             _pred("0_model_0_b0_d0", rmsd=0.4)]
+    spec = _slate_campaign(tmp_path, designs, preds, best=1, random=0)
+    got = FO.complex_slate(spec)
+    assert got["eligible"] == 1
+    assert got["best"][0]["self_consistency_rmsd_A"] == 0.4
+
+
+def test_the_slate_ignores_sequences_that_do_not_fold(tmp_path):
+    designs = [_geom("0_model_0", 0.9), _geom("1_model_0", 0.95)]
+    preds = [_pred("0_model_0_b0_d0"),
+             _pred("1_model_0_b0_d0", folds=False)]
+    spec = _slate_campaign(tmp_path, designs, preds, best=5, random=5)
+    got = FO.complex_slate(spec)
+    assert [e["design"] for e in got["best"]] == ["0_model_0_b0_d0"]
+
+
+def test_the_slate_refuses_a_campaign_that_did_not_register_one(tmp_path):
+    spec = _spec(tmp_path)
+    published = spec.parent / "published"
+    published.mkdir(parents=True, exist_ok=True)
+    (published / "designs.json").write_text(json.dumps({"designs": []}))
+    (published / "folds_monomer.json").write_text(json.dumps({"predictions": []}))
+    with pytest.raises(FO.FoldError, match="registers no fold.complex_slate"):
+        FO.complex_slate(spec)
+
+
+def test_the_slate_refuses_a_fold_arm_that_disagrees_about_the_designs(tmp_path):
+    designs = [_geom("0_model_0", 0.9)]
+    preds = [_pred("7_model_0_b0_d0")]
+    spec = _slate_campaign(tmp_path, designs, preds)
+    with pytest.raises(FO.FoldError, match="not in designs.json"):
+        FO.complex_slate(spec)
+
+
+def test_the_slate_is_reproducible(tmp_path):
+    designs = [_geom(f"{i}_model_0", 0.5) for i in range(8)]
+    preds = [_pred(f"{i}_model_0_b0_d0") for i in range(8)]
+    spec = _slate_campaign(tmp_path, designs, preds, best=2, random=3)
+    first = FO.complex_slate(spec)["order"]
+    assert first == FO.complex_slate(spec)["order"]
+
+
+# ------------------------------------------------ campaign 5: the budget cut
+
+def _slate(n_surv: int, n_best: int, n_random: int) -> dict:
+    mk = lambda tag, n: [{"design": f"{tag}{i}"} for i in range(n)]
+    return {"survivors": mk("s", n_surv), "best": mk("b", n_best),
+            "random": mk("r", n_random)}
+
+
+def test_cut_slate_cuts_the_best_slate_first():
+    got = FO.cut_slate(_slate(0, 15, 10), budget=20)
+    assert len(got["best"]) == 10 and len(got["random"]) == 10
+    assert got["cut_best"] == 5 and got["cut_random"] == 0
+    assert got["fits"]
+
+
+def test_cut_slate_then_cuts_the_random_slate_but_not_below_the_floor():
+    got = FO.cut_slate(_slate(0, 15, 10), budget=12)
+    assert len(got["best"]) == 5, "the best slate stops at its floor"
+    assert len(got["random"]) == 7
+    assert got["fits"]
+
+
+def test_cut_slate_never_cuts_a_survivor():
+    got = FO.cut_slate(_slate(4, 15, 10), budget=14)
+    assert len(got["survivors"]) == 4
+    assert len(got["best"]) + len(got["random"]) == 10
+
+
+def test_cut_slate_refuses_to_run_a_token_complex_arm():
+    got = FO.cut_slate(_slate(0, 15, 10), budget=6)
+    assert got["fits"] is False
+    assert got["best"] == [] and got["random"] == []
+    assert "NOT RUN" in got["verdict"]
+    assert got["minimum_needed"] == 10
+
+
+def test_cut_slate_leaves_a_slate_that_already_fits_alone():
+    got = FO.cut_slate(_slate(1, 15, 10), budget=100)
+    assert got["cut_best"] == 0 and got["cut_random"] == 0
+    assert len(got["order"]) == 26
+
+
+# ------------------------------- campaign 5: the decoy for the COMPLEX arm
+# Campaign 4's decoy covered the monomer arm only. Nothing in this project has
+# ever tested whether ipTM and the interface PAE tell a designed binder from a
+# shuffle of it - and every arm that was ever broken here was broken by a decoy
+# like this one.
+
+def _complex_decoy_run(tmp_path: Path, confs: list[dict],
+                       origin=None) -> dict:
+    seqs = tmp_path / "seqs"
+    seqs.mkdir(exist_ok=True)
+    folds = tmp_path / "folds_scramble_complex"
+    folds.mkdir(exist_ok=True)
+    spec = _complex_spec(tmp_path)
+    for i, conf in enumerate(confs):
+        name = f"0_model_{i}_b0_d0"
+        _mpnn_design(seqs, name, BINDER_SEQ)
+        _write_complex_prediction(folds, f"{name}__scramble_complex",
+                                  origin or ON_THE_PATCH, conf)
+    return FO.score_folds(spec, seqs, folds, mode="scramble_complex",
+                          cache=tmp_path / "structures")
+
+
+def test_the_complex_decoy_verdict_is_the_confidence_conjunction(tmp_path):
+    """One of five clearing both ipTM and interface PAE is within the limit."""
+    report = _complex_decoy_run(tmp_path, [
+        _conf(0.80, 6.0),    # confident: clears both
+        _conf(0.20, 6.0),    # ipTM too low
+        _conf(0.80, 25.0),   # interface PAE too high
+        _conf(0.10, 30.0),
+        _conf(0.30, 18.0),
+    ])
+    assert report["decoy"]["scrambles_scored"] == 5
+    assert report["decoy"]["scrambles_clearing_the_filter"] == 1
+    assert report["decoy"]["filter_discriminates"] is True
+    assert "ipTM" in report["decoy"]["registered_limit"]
+    assert "caveat" not in report["decoy"]
+
+
+def test_the_complex_decoy_fails_the_arm_when_shuffles_look_confident(tmp_path):
+    """If a shuffle scores like a design, ipTM is not measuring binding."""
+    report = _complex_decoy_run(tmp_path, [_conf(0.80, 6.0)] * 5)
+    assert report["decoy"]["scrambles_clearing_the_filter"] == 5
+    assert report["decoy"]["filter_discriminates"] is False
+
+
+def test_the_complex_decoy_is_judged_on_confidence_not_on_geometry(tmp_path):
+    """A shuffle was never going to clear coverage, and that is not the point.
+
+    Reading the full pass criteria here would let the control pass for the
+    wrong reason: every decoy would fail on geometry and the confidence filter
+    would never be tested at all.
+    """
+    report = _complex_decoy_run(tmp_path, [_conf(0.80, 6.0)] * 5,
+                                origin=BURIED_IN_IT)
+    assert report["folding"] == 0, "none of them clear the geometry thresholds"
+    assert all(not r["predicted_complex_clears_geometry"]
+               for r in report["predictions"])
+    assert report["decoy"]["scrambles_clearing_the_filter"] == 5
+    assert "confidence filter" in report["decoy"]["measures"]
+
+
+def test_the_complex_decoy_says_when_it_did_not_get_five(tmp_path):
+    report = _complex_decoy_run(tmp_path, [_conf(0.80, 6.0)] * 3)
+    assert "5 decoys" in report["decoy"]["caveat"]
+    assert "3 were scored" in report["decoy"]["caveat"]
+
+
+def test_the_complex_decoy_carries_the_target_and_its_alignments(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    msas = tmp_path / "msas"
+    msas.mkdir()
+    for chain, seq in (("A", TARGET_SEQ), ("B", TARGET_SEQ),
+                       ("C", TARGET_SEQ[:14])):
+        (msas / f"{chain}.a3m").write_text(f">query\n{seq}\n>hit\n{seq}\n")
+
+    got = FO.write_scramble_inputs(spec, seqs, tmp_path / "decoy.json",
+                                   count=1, mode="complex", msa_dir=msas,
+                                   cache=tmp_path / "structures")
+    assert got["mode"] == "complex"
+    assert got["chains_without_an_alignment"] == []
+    entry = json.loads((tmp_path / "decoy.json").read_text())[0]
+    assert entry["name"].endswith("__scramble_complex")
+    assert len(entry["components"]) == 4, "binder plus three target chains"
+    assert "msa_path" not in entry["components"][0], "the binder never gets one"
+    assert all("msa_path" in c for c in entry["components"][1:])
+
+
+def test_the_complex_decoy_shuffles_the_same_way_as_the_monomer_decoy(tmp_path):
+    """The two decoys must be the same shuffles, or they are not comparable."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    for i in range(3):
+        _mpnn_design(seqs, f"0_model_{i}_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    FO.write_scramble_inputs(spec, seqs, tmp_path / "mono.json", count=3,
+                             cache=tmp_path / "structures")
+    FO.write_scramble_inputs(spec, seqs, tmp_path / "comp.json", count=3,
+                             mode="complex", cache=tmp_path / "structures")
+    mono = {e["name"].split("__")[0]: e["components"][0]["seq"]
+            for e in json.loads((tmp_path / "mono.json").read_text())}
+    comp = {e["name"].split("__")[0]: e["components"][0]["seq"]
+            for e in json.loads((tmp_path / "comp.json").read_text())}
+    assert mono == comp
+
+
+def test_the_monomer_decoy_refuses_an_alignment(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    msas = tmp_path / "msas"
+    msas.mkdir()
+    with pytest.raises(FO.FoldError, match="only for the complex decoy"):
+        FO.write_scramble_inputs(spec, seqs, tmp_path / "out.json",
+                                 msa_dir=msas, cache=tmp_path / "structures")
+
+
+def test_the_complex_decoy_refuses_an_empty_alignment_directory(tmp_path):
+    """A control folded through a different path is not a control on this one."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(FO.FoldError, match="SAME path as the designs"):
+        FO.write_scramble_inputs(spec, seqs, tmp_path / "out.json",
+                                 mode="complex", msa_dir=empty,
+                                 cache=tmp_path / "structures")
+
+
+# ------------------------------------------- campaign 5: folding a slate only
+
+def test_fold_inputs_folds_only_the_names_it_is_given(tmp_path):
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    for i in range(4):
+        _mpnn_design(seqs, f"0_model_{i}_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    slate = ["0_model_2_b0_d0", "0_model_0_b0_d0"]
+    got = FO.fold_inputs(spec, seqs, tmp_path / "in.json", names=slate,
+                         cache=tmp_path / "structures")
+    assert got["written"] == 2
+    written = [e["name"].split("__")[0]
+               for e in json.loads((tmp_path / "in.json").read_text())]
+    assert written == slate, "the slate's own order is kept, not re-shuffled"
+    assert got["missing_from_slate"] == []
+
+
+def test_fold_inputs_reports_a_slate_name_it_cannot_find(tmp_path):
+    """A slate that quietly shrinks is a different slate."""
+    seqs = tmp_path / "seqs"
+    seqs.mkdir()
+    _mpnn_design(seqs, "0_model_0_b0_d0", BINDER_SEQ)
+    spec = _spec(tmp_path)
+    got = FO.fold_inputs(spec, seqs, tmp_path / "in.json",
+                         names=["0_model_0_b0_d0", "nope_b0_d0"],
+                         cache=tmp_path / "structures")
+    assert got["written"] == 1
+    assert got["missing_from_slate"] == ["nope_b0_d0"]

@@ -1,0 +1,202 @@
+{
+  "campaign_id": "dq8-binder-complex-b0aec2ef71bd",
+  "definition": {
+    "controls": {
+      "fold_leak": "No coordinate reaches the model. The monomer input carries `seq`, `chain_id` and `chain_type` and nothing else. The complex input carries one further key, `msa_path`, pointing at an a3m: sequence text, no coordinates, and the pdb70_hits.hhr template files that ship beside the alignments are deliberately not taken. `template_selection` stays null, so there is nothing for RF3 to condition on even though at inference it would honour a template if one were given. Asserted by a test over the written files rather than measured on the GPU, which is the stronger of the two: a test says no coordinate ever reaches the model, where folding one sequence from two inputs and finding agreement would only say that two predictions happened to agree. IF A LATER CAMPAIGN FEEDS CIF OR PDB INPUTS, this control must become the empirical one.\n",
+      "fold_target_interpretability": "DQalpha + DQbeta + insulin peptide, folded WITH the alignments and with no binder, compared with 1JK8 over the groove domains. If CA RMSD exceeds 3.0 A the complex arm is reported as UNINTERPRETABLE and its criteria are not applied, exactly as in campaign 4. THIS CONTROL RUNS FIRST, BEFORE ANY DESIGN: it is the gate on the arm this campaign exists for, and running it last is how campaign 4 spent a fold budget on an arm that was already dead.\n",
+      "known_answer_scorer": "The real T1D3 receptor spiked through the scoring path, in the gzipped mmCIF format rfd3 emits, must reproduce 878.7 A^2 and 0.9737. This control is the only thing that has ever caught the two chain-mapping bugs in this pipeline, both of which returned confident wrong numbers and no error. It runs with publishing disabled: in campaign 4's rehearsal this control was found to be overwriting the results it was checking.\n",
+      "msa_delivery": "The same target, folded a second time with the alignments withheld and everything else identical, including the seed. The two predictions must DIFFER - more than 1.0 A CA RMSD between them, or more than 0.02 in overall pLDDT. Identical predictions mean the msa_path was silently ignored and the campaign's central change never reached the model, which would otherwise read as \"alignments did not help\". A chain whose alignment is not found is folded single-sequence with NO error raised, which is exactly the kind of silent wrong answer this project keeps finding. The static half of this control - that the written input carries an absolute msa_path for each target chain and that each alignment's first row is that chain's exact sequence - is asserted by a test over the written file.\n",
+      "random_pose_null_conjunction": "One thousand random rigid placements of the real T1D3 receptor against the target, scored through the same path, counting how many clear coverage AND specificity together. dq8-cover-objective measured the two separately and observed zero clearing both, but that conjunction was never pre-registered, so it has never been more than an observation. It is registered here: more than five of a thousand clearing both means the conjunction is reachable by chance and the pass criteria are not a screen. Runs on CPU, off the GPU box, and costs no GPU minutes.\n",
+      "scramble_decoy_complex": "FIVE composition-preserving shuffles folded WITH the target, through the complex path, with the same alignments. More than one of five clearing both ipTM >= 0.50 and worst interface PAE <= 10 means the complex confidence filter does not tell a designed binder from a shuffle of it, and the complex arm fails as a screen whatever the designs scored. NOTHING IN THIS PROJECT HAS EVER TESTED THIS. Every arm that was ever broken was broken by a decoy like this one, and campaign 4's decoy covered the monomer arm only.\n",
+      "scramble_decoy_monomer": "Ten composition-preserving shuffles of designed sequences, chosen by the registered seed, folded through the same monomer path and scored against the backbone each was shuffled from. More than one of ten clearing the self-consistency filter means the filter is not discriminating and the monomer arm fails as a screen, whatever the designs scored. Campaign 4 ran this and passed it: shuffles at a median 14.17 A against the designs' 0.94 A, 0 of 10 clearing.\n"
+    },
+    "design": {
+      "backbones": 150,
+      "binder_length_range": [
+        50,
+        70
+      ],
+      "diffusion_batch_size": 5,
+      "engine": "RFdiffusion3",
+      "engine_source": "rc-foundry 1.0.0 from PyPI; checkpoint rfd3_foundry_2025_12_01_remapped.ckpt from files.ipd.uw.edu, sha256 9b3f85923e0d51e9453e15cdd2f8c666e7ce096a60577f57d11bbc54ae6d67c1.\n",
+      "hotspots": "consensus footprint of dq8-tcr-footprint, all 27 residues",
+      "infer_ori_strategy": "hotspots",
+      "n_batches": 30,
+      "note": "A hundred and fifty backbones rather than a hundred because geometry is where the failure is and backbones are the cheap axis: campaign 4 measured 12.4 s a backbone on an A40, so fifty more cost about ten minutes. Three sequences a backbone rather than four because each sequence costs a forward fold, which is the expensive step, and campaign 4 measured 287 of 400 sequences folding on 88 of 100 backbones - the fourth sequence buys little. Binder length is still sampled over a range rather than fixed: with a fixed length there is no variation to correlate a score against and the size confounder becomes unmeasurable rather than absent.\n",
+      "num_timesteps": 200,
+      "remote_target_path": "target.pdb",
+      "seed": 20261216,
+      "sequence_engine": "ProteinMPNN via the `mpnn` entry point of the same package, checkpoint proteinmpnn_v_48_020.pt, sha256 c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd.\n",
+      "sequences_per_backbone": 3,
+      "step_scale": 1.5
+    },
+    "fold": {
+      "budget_note": "Projected from campaign 4's measured A40 rates - 12.4 s a backbone, 3.3 s a sequence, 8.9 s a monomer fold - that is 31 min of design, 25 min of sequence design and 67 min of monomer folding, about 123 minutes before any complex is folded. THE COST OF A COMPLEX FOLD IS STILL UNKNOWN: nothing in this project has ever folded one. The two target controls are folded first and are themselves the cost probe, being complexes of the same composition minus the binder. If the projection does not fit the budget, the complex arm is cut in a registered order: the best slate first, then the random slate, neither below five, and the five scrambled complexes are never cut. If five and five and five do not fit, the complex arm is reported as NOT RUN rather than run partially.\n",
+      "complex_arm": "Binder plus DQalpha, DQbeta and the insulin peptide, target chains with alignments, binder without. The predicted complex is re-scored on coverage and specificity, which is the only measurement in this project of the objective evaluated on a structure that no part of the design pipeline produced.\n",
+      "complex_slate": {
+        "best": 15,
+        "eligible": "A design is eligible if its sequence cleared the monomer fold filter. Nothing about geometry enters eligibility, because gating on geometry is what left campaign 4's complex arm empty.\n",
+        "random": 10,
+        "ranking": "specificity, descending, ties broken by design name",
+        "selection_note": "The best slate is a selection on specificity, one of the quantities the complex arm then re-measures, so its predicted-geometry numbers describe the best designs and are not an estimate of the population. The random slate is drawn by the registered seed with no reference to any score and is the arm H4 is tested on. Report the two separately and never pool them.\n",
+        "survivors": "Every design clearing all three geometry thresholds AND the monomer filter is folded as a complex, ahead of both slates. Expected to be empty; folded first if it is not.\n"
+      },
+      "compute_budget_minutes": 240,
+      "diffusion_batch_size": 5,
+      "engine": "RoseTTAFold3",
+      "engine_source": "rc-foundry 1.0.0; checkpoint rf3_foundry_01_24_latest_remapped.ckpt from files.ipd.uw.edu, sha256 364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0.\n",
+      "monomer_arm": "Each designed sequence folded alone, single-sequence, and compared with the backbone it was written for. Unchanged from campaign 4 so the two are comparable.\n",
+      "msa": {
+        "binder": "None, in both arms. A de novo designed sequence has no homologs, so there is no alignment to give it, and giving it one would be the leak the monomer arm exists to avoid.\n",
+        "depth_note": "The depths and widths above are registered so that a different crop fails loudly. atomworks indexes MSA columns by residue position within the entity, so an alignment one column too wide or too narrow hands every residue its neighbour's profile with no error raised - a wrong answer and no exception, which is this project's recurring failure mode. Chain C is a 14-residue insulin fragment and has 59 relatives; that is not an error, it is what a peptide's alignment looks like.\n",
+        "registered_depths": {
+          "A": {
+            "columns": 84,
+            "rows": 5247
+          },
+          "B": {
+            "columns": 93,
+            "rows": 10494
+          },
+          "C": {
+            "columns": 14,
+            "rows": 59
+          }
+        },
+        "source": "OpenProteinSet (openfold.s3.amazonaws.com), the alignments computed for 1JK8's own chains: uniref90_hits, bfd_uniclust_hits and mgnify_hits for each of chains A, B and C, merged and cropped to this campaign's exact target residues. The template hit files that ship beside them (pdb70_hits.hhr) are DELIBERATELY NOT TAKEN: those are coordinates.\n",
+        "source_manifest": "data/msa_sources.json",
+        "source_manifest_sha256": "a5348dd548d8ad23c7f930d634262332113d3eb00f47c15ebea66cd703632a68",
+        "target_chains": "One alignment per target chain, attached as `msa_path` on that component, in the complex arm only. An a3m is a sequence alignment and carries no coordinate: this is not a template and does not weaken the leak control, which is restated below.\n"
+      },
+      "n_recycles": 10,
+      "num_steps": 50,
+      "seed": 20261216,
+      "selection_rule": "Monomer folds run in an order fixed by the registered seed, not by any score, and stop when the registered budget is reached. The folded subset is therefore a seeded random subset of the sequences and carries no selection effect from the thing being measured. Report how many of the 450 were folded.\n",
+      "template_selection": "null, and this still matters. RF3 conditions on input coordinates for any token flagged is_input_file_templated, and at inference that flag is honoured. Passing template_selection would hand the model the answer and drive the self-consistency RMSD to zero while looking entirely normal.\n"
+    },
+    "hypotheses": {
+      "H1_shorter_binders_spill_less": {
+        "caveat": "Campaign 4's hundred were themselves one seeded run. This test compares two single runs of a stochastic generator, so it measures the difference between these two samples and not the difference between the two length ranges in general. State the effect size, not only the p-value.\n",
+        "comparison_from_published": {
+          "campaign_id": "dq8-binder-fold-bc136b1ae82c",
+          "field": "off_footprint_A2",
+          "file": "campaigns/dq8-binder-fold/published/designs.json",
+          "sha256": "ba3a08ca2f799b34f76f667d0a1c0992a8d1aa2d7385b1d089367e80fb5a7c87"
+        },
+        "comparison_group": "dq8-binder-fold, all one hundred designs",
+        "comparison_median_A2": 65.3,
+        "comparison_n": 100,
+        "prediction": "Binders of 50-70 residues bury less area off the footprint than the 60-83 residue binders of dq8-binder-fold.\n",
+        "source": "The file is pinned by content hash rather than transcribed, which is strictly the stronger provenance: a hundred numbers copied by hand can be mistyped, a hash cannot. It was published and merged in PR 22, before this campaign was registered. The median above is recorded so a reader can check the pin resolves to what it claims.\n",
+        "test": "one-sided Mann-Whitney U, alternative = less, alpha 0.05"
+      },
+      "H2_shorter_binders_cover_less": {
+        "comparison_clearing": 56,
+        "comparison_from_published": {
+          "campaign_id": "dq8-binder-fold-bc136b1ae82c",
+          "field": "coverage_A2",
+          "file": "campaigns/dq8-binder-fold/published/designs.json",
+          "sha256": "ba3a08ca2f799b34f76f667d0a1c0992a8d1aa2d7385b1d089367e80fb5a7c87",
+          "threshold": 867.7
+        },
+        "comparison_n": 100,
+        "prediction": "The fraction of designs clearing the 867.7 A^2 coverage floor is LOWER at 50-70 residues than the 56 of 100 dq8-binder-fold measured at 60-83.\n",
+        "test": "one-sided Fisher exact on the 2x2 of (clears coverage) x (campaign), alternative = less, alpha 0.05",
+        "why_this_is_registered": "This is the cost of the change H1 predicts the benefit of, and registering only the benefit would be the dishonest half of the experiment. If H1 and H2 are BOTH supported then binder length trades spill against coverage and the useful length is bracketed between 50 and 83 rather than being \"as short as possible\"; that reading is registered here so it cannot be rewritten as a clean win afterwards. If H1 is supported and H2 is not, 50-70 dominates 60-83 and the next campaign goes shorter again.\n"
+      },
+      "H3_alignments_make_the_target_interpretable": {
+        "comparison_iptm": 0.17313042283058167,
+        "comparison_plddt": 0.6374,
+        "comparison_residues": 191,
+        "comparison_single_sequence_rmsd_A": 18.525,
+        "note": "This is the one criterion in the campaign that is expected to pass. It is not a blind test of RF3 - 1JK8 is in the PDB and almost certainly in its training data - and it is not evidence that RF3 predicts complexes well. It asks one question: is the target in the right shape, which is all the complex arm needs from it.\n",
+        "prediction": "With one alignment per target chain, the target control's CA RMSD to 1JK8 over the groove domains falls below the registered 3.0 A, from the 18.525 A dq8-binder-fold measured single-sequence.\n",
+        "source": "campaigns/dq8-binder-fold/published/target_control.txt",
+        "test": "None. n = 1 and it is a threshold, not a statistic. Declared as a prediction so that failing it is a reported result about the predictor rather than a reason to loosen the gate.\n"
+      },
+      "H4_most_complexes_are_not_confident": {
+        "basis": "The published precedent (Science 10.1126/science.adv3813) took 100 backbones to 4 on its interface-confidence filter. A designed binder that has never been optimised against a confidence metric should mostly fail one.\n",
+        "if_contradicted": "If MORE than half clear it, read the complex decoy control FIRST. Either these designs are unusually good or ipTM is not discriminating, and the decoy is the only thing that tells those apart.\n",
+        "prediction": "Fewer than half of the seeded RANDOM slate clears both ipTM >= 0.50 and worst binder-target PAE <= 10.\n",
+        "test": "Proportion against the registered one half, on the random slate only. The best slate is excluded because it is selected on specificity.\n"
+      }
+    },
+    "inherits": {
+      "fold_campaign_id": "dq8-binder-fold-bc136b1ae82c",
+      "footprint_campaign_id": "dq8-tcr-footprint-74695f935a19",
+      "footprint_file": "campaigns/dq8-tcr-footprint/published/consensus_footprint.json",
+      "note": "Footprint and geometry thresholds are taken exactly as those campaigns published them, and every id is pinned: a changed footprint or a re-tuned objective makes this a different campaign rather than a quiet revision of this one. Nothing about the objective is adjusted for the fact that a designed protein finds it hard. Fourth campaign running on these thresholds unchanged.\n",
+      "objective_campaign_id": "dq8-cover-objective-3eca1dfe9e85",
+      "pilot_campaign_id": "dq8-binder-pilot-f837ffcff076"
+    },
+    "method": {
+      "clash_distance_A": 2.2,
+      "max_frame_rmsd_A": 1.0,
+      "probe_radius_A": 1.4,
+      "sasa_points_per_atom": 256,
+      "scoring_target": "groove domains plus peptide, exactly the complex dq8-cover-objective measured its thresholds on; clashes additionally checked against the full 1JK8 structure, which the designer never saw.\n",
+      "self_consistency_atoms": "CA"
+    },
+    "name": "dq8-binder-complex",
+    "pass_criteria": {
+      "confounders": [
+        "r(coverage, binder length)",
+        "r(self-consistency RMSD, binder length)",
+        "r(overall pLDDT, binder length)",
+        "r(specificity, total buried area)"
+      ],
+      "expected_passing_note": "Zero is the expected result; nought to six would be consistent with the published precedent's 4 per 100 against a weaker filter. More than fifteen passing is a suspected bug until proven otherwise.\n",
+      "interface_pae_note": "chain_pair_pae between the binder chain and each target chain, worst case, the nearest analogue in RF3's output to the precedent's iPAE < 10 filter. PAE is capped at 32 in this model.\n",
+      "max_abs_confounder_correlation": 0.5,
+      "max_hard_clashes": 0,
+      "max_interface_pae_A": 10.0,
+      "max_self_consistency_rmsd_A": 2.0,
+      "max_target_frame_rmsd_A": 3.0,
+      "min_coverage_A2": 867.7,
+      "min_iptm": 0.5,
+      "min_overall_plddt": 0.8,
+      "min_specificity": 0.973,
+      "plddt_scale_note": "RF3 reports pLDDT on 0-1, not 0-100: confidence_loss.yaml sets plddt.max_value to 1.0. The field's usual \"pLDDT > 80\" is 0.80 here, and a threshold written as 80 would reject every design ever produced.\n",
+      "predicted_complex_must_clear_geometry": true
+    },
+    "publishing": {
+      "candidate_note": "Nothing produced here is a candidate for anything. A design that clears every criterion in this file, complex arm included, is a computational hypothesis about a protein that has never been made, and a predicted interface is a prediction and not a measurement. Saying otherwise would be the one failure this project has avoided so far.\n",
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "no_medical_claims": true,
+      "publish_negatives": true
+    },
+    "question": "With alignments for the three target chains, does RoseTTAFold3 reproduce the DQ8-insulin complex well enough for a predicted interface to mean anything; if it does, do designed binders fold onto the footprint they were designed against, and do ipTM and interface PAE tell a designed binder from a shuffle of it; and does taking binder length down to 50-70 residues buy specificity at the cost of coverage?\n",
+    "reference": {
+      "alpha_chain": "A",
+      "beta_chain": "B",
+      "groove_domains": {
+        "alpha1": [
+          1,
+          84
+        ],
+        "beta1": [
+          1,
+          95
+        ]
+      },
+      "pdb_id": "1JK8",
+      "peptide_chain": "C"
+    },
+    "reports": [
+      "GPU wall-clock per monomer fold AND per complex fold, and the implied cost",
+      "the funnel, with a count at every stage from 150 backbones down",
+      "coverage, specificity, off-footprint area and fold metrics per design",
+      "the best slate and the random slate separately, never pooled",
+      "H1's U statistic, p-value AND effect size, with campaign 4's hundred beside it",
+      "H2's Fisher exact table, p-value and both proportions",
+      "H3's RMSD beside campaign 4's 18.525 A, whichever way it goes",
+      "H4's proportion on the random slate, with the decoy result read first",
+      "every confounder correlation listed above, each against its limit",
+      "every control, including any that makes an arm uninterpretable",
+      "every design the frame check refused, and why",
+      "how many of the 450 sequences were folded before the budget ran out"
+    ]
+  },
+  "definition_sha256": "b0aec2ef71bdee617582eaa1dd24a71b80f4a513aec79259843c85ae87499887"
+}
