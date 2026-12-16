@@ -1,0 +1,714 @@
+# Campaign 6: tell the generator which residues to leave alone.
+#
+# WHY THIS CAMPAIGN EXISTS
+#
+# Five campaigns have now produced 250 scored designs against the consensus
+# TCR footprint and none of them has passed. The criterion they die on is not
+# in doubt: four of the 250 clear the 0.973 specificity floor and only one of
+# those four also clears the coverage floor, while 135 of 250 clear coverage
+# and 43 of 250 have no clashes. Specificity falls only when a binder buries
+# area somewhere other than the footprint, so the question that chooses this
+# campaign's lever is where that area goes.
+#
+# Campaign 5 answered the question it was registered to answer and ruled out
+# the obvious lever: taking binder length from 60-85 down to 50-70 moved
+# neither spill (65.8 vs 65.3 A^2, p = 0.341) nor coverage (0.527 vs 0.560,
+# p = 0.349). Length is not the lever and this campaign does not touch it.
+#
+# WHAT THE SPILL ANALYSIS FOUND, ON CPU, BEFORE THIS CAMPAIGN WAS WRITTEN
+#
+# `scripts/spill_analysis.py` recomputes the per-residue buried areas that
+# score_pose already sums into coverage and specificity, and reports them
+# instead of summing them. Over all 250 designs of campaigns 4 and 5:
+#
+#   - the spill is CONCENTRATED, not diffuse. The worst five receptor residues
+#     carry 64.0% of all off-footprint area and the worst ten carry 85.6%.
+#   - the worst three are all on the insulin peptide itself - C4, C14 and C9
+#     in 1JK8's numbering - and together they carry 49.4%.
+#   - every one of the worst eight sits in a GAP in the consensus footprint: a
+#     residue that is not touched by all three crystallised TCRs, wedged
+#     between residues that are. The designs are burying the holes in the
+#     footprint.
+#   - mean spill is 72.3 A^2 a design, 58.0 A^2 of it on those eight residues.
+#     Clearing coverage at 867.7 A^2 and specificity at 0.973 together needs
+#     off-footprint area under about 24 A^2, so the eight residues are not a
+#     detail: they are the whole of the gap between this generator and the bar.
+#
+# THE LEVER, READ OUT OF RFDIFFUSION3'S OWN INPUT PARSER
+#
+# rfd3/inference/input_parsing.py accepts `select_exposed` alongside
+# `select_hotspots`, and sets `rasa_bin = 2` on the selected residues against a
+# default of 3. It is the opposite of a hotspot: a trained conditioning signal
+# saying that a target residue should still be solvent-exposed in the designed
+# complex. Nothing in this project has ever used it. Its training frequency is
+# declared below rather than guessed at, because it is a minority signal on the
+# target and the campaign has to be able to come back empty honestly.
+#
+# This is a two-arm A/B with one variable. Both arms are 75 backbones with
+# identical contig, identical hotspots, identical length range, identical
+# model and identical scoring; the exposed arm adds `select_exposed` on the
+# eight measured residues and changes nothing else.
+#
+# WHY THE BASELINE ARM IS RUN AGAIN RATHER THAN TAKEN FROM CAMPAIGN 5
+#
+# Campaign 5's 150 designs are the obvious baseline and would have cost no GPU
+# at all. They are not used as the primary comparison, for the reason campaign
+# 5 itself wrote into its H1 caveat: a comparison between two single runs of a
+# stochastic generator on two different pods measures the difference between
+# two samples and not the difference between two settings. Campaign 5's H1 and
+# H2 were both read that way and both came back flat. Paying 75 backbones -
+# about 16 minutes of A40 - to put the control inside the same run, on the same
+# card, in the same hour, is the fix for the weakest part of the last two
+# campaigns. Campaign 5's 150 are still used, as a RUN-TO-RUN CONTROL that can
+# declare this comparison uninterpretable; see controls.ab_interpretability.
+#
+# WHAT IS EXPECTED, WRITTEN DOWN BEFORE THE RUN
+#
+# Zero designs clearing every criterion. That has been the expected and the
+# actual result of all five campaigns. MORE THAN FIFTEEN PASSING IS TO BE
+# TREATED AS A SUSPECTED BUG until the frame RMSDs, the chain mapping and the
+# known-answer control have been read by hand.
+#
+# Of the four hypotheses, H1 is the one with a mechanism behind it and the one
+# most likely to be supported. H2 is the one that matters and it is a longer
+# shot: a lower spill on eight residues need not move specificity far enough to
+# see in 75 designs. H4 is registered because it is the way H1 can be true and
+# worthless, and saying so in advance is the point.
+
+name: dq8-binder-exposed
+question: >
+  Does telling RFdiffusion3 to keep the eight receptor residues that carry 80%
+  of the measured off-footprint area solvent-exposed reduce the spill on those
+  residues, does that raise specificity, what does it cost in coverage, and is
+  the spill removed or merely moved somewhere else?
+
+inherits:
+  footprint_file: campaigns/dq8-tcr-footprint/published/consensus_footprint.json
+  footprint_campaign_id: dq8-tcr-footprint-74695f935a19
+  objective_campaign_id: dq8-cover-objective-3eca1dfe9e85
+  pilot_campaign_id: dq8-binder-pilot-f837ffcff076
+  fold_campaign_id: dq8-binder-fold-bc136b1ae82c
+  complex_campaign_id: dq8-binder-complex-b0aec2ef71bd
+  note: >
+    Footprint and geometry thresholds are taken exactly as those campaigns
+    published them, and every id is pinned: a changed footprint or a re-tuned
+    objective makes this a different campaign rather than a quiet revision of
+    this one. Nothing about the objective is adjusted for the fact that a
+    designed protein finds it hard. FIFTH campaign running on these thresholds
+    unchanged, and the first to change what the generator is told instead.
+
+reference:
+  pdb_id: 1JK8
+  alpha_chain: A
+  beta_chain: B
+  peptide_chain: C
+  groove_domains:
+    alpha1: [1, 84]
+    beta1: [1, 95]
+
+design:
+  engine: RFdiffusion3
+  engine_source: >
+    rc-foundry 1.0.0 from PyPI; checkpoint rfd3_foundry_2025_12_01_remapped.ckpt
+    from files.ipd.uw.edu, sha256
+    9b3f85923e0d51e9453e15cdd2f8c666e7ce096a60577f57d11bbc54ae6d67c1.
+  binder_length_range: [50, 70]
+  backbones: 150
+  diffusion_batch_size: 5
+  num_timesteps: 200
+  step_scale: 1.5
+  sequences_per_backbone: 3
+  sequence_engine: >
+    ProteinMPNN via the `mpnn` entry point of the same package, checkpoint
+    proteinmpnn_v_48_020.pt, sha256
+    c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd.
+  hotspots: consensus footprint of dq8-tcr-footprint, all 27 residues, both arms
+  infer_ori_strategy: hotspots
+  remote_target_path: target.pdb
+  length_note: >
+    50-70 residues, unchanged from campaign 5, and NOT under test. Campaign 5
+    measured no effect of length on either spill or coverage against campaign
+    4's 60-85, so varying it again would spend the campaign's only variable on
+    an axis already known to be flat. It is still sampled over a range rather
+    than fixed: with a fixed length there is no variation to correlate a score
+    against and the size confounder becomes unmeasurable rather than absent.
+
+  # ------------------------------------------------------------------ arms
+  arms:
+    - id: baseline
+      select_exposed: null
+      n_batches: 15
+      backbones: 75
+      seed: 20261220
+      role: >
+        Campaign 5's conditioning exactly: hotspots and nothing else. The
+        within-run control.
+    - id: exposed
+      select_exposed: registered_spill_residues
+      n_batches: 15
+      backbones: 75
+      seed: 20261221
+      role: >
+        The same, plus RASA exposed conditioning on the eight residues below.
+        The only difference between the arms.
+  arm_note: >
+    Two separate rfd3 invocations, one per arm, each with its own inputs file,
+    its own output directory and its own seed, rather than one inputs file with
+    two keys. rfd3's dataset is keyed on the inputs file's top-level names
+    (rfd3/inference/datasets.py: `names = list(self.data.keys())`) and how
+    `n_batches` divides across several names is not stated anywhere in the
+    package. Two invocations of 15 batches of 5 is unambiguously 75 backbones
+    each; guessing wrong would be paid for in billed GPU minutes, which is how
+    four of this project's nine pod traps were found.
+  seed_note: >
+    Different seeds for the two arms, and neither is campaign 5's 20261216.
+    The arms are independent samples of the generator rather than a paired
+    design: with different conditioning tokens the diffusion trajectories
+    diverge from the first step, so a shared seed would pair nothing while
+    making the baseline arm a partial replay of campaign 5.
+
+  # ------------------------------- the residues the exposed arm is told about
+  spill_residues:
+    - C/4/ALA
+    - C/14/GLY
+    - C/9/CYS
+    - B/74/GLU
+    - B/65/LYS
+    - B/63/SER
+    - A/67/LYS
+    - C/3/GLU
+  spill_residues_renumbered: C4,C14,C9,B72,B63,B61,A67,C3
+  spill_selection_rule: >
+    Every receptor residue carrying at least 5% of all off-footprint area
+    measured over the 250 designs of campaigns 4 and 5. Exactly eight residues
+    meet it, at shares of 0.1781, 0.1774, 0.1388, 0.0876, 0.0581, 0.0567,
+    0.0531 and 0.0518; the ninth is A/60/LEU at 0.0309, so the cut is not near
+    a tie. The rule, the list and the source hash are all inside this
+    campaign's definition hash, and the code re-derives the list from the
+    source and refuses to run if it does not reproduce.
+  spill_source: data/spill_by_residue.json
+  spill_source_sha256: d35a4130327dbfeb679f6603a96eec37316e4546860361ac23341a245a5fe178
+  spill_source_note: >
+    Produced by `scripts/spill_analysis.py campaigns/dq8-binder-fold
+    campaigns/dq8-binder-complex`, which reads both campaigns' PUBLISHED
+    designs and recomputes per-residue buried areas through the same
+    score_pose path. It costs no GPU and changes no published verdict. The
+    numbering in the list above is 1JK8's own; the renumbered line is what
+    reaches rfd3, and the two are checked against each other at prepare time
+    rather than transcribed.
+  spill_mean_A2_per_design: 72.3
+  spill_mean_on_registered_residues_A2: 58.0
+  spill_share_on_registered_residues: 0.8016
+
+  conditioning:
+    field: select_exposed
+    effect: >
+      rfd3/inference/input_parsing.py maps select_exposed to the annotation
+      ("rasa_bin", 2, 3): the selected residues are set to bin 2 (exposed) and
+      everything else to 3 (unspecified). select_buried is bin 0 and
+      select_partially_buried bin 1, and the three selections are asserted
+      mutually exclusive by the parser.
+    training_frequency: >
+      design_base.yaml sets calculate_rasa 0.6 and keep_protein_motif_rasa 0.1,
+      the latter commented "Small to prevent noisy input to model". So RASA
+      conditioning was present in a majority of training examples but was
+      usually DROPPED on the fixed motif, which is where this campaign puts it.
+      The signal is real and it is a minority one; this is the reason the
+      campaign can come back empty without that being a surprise, and it is
+      written here so that an empty result is not reinterpreted afterwards as
+      "the flag does nothing".
+    not_used_here: >
+      select_buried on the 27 footprint residues is the obvious companion and
+      is DELIBERATELY NOT USED. It would be a second variable in a two-arm
+      experiment. If H1 is supported it is the first thing the next campaign
+      should add.
+    disjointness: >
+      The exposed set and the hotspot set must not overlap. They do not: the
+      eight renumber to C4, C14, C9, B72, B63, B61, A67, C3 and no one of
+      those is among the 27 hotspots. prepare() asserts it rather than
+      trusting this sentence.
+
+fold:
+  engine: RoseTTAFold3
+  engine_source: >
+    rc-foundry 1.0.0; checkpoint rf3_foundry_01_24_latest_remapped.ckpt from
+    files.ipd.uw.edu, sha256
+    364ef592fd8042a9cf4176d045015190f8322f961ccca38d891b20ca578d3bb0.
+  n_recycles: 10
+  num_steps: 50
+  diffusion_batch_size: 5
+  seed: 20261220
+  msa:
+    binder: >
+      None, in both arms and both fold modes. A de novo designed sequence has
+      no homologs, so there is no alignment to give it, and giving it one would
+      be the leak the monomer arm exists to avoid.
+    target_chains: >
+      One alignment per target chain, attached as `msa_path` on that
+      component, in the complex arm only. Unchanged from campaign 5, where it
+      took the predicted target from 18.5 A to 1.23 A.
+    source: >
+      OpenProteinSet (openfold.s3.amazonaws.com), the alignments computed for
+      1JK8's own chains, merged and cropped to this campaign's exact target
+      residues. The pdb70_hits.hhr files beside them are deliberately not
+      taken: those are coordinates.
+    source_manifest: data/msa_sources.json
+    source_manifest_sha256: a5348dd548d8ad23c7f930d634262332113d3eb00f47c15ebea66cd703632a68
+    registered_depths:
+      A: {rows: 5247, columns: 84}
+      B: {rows: 10494, columns: 93}
+      C: {rows: 59, columns: 14}
+    depth_note: >
+      Identical to campaign 5 and registered again for the same reason:
+      atomworks indexes MSA columns by residue position within the entity, so
+      an alignment one column out hands every residue its neighbour's profile
+      with no error raised. The crop reproduced these depths on a rented pod in
+      campaign 5, so this is a check and not an expectation.
+  template_selection: >
+    null, and this still matters. RF3 conditions on input coordinates for any
+    token flagged is_input_file_templated. Passing template_selection would
+    hand the model the answer and drive the self-consistency RMSD to zero while
+    looking entirely normal.
+  monomer_arm: >
+    Each designed sequence folded alone, single-sequence, and compared with the
+    backbone it was written for. Unchanged from campaigns 4 and 5.
+  complex_arm: >
+    Binder plus DQalpha, DQbeta and the insulin peptide, target chains with
+    alignments, binder without. SECONDARY in this campaign: no hypothesis is
+    tested on it. It is run for two reasons - its decoy control is a pass/fail
+    gate that has to keep running, and it is the only thing that exercises the
+    predicted-frame tolerance this campaign fixes. Reported, not concluded
+    from.
+  complex_slate:
+    eligible: >
+      A design is eligible if its sequence cleared the monomer fold filter.
+      Nothing about geometry enters eligibility.
+    survivors: >
+      Every design clearing all three geometry thresholds AND the monomer
+      filter is folded as a complex, ahead of both slates, in either arm.
+      Expected to be empty.
+    per_arm: true
+    best: 8
+    random: 8
+    ranking: specificity, descending, ties broken by design name
+    selection_note: >
+      Eight and eight PER ARM, so the complex arm's 32 folds are balanced
+      across the comparison instead of being drawn from whichever arm happened
+      to fold better. The best slate is a selection on specificity, which the
+      complex arm then re-measures, so its numbers describe the best designs
+      and are not an estimate of the population. Report the arms and the slates
+      separately and never pool them.
+  selection_rule: >
+    Monomer folds run in an order fixed by the registered seed, not by any
+    score, and stop when the registered budget is reached. The folded subset is
+    therefore a seeded random subset of the sequences and carries no selection
+    effect from the thing being measured. Report how many of the 450 were
+    folded, per arm.
+  compute_budget_minutes: 240
+  budget_note: >
+    Projected from the rates campaigns 4 and 5 measured on an A40 - 12.4 s a
+    backbone, 3.3 s a sequence, 8.9 s a monomer fold, 39.5 s a complex fold -
+    that is 31 min of design (two arms of 75), 25 min of sequence design, 67
+    min of monomer folding and 26 min for 39 complexes, about 149 minutes in
+    all against a 240-minute budget. Every rate in that projection has now been
+    measured on the hardware rather than guessed, which was not true of
+    campaign 5's. If the projection does not fit, the complex arm is cut in a
+    registered order: the best slates first, then the random slates, neither
+    below four per arm, and the five scrambled complexes are never cut. If four
+    and four per arm do not fit, the complex arm is reported as NOT RUN rather
+    than run partially.
+
+method:
+  probe_radius_A: 1.4
+  sasa_points_per_atom: 256
+  clash_distance_A: 2.2
+  max_frame_rmsd_A: 1.0
+  max_predicted_frame_rmsd_A: 3.0
+  frame_tolerance_note: >
+    TWO tolerances, and this is the fault campaign 5 exposed being fixed rather
+    than argued about. max_frame_rmsd_A is how close the target in a structure
+    must sit to 1JK8 for that structure to be scored against the footprint at
+    all. For a DESIGNED structure it is the right check and 1.0 A is generous:
+    rfd3 copies the target coordinates and the measured frame recovery is
+    0.04 A across all 250 designs of campaigns 4 and 5. For a PREDICTED complex
+    it is unreachable by construction. Campaign 5 registered 1.0 A, applied it
+    to its predicted complexes, and the geometry of all 25 was therefore NOT
+    APPLIED - not because the designs were bad but because no prediction can be
+    0.04 A. Its own binder-free target control, which is as good as this
+    pipeline gets, is 1.229 A.
+    3.0 A is NOT a new number chosen after seeing that. It is the
+    interpretability gate campaign 5 already registered, for exactly the same
+    decision - is a predicted DQ8 still DQ8 - and this campaign applies it to
+    the predicted complexes as well as to the binder-free control. Campaign 5's
+    25 complexes split cleanly on it: 18 at or under 2.80 A, then a gap, then 7
+    from 6.07 to 9.23 A. The threshold is registered before this run, and the
+    30 predictions already on disk from campaign 5 can be rescored against it
+    on CPU with no GPU time, which is reported separately and is not part of
+    this campaign's verdict.
+  self_consistency_atoms: CA
+  scoring_target: >
+    groove domains plus peptide, exactly the complex dq8-cover-objective
+    measured its thresholds on; clashes additionally checked against the full
+    1JK8 structure, which the designer never saw.
+
+pass_criteria:
+  # Geometry, inherited unchanged from dq8-cover-objective at the weakest of
+  # four real receptors. Fifth campaign on these numbers.
+  min_coverage_A2: 867.7
+  min_specificity: 0.973
+  max_hard_clashes: 0
+
+  # The monomer fold.
+  max_self_consistency_rmsd_A: 2.0
+  min_overall_plddt: 0.80
+  plddt_scale_note: >
+    RF3 reports pLDDT on 0-1, not 0-100: confidence_loss.yaml sets
+    plddt.max_value to 1.0. A threshold written as 80 would reject every design
+    ever produced.
+
+  # The complex interface. THE PRIMARY CRITERION IS NOW INTERFACE PAE.
+  max_interface_pae_A: 10.0
+  min_iptm: 0.50
+  interface_criterion: interface_pae
+  interface_criterion_note: >
+    Campaign 5 ran the first complex decoy this project has ever had - five
+    composition-preserving shuffles folded WITH the target, same path, same
+    alignments - and it answered this. All 25 designed complexes AND all 5
+    shuffles cleared ipTM >= 0.50, over ranges that overlap completely
+    (0.608-0.865 against 0.622-0.798). Interface PAE separated them: 2 of 25
+    designs cleared <= 10 A and 0 of 5 shuffles did, and the shuffles' best
+    (21.03) was worse than the designs' median (19.84). ipTM is the fifth
+    confidence metric in this project that a composition-preserving shuffle has
+    walked straight through.
+    So interface PAE is the criterion a complex is judged on here and ipTM is
+    a REPORTED COLUMN: it is still measured, still printed and still compared
+    with the decoy, and it no longer decides anything. `confident_interface`
+    means interface PAE alone. This is a change made BECAUSE of a registered
+    control's result, before the next run, which is the only time a criterion
+    may be changed at all.
+  predicted_complex_must_clear_geometry: true
+  max_target_frame_rmsd_A: 3.0
+
+  # Confounders.
+  max_abs_confounder_correlation: 0.5
+  confounders:
+    - r(coverage, binder length)
+    - r(self-consistency RMSD, binder length)
+    - r(overall pLDDT, binder length)
+    - r(specificity, total buried area)
+
+  expected_passing_note: >
+    Zero is the expected result; nought to six would be consistent with the
+    published precedent's 4 per 100 against a weaker filter. More than fifteen
+    passing is a suspected bug until proven otherwise.
+
+# --------------------------------------------------------------------------
+# REACHABILITY: the campaign-5 fault, turned into machinery.
+#
+# Campaign 5's max_frame_rmsd_A had code behind it, passed
+# tests/test_registered_criteria.py, and passed a full-scale rehearsal whose
+# synthetic complexes recovered the frame to 0.0004 A. It was still impossible:
+# another registered parameter in the same file made the criterion unreachable
+# by any correct result. Nothing in this repository could see that.
+#
+# So every numeric threshold now has to name the POSITIVE CONTROL that ought to
+# satisfy it and say whether that control does. A threshold its own positive
+# control fails is either a mistake or a deliberate choice, and a deliberate
+# one has to be written down here as such. tests/test_threshold_reachability.py
+# recomputes every `satisfied` from the control's value and the threshold, so a
+# wrong one fails the suite, and requires a reason on every unmet threshold.
+# --------------------------------------------------------------------------
+reachability:
+  note: >
+    `satisfied` is not asserted here, it is recomputed by the test from
+    control_value against the threshold in pass_criteria or method. Checked
+    against campaign 5: max_frame_rmsd_A at 1.0 with the binder-free predicted
+    control at 1.229 A comes out satisfied: false with no justification, which
+    is the failure this block exists to produce.
+  checks:
+    - criterion: min_coverage_A2
+      direction: ">="
+      positive_control: >
+        The T1D3 receptor's own crystallographic pose, scored through this
+        pipeline (the known-answer control, and dq8net's spiked unit).
+      control_value: 878.7
+      satisfied: true
+    - criterion: min_specificity
+      direction: ">="
+      positive_control: The same T1D3 crystallographic pose.
+      control_value: 0.9737
+      satisfied: true
+    - criterion: max_hard_clashes
+      direction: "<="
+      positive_control: The same T1D3 crystallographic pose.
+      control_value: 4
+      satisfied: false
+      justified_unmet: >
+        DELIBERATE, and unchanged for five campaigns. The real receptors have
+        4 to 33 atom pairs under 2.2 A in 1JK8's frame because they were
+        crystallised on a DIFFERENT insulin peptide and superposed here; the
+        clashes are crystallographic slack, not a property of a receptor. A
+        design generated against this exact target in this exact frame has no
+        such excuse, so the bar stays at zero. This is the one threshold in
+        this campaign that its positive control does not meet, and it is the
+        reason the block carries a justification field at all.
+    - criterion: max_self_consistency_rmsd_A
+      direction: "<="
+      positive_control: >
+        Designed sequences folded as monomers, campaign 5, median over 450.
+      control_value: 1.047
+      satisfied: true
+    - criterion: min_overall_plddt
+      direction: ">="
+      positive_control: The same 450 monomer folds, median.
+      control_value: 0.839
+      satisfied: true
+    - criterion: max_interface_pae_A
+      direction: "<="
+      positive_control: >
+        The best interface PAE campaign 5 measured over 25 predicted complexes.
+        This is a weak positive control and is labelled as one: there is no
+        experimentally validated binder for this target to fold, so the best
+        thing the pipeline has ever produced is the only available reference.
+        It clears the threshold by 0.69 A.
+      control_value: 9.31
+      satisfied: true
+    - criterion: min_iptm
+      direction: ">="
+      positive_control: >
+        Campaign 5's 25 predicted complexes, minimum. Reported only, not a
+        criterion in this campaign.
+      control_value: 0.608
+      satisfied: true
+    - criterion: max_target_frame_rmsd_A
+      direction: "<="
+      positive_control: >
+        The binder-free target control folded WITH the alignments, campaign 5.
+      control_value: 1.229
+      satisfied: true
+    - criterion: max_predicted_frame_rmsd_A
+      direction: "<="
+      positive_control: >
+        The same binder-free target control. THIS IS THE CHECK CAMPAIGN 5
+        WOULD HAVE FAILED: at its registered 1.0 A this control is 1.229 A and
+        `satisfied` comes out false, which would have forced the tolerance to
+        be fixed or justified before the run rather than discovered in the
+        results.
+      control_value: 1.229
+      satisfied: true
+    - criterion: max_frame_rmsd_A
+      direction: "<="
+      positive_control: >
+        A DESIGNED structure's frame recovery, where rfd3 copies the target
+        coordinates: the median over all 250 designs of campaigns 4 and 5.
+      control_value: 0.0395
+      satisfied: true
+
+hypotheses:
+  # Registered before the run. Every comparison is between the two arms of THIS
+  # run, scored by the same code in the same process, so there is no
+  # transcription and no cross-run pin to verify; campaign 5's numbers enter
+  # only through controls.ab_interpretability, where the file is pinned by hash.
+  H1_exposed_conditioning_reduces_targeted_spill:
+    prediction: >
+      Designs in the exposed arm bury less area on the eight registered spill
+      residues than designs in the baseline arm.
+    test: one-sided Mann-Whitney U, alternative = less, alpha 0.05
+    field: spill_on_registered_residues_A2
+    arms: [exposed, baseline]
+    baseline_expectation_A2: 58.0
+    basis: >
+      This is the direct test of the mechanism and the only hypothesis here
+      with one. If the RASA conditioning reaches the model at all, this is
+      where it shows; if it does not, this is a clean negative about a trained
+      conditioning flag used on the motif rather than about the design problem.
+    if_unsupported: >
+      Read the written inputs first. A selection rfd3 silently ignored and a
+      selection the model ignored are different results and only the input file
+      tells them apart, which is why the static input test below asserts the
+      flag is present and well-formed in the exposed arm's file and absent from
+      the baseline's.
+  H2_exposed_conditioning_raises_specificity:
+    prediction: >
+      Specificity is higher in the exposed arm than in the baseline arm.
+    test: one-sided Mann-Whitney U, alternative = greater, alpha 0.05
+    field: specificity
+    arms: [exposed, baseline]
+    basis: >
+      Specificity is the criterion the screen dies on and the only reason H1 is
+      worth testing. It is a longer shot than H1: the eight residues carry
+      58 A^2 of a 72 A^2 mean spill, so even a large reduction on them need not
+      move a ratio far enough to see in 75 designs against 75.
+    caveat: >
+      State the effect size, not only the p-value. Two arms of 75 from a
+      stochastic generator can separate on a rank test while overlapping almost
+      completely.
+  H3_exposed_conditioning_costs_coverage:
+    prediction: >
+      The fraction of designs clearing the 867.7 A^2 coverage floor is LOWER in
+      the exposed arm than in the baseline arm.
+    test: one-sided Fisher exact on the 2x2 of (clears coverage) x (arm),
+      alternative = less, alpha 0.05
+    field: coverage_A2
+    threshold_from: pass_criteria.min_coverage_A2
+    arms: [exposed, baseline]
+    why_this_is_registered: >
+      This is the cost of the change H1 and H2 predict the benefit of, and
+      registering only the benefit would be the dishonest half of the
+      experiment - the same reason campaign 5 registered H2 beside H1 for
+      length. THE READING IS REGISTERED HERE: if H1 and H2 hold and H3 does
+      not, the conditioning dominates and the next campaign pushes it further,
+      adding select_buried on the footprint and more residues from the ranked
+      list. If H1, H2 and H3 all hold, the conditioning trades coverage for
+      specificity and the next campaign has to find where that trade stops
+      paying, which is a different experiment from this one. If H1 holds and
+      H2 does not, see H4 before claiming anything at all.
+  H4_the_spill_is_moved_not_removed:
+    prediction: >
+      Designs in the exposed arm bury MORE area on receptor residues that are
+      neither in the footprint nor among the eight registered residues, than
+      designs in the baseline arm do.
+    test: one-sided Mann-Whitney U, alternative = greater, alpha 0.05
+    field: spill_off_registered_residues_A2
+    arms: [exposed, baseline]
+    why_this_is_registered: >
+      This is the way H1 can be true and mean nothing. Told to keep eight
+      residues exposed, the model can satisfy that by burying eight others, and
+      the campaign would then report a supported H1, an unmoved specificity and
+      a mechanism that does nothing. It is the same shape as this project's
+      recurring failure - a score that moves because a bulk property moved -
+      and it is registered as a hypothesis rather than a confounder because it
+      has a direction. IF H1 AND H4 ARE BOTH SUPPORTED, the honest headline is
+      that the conditioning redirects spill rather than reducing it, whatever
+      H2 says.
+
+controls:
+  known_answer_scorer: >
+    The real T1D3 receptor spiked through the scoring path, in the gzipped
+    mmCIF format rfd3 emits, must reproduce 878.7 A^2 and 0.9737. This control
+    is the only thing that has ever caught the two chain-mapping bugs in this
+    pipeline, both of which returned confident wrong numbers and no error. It
+    runs with publishing disabled: in campaign 4's rehearsal it was found to be
+    overwriting the results it was checking.
+  spill_source_integrity: >
+    data/spill_by_residue.json must hash to the sha256 registered above AND the
+    eight residues must re-derive from it under the registered 5% rule. The
+    campaign's one variable is a list of eight residue labels; if that list
+    could drift from the measurement it came from, the experiment would be
+    conditioning on something no longer written down. Checked at prepare time
+    and in the test suite, not by reading this sentence.
+  arm_input_difference: >
+    STATIC, over the two written inputs rather than on the GPU. The exposed
+    arm's designs.json must carry select_exposed with exactly the eight
+    renumbered labels, the baseline arm's must not carry the key at all, and
+    the two files must be otherwise byte-identical except for that key. A
+    two-arm experiment whose arms differ in some second way nobody noticed is
+    worse than no experiment, and campaign 5's own run died on an ordering bug
+    that `bash -n` could not see.
+  exposed_hotspot_disjointness: >
+    The eight renumbered labels must not intersect the 27 hotspot labels.
+    Telling the model to keep a residue exposed and to contact it is a
+    contradiction rfd3 would resolve silently.
+  ab_interpretability: >
+    THE CONTROL THAT CAN DECLARE THIS CAMPAIGN UNINTERPRETABLE, and the one
+    campaigns 4 and 5 did not have. Compare the BASELINE arm's off-footprint
+    distribution with campaign 5's 150 designs, which were produced under the
+    same conditioning, the same length range and the same model on a different
+    pod. Report the rank-biserial effect size of that comparison beside the
+    effect size of exposed-against-baseline. IF RUN-TO-RUN IS AS LARGE AS THE
+    TREATMENT - |effect(baseline vs campaign 5)| >= |effect(exposed vs
+    baseline)| - the A/B is reported as UNINTERPRETABLE and no hypothesis above
+    is read as supported, whatever its p-value. This is the first time anything
+    in this project has measured how much of a between-campaign difference is
+    just the generator. The comparison values are pinned by campaign id and
+    content hash in the ab_interpretability_pin block below, through the same
+    machinery campaign 5's H1 used, so they are inside this definition's hash.
+  fold_target_interpretability: >
+    DQalpha + DQbeta + insulin peptide, folded WITH the alignments and with no
+    binder, compared with 1JK8 over the groove domains. If CA RMSD exceeds
+    3.0 A the complex arm is reported as UNINTERPRETABLE and its criteria are
+    not applied. THIS CONTROL RUNS FIRST, BEFORE ANY DESIGN, as in campaign 5.
+  msa_delivery: >
+    The same target, folded a second time with the alignments withheld and
+    everything else identical, including the seed. The two predictions must
+    DIFFER - more than 1.0 A CA RMSD between them, or more than 0.02 in overall
+    pLDDT. Identical predictions mean the msa_path was silently ignored, which
+    must NOT be written up as "alignments did not help". Campaign 5 passed this
+    at 18.240 A and 0.237 pLDDT.
+  fold_leak: >
+    No coordinate reaches the model. The monomer input carries `seq`,
+    `chain_id` and `chain_type` and nothing else; the complex input carries one
+    further key, `msa_path`, pointing at an a3m. `template_selection` stays
+    null. Asserted by a test over the written files.
+  scramble_decoy_monomer: >
+    Ten composition-preserving shuffles of designed sequences, chosen by the
+    registered seed, folded through the same monomer path and scored against
+    the backbone each was shuffled from. More than one of ten clearing the
+    self-consistency filter means the monomer arm fails as a screen. Passed
+    twice: campaign 4 at a median 14.17 A against 0.94, campaign 5 at 12.01
+    against 1.05, 0 of 10 both times.
+  scramble_decoy_complex: >
+    Five composition-preserving shuffles folded WITH the target, through the
+    complex path, with the same alignments. More than one of five clearing
+    INTERFACE PAE <= 10 means the complex arm fails as a screen. Note the
+    change: campaign 5 judged this control on the conjunction of ipTM and
+    interface PAE and it passed at 0 of 5, but its own numbers showed 5 of 5
+    clearing ipTM, so the conjunction passed on the strength of one half. The
+    limit is now written on the half that works. ipTM is still reported for the
+    decoys, because the comparison is the evidence for that decision.
+  null_conjunction: >
+    Already run, on CPU, in campaign 5 and not repeated: 1,000 random poses of
+    the real receptor gave 0 clearing coverage, 164 clearing specificity and 0
+    clearing both. Carried forward as published, at
+    campaigns/dq8-binder-complex/published/null_conjunction.json. Re-running it
+    would cost 537 s of CPU and answer a question already answered with the
+    same seed and the same procedure.
+
+ab_interpretability_pin:
+  campaign_id: dq8-binder-complex-b0aec2ef71bd
+  file: campaigns/dq8-binder-complex/published/designs.json
+  field: off_footprint_A2
+  comparison_n: 150
+  comparison_median_A2: 65.8
+  sha256: 9e8037820d05baf28c73d60d56fd12bcc66ff3348a73b84c3541d36c570f25af
+  note: >
+    Resolved at scoring time through the same _comparison_values path campaign
+    5 used for its H1: it verifies the campaign id and the sha256 of the file
+    and refuses the comparison if either has moved. For 150 numbers a content
+    hash is stronger provenance than a transcription, and the median above is
+    recorded only so a reader can see the pin resolves to what it claims.
+    Campaign 5's published output is unchanged by this campaign and must stay
+    so; if a later change to that file is ever needed, this pin breaks loudly
+    rather than comparing against something else.
+
+reports:
+  - GPU wall-clock per backbone, per sequence, per monomer fold and per complex
+    fold, and the implied cost
+  - the funnel, with a count at every stage from 150 backbones down, PER ARM
+  - coverage, specificity, off-footprint area, spill on and off the eight
+    registered residues, and fold metrics, per design, with its arm
+  - the per-residue spill ranking recomputed for each arm, beside the
+    registered one from campaigns 4 and 5
+  - H1 to H4, each with its U or Fisher table, p-value AND effect size
+  - the ab_interpretability effect sizes side by side, and the verdict it
+    implies, BEFORE any hypothesis is read
+  - interface PAE as the criterion and ipTM as a column, for designs and for
+    the five decoys, never the other way round
+  - how many predicted complexes cleared the 3.0 A predicted-frame tolerance
+    and how many had their geometry not applied
+  - every confounder correlation listed above, each against its limit
+  - every control, including any that makes an arm uninterpretable
+  - every design the frame check refused, and why
+  - how many of the 450 sequences were folded before the budget ran out
+
+publishing:
+  license_code: Apache-2.0
+  license_data: CC-BY-4.0
+  publish_negatives: true
+  no_medical_claims: true
+  candidate_note: >
+    Nothing produced here is a candidate for anything. A design that clears
+    every criterion in this file, complex arm included, is a computational
+    hypothesis about a protein that has never been made, and a predicted
+    interface is a prediction and not a measurement. Saying otherwise would be
+    the one failure this project has avoided so far.

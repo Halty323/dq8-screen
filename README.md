@@ -541,6 +541,70 @@ backbones, all four confounder limits pass, and 1 of 150 designs cleared
 specificity. **A complex fold costs 39.5 s on an A40**, about four and a half
 times a monomer fold, which is the number to budget any future complex arm on.
 
+### Campaign 6: tell the generator which residues to leave alone
+
+**[`dq8-binder-exposed/EXPOSED.md`](campaigns/dq8-binder-exposed/EXPOSED.md)** —
+registered 16 December 2026, **not run**. Campaign id
+`dq8-binder-exposed-11ec8647fdeb`.
+
+Five campaigns and 250 designs have established which criterion the screen dies
+on: 135 of 250 clear coverage and 43 have no clashes, but **4 of 250 clear
+specificity** and only one of those four also clears coverage. Campaign 5 ruled
+out the obvious lever — length changed neither spill nor coverage — so this
+campaign asked a question that could be answered from designs already on disk:
+*where does the off-footprint area go?*
+
+**It is concentrated.** `scripts/spill_analysis.py` recomputes the per-residue
+buried areas that `score_pose` already sums away. Over all 250 designs, five
+receptor residues carry 64% of all off-footprint area and ten carry 86%; the
+worst three are on the insulin peptide itself (C4, C14, C9) and carry 49%
+between them; and every one of the worst eight sits in a *gap* in the consensus
+footprint — a residue the three crystallised TCRs do not all touch, wedged
+between residues they do. The designs are burying the holes in the footprint.
+Mean spill is 72.3 Å² a design and 58.0 Å² of it is on those eight, where the
+bar needs under about 24 Å².
+
+**The lever, read out of RFdiffusion3's own input parser**, is `select_exposed`:
+a trained conditioning flag that marks a target residue as one that should stay
+solvent-exposed. The opposite of a hotspot, and nothing here has ever used it.
+So the campaign is an A/B with one variable — 75 backbones with campaign 5's
+conditioning exactly, 75 with the same plus `select_exposed` on those eight —
+and four hypotheses: does the spill on them fall, does specificity rise, what
+does coverage cost, and **is the spill moved rather than removed**. The last is
+registered because it is the way the first can be true and worthless.
+
+It also carries three fixes that came out of campaign 5's results, all
+registered before the run: a frame tolerance **written for predicted targets**
+(3.0 Å, the gate campaign 5 already registered for the same decision, instead of
+the 1.0 Å that no prediction could meet); **interface PAE as the interface
+criterion with ipTM demoted to a column**, because campaign 5's decoy showed
+ipTM clearing for 25 of 25 designs and 5 of 5 shuffles; and binder length left
+alone.
+
+**Two new guards, both of which earned their place immediately.**
+`tests/test_threshold_reachability.py` makes every numeric threshold name the
+positive control that ought to satisfy it, recomputes the verdict rather than
+believing the campaign's own answer, and demands a written justification for any
+threshold its control fails — which is exactly what campaign 5's 1.0 Å tolerance
+would have failed, and is asserted as a regression test. And the full-scale
+rehearsal now places one predicted target in three *off* the reference; it used
+to place every one exactly on it, which is why it could not see campaign 5's
+worst fault. On its first run with that fixture it found two registered rules
+with no code behind them.
+
+**One result is already in, from CPU.** Applying the new 3.0 Å tolerance to
+campaign 5's predictions on disk — without touching that campaign's registered
+output — gives this project its first predicted coverage numbers, and they are
+bad: of 18 complexes whose geometry can now be applied, **13 bury nothing at all
+on the footprint** while burying a median 462.6 Å² elsewhere. Read it carefully
+rather than as a verdict: one backbone's three sequences land consistently at
+589–633 Å², and two of the five shuffled decoys land with *more* coverage than
+the real designs' median. That is why the complex arm is registered as secondary
+here, with no hypothesis tested on it.
+
+Projected cost on an A40, from rates now measured rather than guessed: about
+**2 h 30 m**, against a registered 240-minute budget.
+
 ## The volunteer compute application
 
 December 2026. The project's original goal was a program that uses a personal

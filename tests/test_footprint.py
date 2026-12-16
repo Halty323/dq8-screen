@@ -289,3 +289,56 @@ def test_a_changed_campaign_is_refused_not_silently_rerun(tmp_path):
     (root / "campaign.yaml").write_text(yaml.safe_dump(spec))
     with pytest.raises(F.FootprintError, match="append-only"):
         F.run(root / "campaign.yaml")
+
+
+# ----------------------------------------------- the watch parameter
+#
+# score_pose has always computed a per-residue buried area and summed it away.
+# dq8-binder-exposed asks where the off-footprint area lands, which is the same
+# arithmetic reported rather than discarded.
+
+def _watch_scene():
+    """A 7x7 sheet with a one-residue footprint and a lid over the lot, so
+    there is plenty of off-footprint area to partition."""
+    surface = S.parse_pdb(_pdb(_grid("A", 7, 7, 0.0)))
+    fp = [i for i, r in enumerate(surface)
+          if 3 == round(r.coords[0][0] / 3.8) and 3 == round(r.coords[0][1] / 3.8)]
+    lid = S.parse_pdb(_pdb(_grid("Z", 7, 7, 4.0, start=900)))
+    return surface, fp, lid
+
+
+def test_watch_sums_the_same_area_score_pose_already_measured():
+    """on + off must equal the off-footprint area exactly: they are the same
+    numbers partitioned, not a second measurement."""
+    surface, fp, lid = _watch_scene()
+    watched = [i for i in range(len(surface)) if i not in fp][:8]
+    other = [i for i in range(len(surface))
+             if i not in set(fp) | set(watched)]
+    free = S.residue_sasa(surface, n_points=512)
+    plain = F.score_pose(surface, fp, lid, n_points=512, free=free)
+    split = F.score_pose(surface, fp, lid, n_points=512, free=free,
+                         watch={"on_A2": watched, "off_A2": other})
+    assert split["coverage_A2"] == plain["coverage_A2"]
+    assert split["specificity"] == plain["specificity"]
+    assert split["on_A2"] > 0 and split["off_A2"] > 0
+    assert abs((split["on_A2"] + split["off_A2"])
+               - plain["off_footprint_buried_A2"]) <= 0.2
+
+
+def test_watching_nothing_leaves_the_output_unchanged():
+    """The published numbers of campaigns 3, 4 and 5 are pinned by content hash
+    in later campaigns' definitions, so this function's output has to be
+    identical, keys and order included, when no watch is asked for."""
+    surface, fp, lid = _watch_scene()
+    free = S.residue_sasa(surface, n_points=256)
+    a = F.score_pose(surface, fp, lid, n_points=256, free=free)
+    b = F.score_pose(surface, fp, lid, n_points=256, free=free, watch={})
+    assert a == b
+    assert list(a) == list(b)
+
+
+def test_a_watch_name_cannot_overwrite_a_measured_field():
+    surface, fp, lid = _watch_scene()
+    with pytest.raises(F.FootprintError, match="would overwrite"):
+        F.score_pose(surface, fp, lid, n_points=64,
+                     watch={"specificity": [2]})

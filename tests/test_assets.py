@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PINNED = ROOT / "data" / "checkpoints.json"
@@ -252,7 +253,8 @@ def test_fetch_script_is_syntactically_valid():
 FOLD_SCRIPT = ROOT / "scripts" / "runpod_fold.sh"
 PILOT_SCRIPT = ROOT / "scripts" / "runpod_pilot.sh"
 COMPLEX_SCRIPT = ROOT / "scripts" / "runpod_complex.sh"
-POD_SCRIPTS = (PILOT_SCRIPT, FOLD_SCRIPT, COMPLEX_SCRIPT)
+EXPOSED_SCRIPT = ROOT / "scripts" / "runpod_exposed.sh"
+POD_SCRIPTS = (PILOT_SCRIPT, FOLD_SCRIPT, COMPLEX_SCRIPT, EXPOSED_SCRIPT)
 BEGIN = "# >>> SHARED PROLOGUE"
 END = "# <<< SHARED PROLOGUE"
 
@@ -272,7 +274,7 @@ def test_the_pod_scripts_share_one_prologue():
     before any checkout of this repository exists and so none can source a
     file from it. Duplication is therefore unavoidable; drift is not."""
     pilot = _shared_block(PILOT_SCRIPT)
-    for other in (FOLD_SCRIPT, COMPLEX_SCRIPT):
+    for other in (FOLD_SCRIPT, COMPLEX_SCRIPT, EXPOSED_SCRIPT):
         assert pilot == _shared_block(other), (
             f"the shared prologue has drifted between runpod_pilot.sh and "
             f"{other.name}; copy one over the other")
@@ -283,7 +285,8 @@ def test_the_pod_scripts_share_one_prologue():
 def test_each_script_sets_its_own_campaign():
     for path, campaign in ((PILOT_SCRIPT, "campaigns/dq8-binder-pilot"),
                            (FOLD_SCRIPT, "campaigns/dq8-binder-fold"),
-                           (COMPLEX_SCRIPT, "campaigns/dq8-binder-complex")):
+                           (COMPLEX_SCRIPT, "campaigns/dq8-binder-complex"),
+                           (EXPOSED_SCRIPT, "campaigns/dq8-binder-exposed")):
         text = path.read_text()
         assert f'CAMPAIGN="{campaign}"' in text, path.name
         # ...and before the shared block, which refers to it.
@@ -672,7 +675,8 @@ def _run_guard(tmp_path, path, n_new, n_after, want):
 
 
 @pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
-                                         ("runpod_complex.sh", 150)])
+                                         ("runpod_complex.sh", 150),
+                                         ("runpod_exposed.sh", 150)])
 def test_a_design_step_that_did_work_reports_its_cost(tmp_path, script, want):
     path = next(p for p in POD_SCRIPTS if p.name == script)
     done = _run_guard(tmp_path, path, n_new=want, n_after=want, want=want)
@@ -684,7 +688,8 @@ def test_a_design_step_that_did_work_reports_its_cost(tmp_path, script, want):
 
 
 @pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
-                                         ("runpod_complex.sh", 150)])
+                                         ("runpod_complex.sh", 150),
+                                         ("runpod_exposed.sh", 150)])
 def test_a_full_directory_resumes_and_refuses_the_timing(tmp_path, script,
                                                          want):
     path = next(p for p in POD_SCRIPTS if p.name == script)
@@ -699,7 +704,8 @@ def test_a_full_directory_resumes_and_refuses_the_timing(tmp_path, script,
 
 
 @pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
-                                         ("runpod_complex.sh", 150)])
+                                         ("runpod_complex.sh", 150),
+                                         ("runpod_exposed.sh", 150)])
 def test_a_short_directory_still_dies(tmp_path, script, want):
     """The guard must keep catching the case it was written for: rfd3 skipped
     what was there and made nothing new, so it failed rather than finished.
@@ -1000,3 +1006,87 @@ def test_a_backbone_interrupted_part_way_is_designed_again(tmp_path):
     assert done.returncode == 0, done.stderr
     assert done.stdout.count("MPNN RAN") == 2
     assert "SKIPPED=1" in done.stdout
+
+
+# ------------------------------------------------ campaign 6's two arms
+#
+# The campaign's whole content is a comparison between two arms that differ in
+# one key. Everything that could quietly make that untrue is checked here
+# against the script's own text, because the script runs on a box this
+# repository never sees and every mistake in it is paid for by the hour.
+
+def test_the_exposed_script_designs_both_arms_separately():
+    """Two invocations, not one inputs file with two top-level keys. How rfd3
+    divides n_batches across several names is stated nowhere in the package, and
+    guessing would either halve the experiment or double the bill."""
+    text = EXPOSED_SCRIPT.read_text()
+    assert 'ARMS="baseline exposed"' in text
+    assert "for ARM in $ARMS; do" in text
+    assert 'inputs="$ARM_INPUTS"' in text
+    assert 'inputs="$WORK/designs.json"' not in text, (
+        "the single-arm inputs file is still being designed from; that would "
+        "be a third, unregistered arm")
+    # Exactly one invocation, written once and run per arm; two copies would
+    # drift. Counted on the indented call rather than the words, which also
+    # appear in a comment about torchvision and in the failure message.
+    assert text.count("\n  rfd3 design \\\n") == 1, (
+        "the design call is written once and run per arm; two copies would "
+        "drift")
+
+
+def test_the_two_arms_have_their_own_registered_seeds():
+    """Different seeds, and neither is campaign 5's 20261216: the arms are
+    independent samples, and the baseline must not be a partial replay of an
+    earlier campaign."""
+    text = EXPOSED_SCRIPT.read_text()
+    assert "SEED_baseline=20261220" in text
+    assert "SEED_exposed=20261221" in text
+    spec = yaml.safe_load(
+        (ROOT / "campaigns" / "dq8-binder-exposed" / "campaign.yaml").read_text())
+    registered = {a["id"]: a["seed"] for a in spec["design"]["arms"]}
+    assert registered == {"baseline": 20261220, "exposed": 20261221}
+    assert 20261216 not in registered.values()
+    for arm, seed in registered.items():
+        assert f"SEED_{arm}={seed}" in text, (
+            f"the script's seed for {arm} does not match campaign.yaml")
+
+
+def test_the_exposed_script_checks_both_arms_filled_before_going_on():
+    """A total of 150 says nothing about the comparison: 150 from one arm and
+    none from the other passes a total check and leaves the campaign with no
+    control."""
+    text = EXPOSED_SCRIPT.read_text()
+    assert 'N_ARM=$(find "$WORK/designs"' in text
+    assert '[ "$N_ARM" -ge "$PER_ARM" ]' in text
+    assert "unequal or short arm" in text
+
+
+def test_the_exposed_script_runs_the_arm_input_control_before_the_gpu_work():
+    """The static control the campaign registers, on the box about to spend the
+    money rather than only in this suite."""
+    text = EXPOSED_SCRIPT.read_text()
+    assert "ARM INPUT CONTROL PASSED" in text
+    assert (text.index("ARM INPUT CONTROL PASSED")
+            < text.index("\n  rfd3 design \\\n"))
+    assert "differ in more than select_exposed" in text
+
+
+def test_the_exposed_script_still_runs_the_target_control_before_designing():
+    """Campaign 5's ordering, kept: the control that can refuse the complex arm
+    runs before any design, because campaign 4 ran it last and spent a fold
+    budget on an arm that was already dead."""
+    text = EXPOSED_SCRIPT.read_text()
+    assert text.index('say "4c. target control') < text.index('say "5. design')
+
+
+def test_the_exposed_script_and_the_campaign_agree_on_the_arm_counts():
+    text = EXPOSED_SCRIPT.read_text()
+    spec = yaml.safe_load(
+        (ROOT / "campaigns" / "dq8-binder-exposed" / "campaign.yaml").read_text())
+    arms = spec["design"]["arms"]
+    assert {a["backbones"] for a in arms} == {75}
+    assert {a["n_batches"] for a in arms} == {15}
+    assert sum(a["backbones"] for a in arms) == spec["design"]["backbones"] == 150
+    assert "N_BATCHES=15" in text and "BATCH_SIZE=5" in text
+    assert "PER_ARM=$(( N_BATCHES * BATCH_SIZE ))" in text
+    assert "WANT_BACKBONES=$(( PER_ARM * 2 ))" in text

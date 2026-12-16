@@ -1,0 +1,66 @@
+{
+  "rescored_from": "dq8-binder-complex",
+  "source_campaign_id": "dq8-binder-complex-b0aec2ef71bd",
+  "rescore_campaign_id": "dq8-binder-complex-rescored-3008f397a9a9",
+  "registered_tolerance_in_the_source_A": 1.0,
+  "tolerance_applied_here_A": 3.0,
+  "this_is_not_the_source_campaigns_result": "The source campaign registered 1.0 A and its published verdicts stand. These numbers were obtained under 3.0 A, which dq8-binder-exposed registers for predicted targets before it runs. They are reported as a rescore and must not be quoted as dq8-binder-complex's result.",
+  "arms": {
+    "complex": {
+      "scored": 25,
+      "frame_recovered": 18,
+      "geometry_not_applied": 7,
+      "geometry_applied": 18,
+      "clearing_interface_pae": 2,
+      "clearing_iptm": 25,
+      "predicted_frame_rmsd_A_median": 2.022,
+      "predicted_coverage_A2": {
+        "n": 18,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 633.4
+      },
+      "predicted_specificity": {
+        "n": 18,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.8978
+      },
+      "predicted_off_footprint_A2": {
+        "n": 18,
+        "min": 72.1,
+        "median": 462.6,
+        "max": 1121.4
+      },
+      "clearing_predicted_geometry": 0
+    },
+    "scramble_complex": {
+      "scored": 5,
+      "frame_recovered": 2,
+      "geometry_not_applied": 3,
+      "geometry_applied": 2,
+      "clearing_interface_pae": 0,
+      "clearing_iptm": 5,
+      "predicted_frame_rmsd_A_median": 5.629,
+      "predicted_coverage_A2": {
+        "n": 2,
+        "min": 500.0,
+        "median": 696.3,
+        "max": 892.6
+      },
+      "predicted_specificity": {
+        "n": 2,
+        "min": 0.2547,
+        "median": 0.4328,
+        "max": 0.6109
+      },
+      "predicted_off_footprint_A2": {
+        "n": 2,
+        "min": 568.6,
+        "median": 1015.7,
+        "max": 1462.7
+      },
+      "clearing_predicted_geometry": 0
+    }
+  }
+}

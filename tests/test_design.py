@@ -495,3 +495,392 @@ def test_h2_refuses_a_declared_count_the_pinned_file_contradicts(tmp_path):
     with pytest.raises(D.DesignError, match="declares 70"):
         D.score_designs(spec, tmp_path / "designs",
                         cache=tmp_path / "structures", publish=False)
+
+
+# --------------------------------------------------------------- the arms
+#
+# dq8-binder-exposed is a two-arm A/B whose only variable is a list of eight
+# residue labels handed to rfd3 as `select_exposed`. Everything that could make
+# that untrue is tested here against the REAL campaign file rather than a toy
+# one, because the control the campaign registers is a claim about the actual
+# written inputs.
+
+EXPOSED_ROOT = Path(__file__).resolve().parents[1] / "campaigns" / "dq8-binder-exposed"
+
+
+def _exposed_copy(tmp_path: Path) -> Path:
+    """The real campaign, prepared somewhere this test may write."""
+    root = tmp_path / "dq8-binder-exposed"
+    root.mkdir()
+    (root / "campaign.yaml").write_text(
+        (EXPOSED_ROOT / "campaign.yaml").read_text())
+    return root / "campaign.yaml"
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_the_two_arm_inputs_differ_only_in_select_exposed(tmp_path):
+    """The registered `arm_input_difference` control.
+
+    A two-arm experiment whose arms differ in some second way nobody noticed is
+    worse than no experiment at all. This reads the two files rfd3 is actually
+    given and asserts the difference is exactly one key.
+    """
+    spec_path = _exposed_copy(tmp_path)
+    D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+    work = spec_path.parent / "_work"
+    baseline = json.loads((work / "designs.baseline.json").read_text())
+    exposed = json.loads((work / "designs.exposed.json").read_text())
+
+    (b_name, b_entry), = baseline.items()
+    (e_name, e_entry), = exposed.items()
+    assert b_name == "dq8-binder-exposed-baseline"
+    assert e_name == "dq8-binder-exposed-exposed"
+    assert "select_exposed" not in b_entry
+    assert e_entry["select_exposed"] == "C4,C14,C9,B72,B63,B61,A67,C3"
+    assert {k: v for k, v in e_entry.items() if k != "select_exposed"} == b_entry
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_the_exposed_residues_are_not_also_hotspots(tmp_path):
+    """Telling rfd3 to contact a residue and to leave it exposed is a
+    contradiction it would resolve silently."""
+    spec_path = _exposed_copy(tmp_path)
+    manifest = D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+    exposed = set(json.loads(
+        (spec_path.parent / "_work" / "designs.exposed.json").read_text()
+    )["dq8-binder-exposed-exposed"]["select_exposed"].split(","))
+    assert exposed and not exposed & set(manifest["hotspots"])
+
+
+def test_an_exposed_residue_that_is_a_hotspot_is_refused(tmp_path):
+    """The registered `exposed_hotspot_disjointness` control.
+
+    Built from a source that genuinely does name the residue, so the check
+    being tested is the disjointness one and not the re-derivation that runs
+    before it: a test that trips an earlier guard proves nothing about a later
+    one.
+    """
+    source = tmp_path / "spill.json"
+    source.write_text(json.dumps({"designs_analysed": 1, "spill_ranked": [
+        {"residue": "A/5/GLU", "share_of_all_spill": 0.9}]}))
+    import hashlib
+    spec = {
+        "name": "toy",
+        "design": {
+            "spill_source": str(source),
+            "spill_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "spill_selection_rule": "at least 5% of all off-footprint area",
+            "spill_residues": ["A/5/GLU"],
+            "spill_residues_renumbered": "A5",
+            "backbones": 2,
+            "arms": [{"id": "baseline", "select_exposed": None, "backbones": 1,
+                      "n_batches": 1, "seed": 1},
+                     {"id": "exposed", "select_exposed": "registered_spill_residues",
+                      "backbones": 1, "n_batches": 1, "seed": 2}],
+        },
+    }
+    renumber = {"A": {"5": 5}}
+    with pytest.raises(D.DesignError, match="both a hotspot and marked exposed"):
+        D.resolve_arms(spec, renumber, ["A5", "A7"])
+    # and with the hotspot elsewhere it resolves
+    arms = D.resolve_arms(spec, renumber, ["A7"])
+    assert [a["select_exposed"] for a in arms] == [None, ["A5"]]
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_the_spill_residues_must_re_derive_from_their_source(tmp_path):
+    """The registered `spill_source_integrity` control, first half.
+
+    The list is checked against the measurement it was read off, not merely
+    carried beside it. Dropping one residue from the registered list must fail
+    even though the file it came from is untouched.
+    """
+    spec_path = _exposed_copy(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["design"]["spill_residues"] = spec["design"]["spill_residues"][:-1]
+    spec_path.write_text(yaml.safe_dump(spec))
+    with pytest.raises(D.DesignError, match="do not reproduce"):
+        D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_a_changed_spill_source_is_refused(tmp_path, monkeypatch):
+    """The second half: the source must hash to what is registered."""
+    spec_path = _exposed_copy(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["design"]["spill_source_sha256"] = "0" * 64
+    spec_path.write_text(yaml.safe_dump(spec))
+    with pytest.raises(D.DesignError, match="pinned to"):
+        D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_arms_that_do_not_sum_to_the_registered_backbones_are_refused(tmp_path):
+    """75 and 75 must be the 150 the budget was projected from. An arm count
+    that silently disagreed would either halve the experiment or double the
+    bill, and the bill is paid on a rented card."""
+    spec_path = _exposed_copy(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["design"]["arms"][1]["backbones"] = 50
+    spec_path.write_text(yaml.safe_dump(spec))
+    with pytest.raises(D.DesignError, match="sum to 125 backbones"):
+        D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+
+
+@pytest.mark.skipif(not EXPOSED_ROOT.exists(), reason="campaign 6 not present")
+def test_the_renumbered_spill_residues_are_checked_against_the_target(tmp_path):
+    """1JK8's numbering does not survive the trip into rfd3's input: chain B
+    shifts by two, and chain A does not shift at all because 1JK8 numbers both
+    A9 and A9A and the insertion code cancels the offset. Registering the
+    renumbered line and checking it is how that stays true."""
+    spec_path = _exposed_copy(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["design"]["spill_residues_renumbered"] = "C4,C14,C9,B74,B65,B63,A67,C3"
+    spec_path.write_text(yaml.safe_dump(spec))
+    with pytest.raises(D.DesignError, match="do not match the target's numbering"):
+        D.prepare(spec_path, cache=EXPOSED_ROOT / "_work" / "structures")
+
+
+# ------------------------------------------- scoring a two-arm campaign
+
+def _arm_spec(tmp_path: Path, *, pin: Path | None = None,
+              hypotheses: bool = True) -> Path:
+    """A registered two-arm campaign over the local toy reference."""
+    import hashlib
+    structures = tmp_path / "structures"
+    structures.mkdir(exist_ok=True)
+    (structures / "TST.pdb").write_text(_pdb(
+        _chain("A", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("B", TARGET_SEQ, (0, 10, 0), serial=200)
+        + _chain("C", TARGET_SEQ[:14], (0, 20, 0), serial=400)))
+    fp = tmp_path / "fp.json"
+    fp.write_text(json.dumps({"frame": "TST", "campaign_id": "fp-123456789abc",
+                              "residues": ["A/1/ALA", "A/2/CYS", "A/3/ASP"]}))
+    source = tmp_path / "spill.json"
+    source.write_text(json.dumps({"designs_analysed": 2, "spill_ranked": [
+        {"residue": "A/10/LEU", "share_of_all_spill": 0.6},
+        {"residue": "A/11/MET", "share_of_all_spill": 0.3},
+        {"residue": "A/12/ASN", "share_of_all_spill": 0.01}]}))
+    spec = {
+        "name": "toy-arms",
+        "inherits": {"footprint_file": str(fp),
+                     "footprint_campaign_id": "fp-123456789abc"},
+        "reference": {"pdb_id": "TST", "alpha_chain": "A", "beta_chain": "B",
+                      "peptide_chain": "C",
+                      "groove_domains": {"alpha1": [1, 60], "beta1": [1, 60]}},
+        "design": {
+            "binder_length_range": [10, 20],
+            "backbones": 4,
+            "spill_source": str(source),
+            "spill_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "spill_selection_rule": "at least 5% of all off-footprint area",
+            "spill_residues": ["A/10/LEU", "A/11/MET"],
+            "spill_residues_renumbered": "A10,A11",
+            "arms": [
+                {"id": "baseline", "select_exposed": None, "backbones": 2,
+                 "n_batches": 1, "seed": 1},
+                {"id": "exposed", "select_exposed": "registered_spill_residues",
+                 "backbones": 2, "n_batches": 1, "seed": 2}],
+        },
+        "method": {"probe_radius_A": 1.4, "sasa_points_per_atom": 32,
+                   "clash_distance_A": 2.2, "max_frame_rmsd_A": 1.0},
+        "pass_criteria": {"min_coverage_A2": 867.7, "min_specificity": 0.973,
+                          "max_hard_clashes": 0,
+                          "max_abs_confounder_correlation": 0.5},
+    }
+    if hypotheses:
+        spec["hypotheses"] = {
+            "H1_exposed_conditioning_reduces_targeted_spill": {
+                "prediction": "less on the named residues",
+                "field": "spill_on_registered_residues_A2",
+                "arms": ["exposed", "baseline"]},
+            "H2_exposed_conditioning_raises_specificity": {
+                "prediction": "higher specificity",
+                "field": "specificity", "arms": ["exposed", "baseline"]},
+            "H3_exposed_conditioning_costs_coverage": {
+                "prediction": "lower coverage rate"},
+            "H4_the_spill_is_moved_not_removed": {
+                "prediction": "more elsewhere",
+                "field": "spill_off_registered_residues_A2",
+                "arms": ["exposed", "baseline"]},
+        }
+    if pin is not None:
+        spec["ab_interpretability_pin"] = {
+            "campaign_id": "prior-000000000000",
+            "file": str(pin), "field": "off_footprint_A2",
+            "sha256": hashlib.sha256(pin.read_bytes()).hexdigest()}
+    root = tmp_path / "camp"
+    root.mkdir(exist_ok=True)
+    (root / "campaign.yaml").write_text(yaml.safe_dump(spec, sort_keys=True))
+    from dq8screen import footprint as F
+    digest = hashlib.sha256(F._canonical(spec).encode()).hexdigest()
+    published = root / "published"
+    published.mkdir(exist_ok=True)
+    (published / "campaign.registered.json").write_text(json.dumps({
+        "campaign_id": f"toy-arms-{digest[:12]}",
+        "definition_sha256": digest, "definition": spec}))
+    return root / "campaign.yaml"
+
+
+def _arm_design(design_dir: Path, arm: str, n: int, *, shift=(0, 3, 3)) -> None:
+    design_dir.mkdir(parents=True, exist_ok=True)
+    (design_dir / f"designs_toy-arms-{arm}_{n}_model_0.pdb").write_text(_pdb(
+        _chain("B", TARGET_SEQ, (0, 0, 0), serial=1)
+        + _chain("C", TARGET_SEQ, (0, 10, 0), serial=200)
+        + _chain("D", TARGET_SEQ[:14], (0, 20, 0), serial=400)
+        + _chain("A", "YWVTSRQPNMLK", shift, serial=600)))
+
+
+def test_each_design_is_attributed_to_its_arm(tmp_path):
+    spec = _arm_spec(tmp_path)
+    for i in range(3):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4))
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    assert report["designs_scored"] == 6
+    assert sorted({r["arm"] for r in report["designs"]}) == ["baseline", "exposed"]
+    assert report["arms"]["baseline"]["designs"] == 3
+    assert report["arms"]["exposed"]["designs"] == 3
+
+
+def test_a_design_belonging_to_no_arm_is_rejected_not_pooled(tmp_path):
+    """A stray file from another campaign would otherwise be silently counted
+    into whichever arm it landed next to."""
+    spec = _arm_spec(tmp_path)
+    for i in range(3):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4))
+    _one_design(tmp_path / "designs", "designs_somethingelse_0_model_0")
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    assert report["designs_scored"] == 6
+    assert any("belongs to no registered arm" in e["error"]
+               for e in report["rejections"])
+
+
+def test_the_spill_columns_split_the_off_footprint_area(tmp_path):
+    """The two spill columns must account for all of it and nothing more."""
+    spec = _arm_spec(tmp_path)
+    for i in range(3):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4))
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    for row in report["designs"]:
+        on = row["spill_on_registered_residues_A2"]
+        off = row["spill_off_registered_residues_A2"]
+        assert on >= 0 and off >= 0
+        assert abs((on + off) - row["off_footprint_A2"]) <= 0.2, row
+
+
+def test_the_four_arm_hypotheses_are_all_computed(tmp_path):
+    spec = _arm_spec(tmp_path)
+    for i in range(4):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4 + i * 0.1))
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    for name, key in (
+            ("H1_exposed_conditioning_reduces_targeted_spill", "U"),
+            ("H2_exposed_conditioning_raises_specificity", "U"),
+            ("H3_exposed_conditioning_costs_coverage", "table"),
+            ("H4_the_spill_is_moved_not_removed", "U")):
+        assert name in report, name
+        assert key in report[name], (name, key)
+        assert "p" in report[name] and "supported" in report[name]
+
+
+def test_a_hypothesis_whose_registered_field_the_code_does_not_test_is_refused(tmp_path):
+    """The campaign file and the code have to agree about what is being tested,
+    and the campaign file is the one inside the hash."""
+    spec_path = _arm_spec(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    spec["hypotheses"]["H1_exposed_conditioning_reduces_targeted_spill"]["field"] = \
+        "specificity"
+    spec_path.write_text(yaml.safe_dump(spec, sort_keys=True))
+    published = spec_path.parent / "published" / "campaign.registered.json"
+    import hashlib
+    from dq8screen import footprint as F
+    digest = hashlib.sha256(F._canonical(spec).encode()).hexdigest()
+    published.write_text(json.dumps({"campaign_id": f"toy-arms-{digest[:12]}",
+                                     "definition_sha256": digest,
+                                     "definition": spec}))
+    for i in range(4):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4))
+    with pytest.raises(D.DesignError, match="must agree before the campaign runs"):
+        D.score_designs(spec_path, tmp_path / "designs",
+                        cache=tmp_path / "structures", publish=False)
+
+
+def _prior_published(tmp_path: Path, values: list[float]) -> Path:
+    """An earlier campaign's published designs, to pin the A/B control to."""
+    path = tmp_path / "prior-designs.json"
+    path.write_text(json.dumps({
+        "campaign_id": "prior-000000000000",
+        "designs": [{"off_footprint_A2": v} for v in values]}, indent=2))
+    return path
+
+
+def test_the_ab_control_reports_run_to_run_beside_the_treatment(tmp_path):
+    """The registered `ab_interpretability` control.
+
+    Campaigns 4 and 5 both compared across runs with nothing like this, and
+    campaign 5's two flat results are exactly the case where knowing the
+    run-to-run size would have changed how they were read.
+    """
+    pin = _prior_published(tmp_path, [40.0, 41.0, 42.0, 43.0, 44.0])
+    spec = _arm_spec(tmp_path, pin=pin)
+    for i in range(4):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4 + i * 0.1))
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    ab = report["ab_interpretability"]
+    assert ab["treatment_arm"] == "exposed" and ab["control_arm"] == "baseline"
+    assert ab["run_to_run_effect"] is not None
+    assert ab["treatment_effect"] is not None
+    assert ab["comparison_provenance"]["form"] == "pinned published file"
+    assert isinstance(ab["interpretable"], bool)
+    # Whatever the verdict, it is attached to every hypothesis.
+    for name in ("H1_exposed_conditioning_reduces_targeted_spill",
+                 "H2_exposed_conditioning_raises_specificity",
+                 "H3_exposed_conditioning_costs_coverage",
+                 "H4_the_spill_is_moved_not_removed"):
+        assert report[name]["ab_interpretable"] == ab["interpretable"]
+
+
+def test_an_uninterpretable_ab_withholds_support_from_every_hypothesis(tmp_path):
+    """A p-value under 0.05 is reported, and `supported` still comes back False
+    when run-to-run variation is as large as the treatment. The nominal result
+    is kept beside it rather than hidden."""
+    # A pinned prior nowhere near the baseline arm: run-to-run swamps everything.
+    pin = _prior_published(tmp_path, [900.0, 901.0, 902.0, 903.0, 904.0])
+    spec = _arm_spec(tmp_path, pin=pin)
+    for i in range(4):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4 + i * 0.1))
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    ab = report["ab_interpretability"]
+    assert ab["interpretable"] is False
+    assert "UNINTERPRETABLE" in ab["verdict"]
+    for name in ("H1_exposed_conditioning_reduces_targeted_spill",
+                 "H2_exposed_conditioning_raises_specificity",
+                 "H4_the_spill_is_moved_not_removed"):
+        h = report[name]
+        assert h["supported"] is False
+        assert "supported_nominally" in h
+
+
+def test_the_ab_control_refuses_a_pin_that_has_changed(tmp_path):
+    pin = _prior_published(tmp_path, [40.0, 41.0, 42.0])
+    spec_path = _arm_spec(tmp_path, pin=pin)
+    pin.write_text(pin.read_text().replace("40.0", "99.0"))
+    for i in range(4):
+        _arm_design(tmp_path / "designs", "baseline", i)
+        _arm_design(tmp_path / "designs", "exposed", i, shift=(0, 3, 4))
+    with pytest.raises(D.DesignError, match="does not match the sha256"):
+        D.score_designs(spec_path, tmp_path / "designs",
+                        cache=tmp_path / "structures", publish=False)

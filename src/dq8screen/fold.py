@@ -394,6 +394,88 @@ def interface_pae(doc: dict) -> float | None:
 
 # ------------------------------------------------- statistics, numpy only
 
+
+def _csv_fieldnames(rows: list[dict]) -> list[str]:
+    """Every column any row has, in first-seen order.
+
+    NOT `list(rows[0])`, which is what this used to be. The rows of one arm are
+    not all the same shape: a predicted complex whose target landed outside the
+    frame tolerance carries `geometry_not_applied` and one that landed inside
+    does not, so whether the CSV could be written at all depended on which
+    prediction happened to sort first. Found by the full-scale rehearsal the
+    first time its fixture was made to produce both kinds - which is the whole
+    argument for rehearsing at full scale, and for a fixture that does not only
+    feed the pipeline the easy case.
+    """
+    fields: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fields:
+                fields.append(key)
+    return fields
+
+def predicted_frame_tolerance(spec: dict) -> float:
+    """How far a PREDICTED target may sit from the reference and still be it.
+
+    A separate number from `max_frame_rmsd_A`, which is the same question asked
+    of a DESIGNED structure, and the two have no business sharing a value.
+    rfd3 copies the target coordinates, so a design recovers the frame to
+    0.0395 A (median over all 250 designs of campaigns 4 and 5) and 1.0 A is
+    generous. A predictor rebuilds the target from sequence, so the best this
+    pipeline has ever managed is 1.229 A - the binder-free control, with
+    alignments, which is as good as it gets - and 1.0 A is not generous, it is
+    impossible.
+
+    Campaign 5 registered 1.0 A and applied it to its predicted complexes. All
+    25 therefore had their geometry NOT APPLIED, which read at first like 25
+    failures and was really a threshold no correct result could have met. The
+    criterion had code, passed tests/test_registered_criteria.py, and passed a
+    full-scale rehearsal whose synthetic complexes copied the target and
+    recovered the frame to 0.0004 A. That is the fault class this function
+    exists to close, together with the reachability block every campaign now
+    carries.
+
+    A campaign that registers no `max_predicted_frame_rmsd_A` keeps the old
+    behaviour exactly, because campaigns 4 and 5 are published and their
+    numbers must keep reproducing.
+    """
+    meth = spec["method"]
+    value = meth.get("max_predicted_frame_rmsd_A", meth["max_frame_rmsd_A"])
+    return float(value)
+
+
+def interface_verdict(crit: dict, row: dict) -> bool:
+    """Whether a predicted complex's interface counts as confident.
+
+    `pass_criteria.interface_criterion` decides, and it is registered rather
+    than assumed:
+
+      "interface_pae"  interface PAE alone. What campaign 6 registers.
+      "both" / absent  ipTM AND interface PAE. What campaigns 4 and 5
+                       registered, kept so their reports reproduce.
+
+    The reason for the change is in campaign 5's own decoy, not in a
+    preference. Five composition-preserving shuffles were folded WITH the
+    target through the same path: all 25 designed complexes and all 5 shuffles
+    cleared ipTM >= 0.50, over ranges that overlap completely, while interface
+    PAE put 2 of 25 designs and 0 of 5 shuffles under 10 A and the shuffles'
+    best was worse than the designs' median. ipTM is the fifth confidence
+    metric in this project a shuffle has walked through. Keeping it in a
+    conjunction would let the pair pass on the strength of one half, which is
+    how campaign 5's control passed; keeping it as a column loses nothing,
+    because it is still measured, still reported and still compared with the
+    decoy.
+    """
+    which = crit.get("interface_criterion", "both")
+    if which == "interface_pae":
+        return bool(row["interface_pae_ok"])
+    if which in ("both", None):
+        return bool(row["iptm_ok"] and row["interface_pae_ok"])
+    raise FoldError(
+        f"unknown pass_criteria.interface_criterion {which!r}; expected "
+        "'interface_pae' or 'both'")
+
+
 def mann_whitney_u(a, b, *, alternative: str = "less") -> dict:
     """Mann-Whitney U with a tie-corrected normal approximation.
 
@@ -661,8 +743,7 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 placed = map_design(predicted, ref_complex,
                                     max_rmsd_A=float("inf"))
                 predicted = placed["binder"]
-                frame_ok = (placed["rmsd_A"]
-                            <= float(spec["method"]["max_frame_rmsd_A"]))
+                frame_ok = placed["rmsd_A"] <= predicted_frame_tolerance(spec)
             sc = (scramble_consistency(predicted, design_binder["binder"])
                   if is_scramble
                   else self_consistency(predicted, design_binder["binder"]))
@@ -698,7 +779,7 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             # how this gap was found: the row carried ipTM and interface PAE
             # as columns and nothing ever compared them with their thresholds.
             row["predicted_frame_rmsd_A"] = placed["rmsd_A"]
-            row["max_frame_rmsd_A"] = float(spec["method"]["max_frame_rmsd_A"])
+            row["max_frame_rmsd_A"] = predicted_frame_tolerance(spec)
             row["frame_recovered"] = bool(frame_ok)
             if frame_ok:
                 pg = F.score_pose(ref_complex, geom["fp_idx"], predicted,
@@ -735,8 +816,8 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                     "geometry_not_applied": (
                         f"the predicted target sits {placed['rmsd_A']:.3f} A "
                         f"from {registered.get('reference', {}).get('pdb_id', '1JK8')}, "
-                        f"over the registered method.max_frame_rmsd_A of "
-                        f"{spec['method']['max_frame_rmsd_A']} A. Coverage and "
+                        f"over the registered tolerance of "
+                        f"{predicted_frame_tolerance(spec)} A. Coverage and "
                         "specificity are defined in that frame, so they are "
                         "not applied to this prediction."),
                 })
@@ -745,13 +826,14 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             row["interface_pae_ok"] = bool(
                 row["interface_pae_A"] is not None
                 and row["interface_pae_A"] <= crit["max_interface_pae_A"])
-            row["confident_interface"] = bool(
-                row["iptm_ok"] and row["interface_pae_ok"])
+            interface_ok = interface_verdict(crit, row)
+            row["confident_interface"] = interface_ok
+            row["interface_criterion"] = crit.get("interface_criterion", "both")
             # A prediction whose geometry could not be applied cannot pass:
             # `predicted_complex_must_clear_geometry` is registered true, and
             # an unapplied criterion is not a cleared one.
             row["folds"] = bool(
-                row["folds"] and row["iptm_ok"] and row["interface_pae_ok"]
+                row["folds"] and interface_ok
                 and row["predicted_complex_clears_geometry"] is True)
         rows.append(row)
 
@@ -824,13 +906,24 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
         else:
             registered_n = 5
             clearing = sum(1 for r in rows if r.get("confident_interface"))
-            limit = ("more than one of five clearing BOTH ipTM >= "
-                     f"{crit['min_iptm']} and worst interface PAE <= "
-                     f"{crit['max_interface_pae_A']} means the complex "
-                     "confidence filter does not tell a designed binder from a "
-                     "shuffle of it, and the complex arm fails as a screen "
-                     "whatever the designs scored")
-            measures = "the complex confidence filter (ipTM and interface PAE)"
+            # The limit is written on whichever criterion the campaign
+            # registered, because campaign 5 judged this control on the
+            # conjunction and passed it at 0 of 5 while 5 of 5 cleared ipTM:
+            # the pair passed on the strength of one half, and a limit that
+            # does not say which half was doing the work reads as if both were.
+            if crit.get("interface_criterion") == "interface_pae":
+                cleared = (f"worst interface PAE <= "
+                           f"{crit['max_interface_pae_A']} (ipTM is reported "
+                           "for these decoys and is not a criterion)")
+                measures = "the complex confidence filter (interface PAE)"
+            else:
+                cleared = (f"BOTH ipTM >= {crit['min_iptm']} and worst "
+                           f"interface PAE <= {crit['max_interface_pae_A']}")
+                measures = "the complex confidence filter (ipTM and interface PAE)"
+            limit = (f"more than one of five clearing {cleared} means the "
+                     "complex confidence filter does not tell a designed "
+                     "binder from a shuffle of it, and the complex arm fails "
+                     "as a screen whatever the designs scored")
         report["decoy"] = {
             "registered_limit": limit,
             "measures": measures,
@@ -853,7 +946,7 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
     (published / f"folds_{mode}.json").write_text(json.dumps(report, indent=2))
     if rows:
         with (published / f"folds_{mode}.csv").open("w", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(fh, fieldnames=_csv_fieldnames(rows))
             writer.writeheader()
             writer.writerows(rows)
     return report
@@ -936,27 +1029,69 @@ def complex_slate(spec_path: str | Path, *, mode: str = "monomer") -> dict:
                          "clashes_full_structure": geom["clashes_full_structure"],
                          "passes_geometry": bool(geom["passes"])})
 
-    taken: set[str] = set()
-    survivor_rows = sorted((e for e in eligible if e["backbone"] in passing_backbones),
-                          key=lambda e: e["design"])
-    taken.update(e["design"] for e in survivor_rows)
+    # PER ARM, where the campaign registers arms and asks for it. A slate drawn
+    # from the pooled eligible set would be filled by whichever arm happened to
+    # fold better, and the complex arm's 32 folds would then describe one arm
+    # of a two-arm comparison. dq8-binder-exposed registers
+    # fold.complex_slate.per_arm for that reason; campaigns without it keep the
+    # pooled behaviour they published under.
+    arms = [a["id"] for a in (spec["design"].get("arms") or [])]
+    per_arm = bool(slate_spec.get("per_arm")) and bool(arms)
+    if per_arm:
+        for e in eligible:
+            arm = next((a for a in arms
+                        if e["design"].startswith(f"designs_{spec['name']}-{a}_")), None)
+            if arm is None:
+                raise FoldError(
+                    f"{e['design']} belongs to no registered arm, so a per-arm "
+                    "slate cannot be drawn. The geometry arm rejects such a "
+                    "design; this one reached the fold arm, which means the "
+                    "two disagree about which designs exist.")
+            e["arm"] = arm
+
+    def draw(pool: list[dict], n_best: int, n_random: int, seed: int):
+        taken: set[str] = set()
+        survivors = sorted((e for e in pool if e["backbone"] in passing_backbones),
+                           key=lambda e: e["design"])
+        taken.update(e["design"] for e in survivors)
+        ranked = sorted((e for e in pool if e["design"] not in taken),
+                        key=lambda e: (-e["specificity"], e["design"]))
+        best = ranked[:n_best]
+        taken.update(e["design"] for e in best)
+        remaining = sorted(e["design"] for e in pool if e["design"] not in taken)
+        drawn = _seeded_order(remaining, seed)[:n_random]
+        chosen = set(drawn)
+        random_rows = [e for e in pool if e["design"] in chosen]
+        random_rows.sort(key=lambda e: drawn.index(e["design"]))
+        return survivors, best, random_rows
 
     n_best = int(slate_spec["best"])
-    ranked = sorted((e for e in eligible if e["design"] not in taken),
-                    key=lambda e: (-e["specificity"], e["design"]))
-    best_rows = ranked[:n_best]
-    taken.update(e["design"] for e in best_rows)
-
     n_random = int(slate_spec["random"])
-    remaining = sorted(e["design"] for e in eligible if e["design"] not in taken)
-    drawn = _seeded_order(remaining, int(spec["fold"]["seed"]))[:n_random]
-    chosen = set(drawn)
-    random_rows = [e for e in eligible if e["design"] in chosen]
-    random_rows.sort(key=lambda e: drawn.index(e["design"]))
+    seed = int(spec["fold"]["seed"])
+    if per_arm:
+        survivor_rows, best_rows, random_rows = [], [], []
+        # A seed per arm, derived from the registered one, so the two arms are
+        # not handed the same draw of a differently ordered pool.
+        for offset, arm in enumerate(arms):
+            pool = [e for e in eligible if e["arm"] == arm]
+            s, b, r = draw(pool, n_best, n_random, seed + offset)
+            survivor_rows += s
+            best_rows += b
+            random_rows += r
+    else:
+        survivor_rows, best_rows, random_rows = draw(
+            eligible, n_best, n_random, seed)
+
+    want_best = n_best * (len(arms) if per_arm else 1)
+    want_random = n_random * (len(arms) if per_arm else 1)
 
     return {
         "campaign_id": _registered(root, spec)["campaign_id"],
         "eligible": len(eligible),
+        "per_arm": per_arm,
+        "arms": arms if per_arm else None,
+        "eligible_per_arm": ({a: sum(1 for e in eligible if e["arm"] == a)
+                              for a in arms} if per_arm else None),
         "backbones_passing_geometry": len(passing_backbones),
         "survivors": survivor_rows,
         "best": best_rows,
@@ -967,12 +1102,14 @@ def complex_slate(spec_path: str | Path, *, mode: str = "monomer") -> dict:
         "ranking": slate_spec.get("ranking"),
         "registered_best": n_best,
         "registered_random": n_random,
+        "registered_best_total": want_best,
+        "registered_random_total": want_random,
         # If there are not enough eligible designs to fill both, say so here
         # rather than leaving a reader to infer it from two list lengths. An
         # empty random slate means H4 cannot be tested at all, which is a
         # reportable condition and not a quiet zero.
-        "short_of_the_registered_best": max(0, n_best - len(best_rows)),
-        "short_of_the_registered_random": max(0, n_random - len(random_rows)),
+        "short_of_the_registered_best": max(0, want_best - len(best_rows)),
+        "short_of_the_registered_random": max(0, want_random - len(random_rows)),
         "random_slate_is_empty": not random_rows,
         "note": ("The best slate is selected on specificity and the random "
                  "slate is not. Report them separately; they do not answer the "
@@ -1004,6 +1141,7 @@ def complex_arm_report(spec_path: str | Path) -> dict:
     if not folds_path.is_file():
         raise FoldError(f"{folds_path} is missing; score the complex arm first")
 
+    crit = spec["pass_criteria"]
     slate = complex_slate(spec_path)
     folds = json.loads(folds_path.read_text())
     by_design = {r["design"]: r for r in folds["predictions"]}
@@ -1022,7 +1160,21 @@ def complex_arm_report(spec_path: str | Path) -> dict:
             "designs_in_the_slate": len(rows),
             "scored": len(scored),
             "not_predicted": missing,
-            "clearing_iptm_and_interface_pae": len(confident),
+            # The count under the campaign's registered interface criterion,
+            # plus each half on its own. Campaign 5 reported only the
+            # conjunction and its decoy passed on the strength of one half
+            # (5 of 5 shuffles cleared ipTM, 0 of 5 cleared interface PAE), so
+            # a single number here hid which metric was doing the work.
+            "clearing_the_interface_criterion": len(confident),
+            "interface_criterion": crit.get("interface_criterion", "both"),
+            "clearing_iptm": sum(1 for r in scored if r.get("iptm_ok")),
+            "clearing_interface_pae": sum(
+                1 for r in scored if r.get("interface_pae_ok")),
+            # Kept under its old name as well: campaign 5's published
+            # complex_arm.json carries it and must keep reproducing.
+            "clearing_iptm_and_interface_pae": sum(
+                1 for r in scored
+                if r.get("iptm_ok") and r.get("interface_pae_ok")),
             "predicted_complex_clearing_geometry": len(geometry),
             # Without this, a slate whose geometry was never applied reads as
             # "0 cleared geometry", which is a different statement from "the
@@ -1052,7 +1204,7 @@ def complex_arm_report(spec_path: str | Path) -> dict:
     if h4:
         random_arm = report["random"]
         n = random_arm["scored"]
-        confident = random_arm["clearing_iptm_and_interface_pae"]
+        confident = random_arm["clearing_the_interface_criterion"]
         result = {
             "prediction": h4["prediction"],
             "tested_on": "the random slate only",

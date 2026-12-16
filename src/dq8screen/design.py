@@ -163,15 +163,25 @@ def prepare(spec_path: str | Path, *, cache: str | Path | None = None) -> dict:
 
     d = spec["design"]
     lo, hi = d["binder_length_range"]
-    designs = {
-        spec["name"]: {
-            "input": str(d.get("remote_target_path", "target.pdb")),
-            "contig": f"{lo}-{hi},/0,{contig_target}",
-            "select_hotspots": ",".join(hotspots),
-            "infer_ori_strategy": "hotspots",
-        }
+    base_entry = {
+        "input": str(d.get("remote_target_path", "target.pdb")),
+        "contig": f"{lo}-{hi},/0,{contig_target}",
+        "select_hotspots": ",".join(hotspots),
+        "infer_ori_strategy": "hotspots",
     }
+    designs = {spec["name"]: dict(base_entry)}
     (work / "designs.json").write_text(json.dumps(designs, indent=2))
+
+    # Arms, if this campaign has any. One rfd3 inputs file per arm, written
+    # beside the single-arm file rather than instead of it, so a campaign
+    # without arms produces exactly the bytes it always did.
+    arms = resolve_arms(spec, renumber, hotspots, root=root)
+    for arm in arms:
+        entry = dict(base_entry)
+        if arm["select_exposed"]:
+            entry["select_exposed"] = ",".join(arm["select_exposed"])
+        (work / f"designs.{arm['id']}.json").write_text(
+            json.dumps({f"{spec['name']}-{arm['id']}": entry}, indent=2))
 
     manifest = {
         "campaign_id": campaign_id,
@@ -187,8 +197,269 @@ def prepare(spec_path: str | Path, *, cache: str | Path | None = None) -> dict:
         "footprint_campaign_id": fp.get("campaign_id"),
         "thresholds": spec["pass_criteria"],
     }
+    if arms:
+        manifest["arms"] = [
+            {"id": a["id"], "backbones": a["backbones"], "seed": a["seed"],
+             "n_batches": a["n_batches"],
+             "select_exposed": a["select_exposed"],
+             "inputs_file": f"designs.{a['id']}.json",
+             "design_name": f"{spec['name']}-{a['id']}"}
+            for a in arms]
     (published / "prepared.json").write_text(json.dumps(manifest, indent=2))
     return manifest
+
+
+def FO_csv_fieldnames(rows: list[dict]) -> list[str]:
+    """Every column any row has, in first-seen order. See fold._csv_fieldnames:
+    the same fault applies here, because a two-arm campaign's rows carry an
+    `arm` key and a rejected design's do not."""
+    from .fold import _csv_fieldnames
+    return _csv_fieldnames(rows)
+
+
+def _arm_summary(crit: dict, rows: list[dict]) -> dict:
+    """One arm's numbers, in the same shape for both arms so they can be read
+    side by side without arithmetic."""
+    floor = float(crit["min_coverage_A2"])
+    def med(field):
+        vals = [r[field] for r in rows if r.get(field) is not None]
+        return round(float(np.median(vals)), 3) if vals else None
+    return {
+        "designs": len(rows),
+        "clearing_coverage": sum(1 for r in rows if r["coverage_A2"] >= floor),
+        "clearing_specificity": sum(
+            1 for r in rows if r["specificity"] >= float(crit["min_specificity"])),
+        "zero_clashes": sum(
+            1 for r in rows
+            if r["clashes_full_structure"] <= int(crit["max_hard_clashes"])),
+        "passing": sum(1 for r in rows if r["passes"]),
+        "median_coverage_A2": med("coverage_A2"),
+        "median_specificity": med("specificity"),
+        "median_off_footprint_A2": med("off_footprint_A2"),
+        "median_spill_on_registered_residues_A2":
+            med("spill_on_registered_residues_A2"),
+        "median_spill_off_registered_residues_A2":
+            med("spill_off_registered_residues_A2"),
+        "median_binder_residues": med("binder_residues"),
+    }
+
+
+def _arm_report(spec: dict, crit: dict, rows: list[dict],
+                hypotheses: dict) -> dict:
+    """The two-arm comparison: summaries, the A/B interpretability control,
+    then the registered hypotheses.
+
+    The control is computed and reported BEFORE the hypotheses, and its verdict
+    is attached to each of them, because a run-to-run difference as large as
+    the treatment makes every p-value below it unreadable. Campaigns 4 and 5
+    both compared across runs with nothing like this, and campaign 5's two flat
+    results are exactly the case where it would have mattered.
+    """
+    from . import fold as FO
+    out: dict = {}
+    by_arm: dict[str, list[dict]] = {}
+    for r in rows:
+        by_arm.setdefault(r["arm"], []).append(r)
+    out["arms"] = {arm: _arm_summary(crit, rs) for arm, rs in sorted(by_arm.items())}
+
+    arm_ids = [a["id"] for a in spec["design"]["arms"]]
+    treatment, control = arm_ids[-1], arm_ids[0]
+    here = by_arm.get(treatment, [])
+    there = by_arm.get(control, [])
+
+    # ---- the control that can declare the whole comparison uninterpretable
+    pin = spec.get("ab_interpretability_pin")
+    ab = {"treatment_arm": treatment, "control_arm": control}
+    if pin and there and len(there) > 2:
+        prior, provenance = _comparison_values(
+            {"comparison_from_published": pin}, pin["field"])
+        field = pin["field"]
+        run_to_run = FO.mann_whitney_u([r[field] for r in there], prior,
+                                       alternative="two-sided")
+        treat = (FO.mann_whitney_u([r[field] for r in here],
+                                   [r[field] for r in there],
+                                   alternative="two-sided")
+                 if here and len(here) > 2 else None)
+        ab.update({
+            "field": field,
+            "comparison_provenance": provenance,
+            "run_to_run_effect": run_to_run["rank_biserial"],
+            "run_to_run_p": run_to_run["p"],
+            "treatment_effect": None if treat is None else treat["rank_biserial"],
+            "treatment_p": None if treat is None else treat["p"],
+            "note": spec.get("controls", {}).get("ab_interpretability"),
+        })
+        if treat is None:
+            ab["interpretable"] = None
+        else:
+            ab["interpretable"] = bool(
+                abs(run_to_run["rank_biserial"]) < abs(treat["rank_biserial"]))
+            ab["verdict"] = (
+                "interpretable: the difference between the arms is larger than "
+                "the difference between this run's control arm and the pinned "
+                "earlier run of the same conditioning"
+                if ab["interpretable"] else
+                "UNINTERPRETABLE: run-to-run variation in the control arm is "
+                "at least as large as the difference between the arms, so no "
+                "hypothesis below is read as supported, whatever its p-value")
+    out["ab_interpretability"] = ab
+    readable = ab.get("interpretable")
+
+    def finish(result: dict, h: dict) -> dict:
+        """Mark a hypothesis supported only if the A/B is readable at all."""
+        nominal = bool(result["p"] < 0.05)
+        result.update({
+            "prediction": h["prediction"],
+            "alpha": 0.05,
+            "supported_nominally": nominal,
+            "supported": bool(nominal and readable is not False),
+            "ab_interpretable": readable,
+        })
+        for key in ("basis", "caveat", "why_this_is_registered",
+                    "if_unsupported"):
+            if h.get(key):
+                result[key] = h[key]
+        return result
+
+    specs = [
+        ("H1_exposed_conditioning_reduces_targeted_spill",
+         "spill_on_registered_residues_A2", "less"),
+        ("H2_exposed_conditioning_raises_specificity", "specificity", "greater"),
+        ("H4_the_spill_is_moved_not_removed",
+         "spill_off_registered_residues_A2", "greater"),
+    ]
+    for name, field, alternative in specs:
+        h = hypotheses.get(name)
+        if not h or len(here) < 3 or len(there) < 3:
+            continue
+        if h.get("field") != field or list(h.get("arms") or []) != [treatment, control]:
+            raise DesignError(
+                f"{name} registers field {h.get('field')!r} and arms "
+                f"{h.get('arms')}, but the code tests {field!r} on "
+                f"[{treatment}, {control}]. A hypothesis and the code applying "
+                "it must agree before the campaign runs.")
+        result = FO.mann_whitney_u([r[field] for r in here],
+                                   [r[field] for r in there],
+                                   alternative=alternative)
+        result[f"median_{treatment}"] = round(
+            float(np.median([r[field] for r in here])), 3)
+        result[f"median_{control}"] = round(
+            float(np.median([r[field] for r in there])), 3)
+        out[name] = finish(result, h)
+
+    h3 = hypotheses.get("H3_exposed_conditioning_costs_coverage")
+    if h3 and here and there:
+        floor = float(crit["min_coverage_A2"])
+        a = sum(1 for r in here if r["coverage_A2"] >= floor)
+        c = sum(1 for r in there if r["coverage_A2"] >= floor)
+        result = FO.fisher_exact_less(a, len(here) - a, c, len(there) - c)
+        result.update({
+            "coverage_floor_A2": floor,
+            f"clearing_{treatment}": a, f"n_{treatment}": len(here),
+            f"clearing_{control}": c, f"n_{control}": len(there),
+        })
+        out["H3_exposed_conditioning_costs_coverage"] = finish(result, h3)
+    return out
+
+
+# --------------------------------------------------------------- the arms
+
+def spill_residues_from_source(spec: dict, *, root: Path | None = None
+                               ) -> tuple[list[str], dict]:
+    """Re-derive the registered spill residues from the file they came from.
+
+    The one variable dq8-binder-exposed changes is a list of eight residue
+    labels. A list that could drift from the measurement it was read off would
+    make the campaign condition on something no longer written down, so the
+    list in campaign.yaml is checked against the source twice over: the source
+    must hash to the registered sha256, and the registered selection rule must
+    reproduce the list from it. Either one alone would be weaker - a hash says
+    the file has not changed but not that the list follows from it, and a
+    re-derivation says the list follows from a file but not which file.
+    """
+    d = spec["design"]
+    src = Path(d["spill_source"])
+    if root is not None and not src.is_absolute() and not src.exists():
+        src = Path(root) / src
+    if not src.exists():
+        raise DesignError(f"spill source {d['spill_source']} is missing")
+    raw = src.read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    if got != d["spill_source_sha256"]:
+        raise DesignError(
+            f"{d['spill_source']} hashes to {got}, but this campaign is "
+            f"pinned to {d['spill_source_sha256']}. The residues the exposed "
+            "arm conditions on were measured from that exact file.")
+    report = json.loads(raw)
+    share = float(str(d["spill_selection_rule"]).split("least ")[1].split("%")[0]) / 100
+    derived = [e["residue"] for e in report["spill_ranked"]
+               if e["share_of_all_spill"] >= share]
+    registered = list(d["spill_residues"])
+    if sorted(derived) != sorted(registered):
+        raise DesignError(
+            "the registered spill residues do not reproduce from "
+            f"{d['spill_source']} under the registered rule.\n"
+            f"  registered: {sorted(registered)}\n"
+            f"  derived:    {sorted(derived)}")
+    return registered, report
+
+
+def resolve_arms(spec: dict, renumber: dict, hotspots: list[str], *,
+                 root: Path | None = None) -> list[dict]:
+    """The campaign's arms, with each one's exposed selection resolved.
+
+    Returns [] for a campaign with no arms, which is every campaign before
+    dq8-binder-exposed.
+    """
+    arms = spec["design"].get("arms")
+    if not arms:
+        return []
+    exposed_labels: list[str] = []
+    if any(a.get("select_exposed") for a in arms):
+        residues, _ = spill_residues_from_source(spec, root=root)
+        for label in residues:
+            chain, resid, _ = label.split("/")
+            new_num = renumber.get(chain, {}).get(resid)
+            if new_num is None:
+                raise DesignError(
+                    f"spill residue {label} is not in the design target")
+            exposed_labels.append(f"{chain}{new_num}")
+        # The renumbered line is registered too, because it is what actually
+        # reaches rfd3 and 1JK8's numbering does not survive the trip: chain B
+        # shifts by two and chain A does not shift at all, because 1JK8
+        # numbers both A9 and A9A and the insertion code cancels the offset.
+        want = [s.strip() for s in
+                str(spec["design"]["spill_residues_renumbered"]).split(",")]
+        if sorted(exposed_labels) != sorted(want):
+            raise DesignError(
+                "the renumbered spill residues registered in campaign.yaml do "
+                f"not match the target's numbering.\n  registered: {want}\n"
+                f"  computed:   {exposed_labels}")
+        clash = sorted(set(exposed_labels) & set(hotspots))
+        if clash:
+            raise DesignError(
+                f"these residues are both a hotspot and marked exposed: "
+                f"{clash}. Telling rfd3 to contact a residue and to leave it "
+                "solvent-exposed is a contradiction it would resolve silently.")
+    out = []
+    for a in arms:
+        if a.get("select_exposed") and a["select_exposed"] != "registered_spill_residues":
+            raise DesignError(
+                f"arm {a['id']}: select_exposed must be null or "
+                f"'registered_spill_residues', not {a['select_exposed']!r}")
+        out.append({
+            "id": a["id"],
+            "backbones": int(a["backbones"]),
+            "n_batches": int(a["n_batches"]),
+            "seed": int(a["seed"]),
+            "select_exposed": exposed_labels if a.get("select_exposed") else None,
+        })
+    total = sum(a["backbones"] for a in out)
+    if total != int(spec["design"]["backbones"]):
+        raise DesignError(
+            f"the arms sum to {total} backbones but the campaign registers "
+            f"{spec['design']['backbones']}")
+    return out
 
 
 # ---------------------------------------------------------------- mapping
@@ -393,6 +664,31 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
     free = S.residue_sasa(ref_complex, probe=probe, n_points=npts)
     crit = spec["pass_criteria"]
 
+    # If the campaign names spill residues, split the off-footprint area into
+    # the part on those residues and the part everywhere else. H1 is tested on
+    # the first and H4 on the second, and H4 is the reason both are needed: a
+    # model told to keep eight residues exposed can satisfy that by burying
+    # eight others, and only the second column would show it.
+    watch = None
+    spill_idx: list[int] = []
+    if spec["design"].get("spill_residues"):
+        by_label = {lab: i for i, lab in enumerate(labels)}
+        missing = [lab for lab in spec["design"]["spill_residues"]
+                   if lab not in by_label]
+        if missing:
+            raise DesignError(
+                f"spill residues are not in the scoring target: {missing}")
+        spill_idx = [by_label[lab] for lab in spec["design"]["spill_residues"]]
+        held = set(fp_idx) | set(spill_idx)
+        watch = {
+            "spill_on_registered_residues_A2": spill_idx,
+            "spill_off_registered_residues_A2":
+                [i for i in range(len(ref_complex)) if i not in held],
+        }
+
+    arm_prefixes = {f"designs_{spec['name']}-{a['id']}_": a["id"]
+                    for a in (spec["design"].get("arms") or [])}
+
     # RFdiffusion3 writes gzipped mmCIF, one model per file, so globbing for
     # *.pdb alone finds nothing at all - and would do so only after the design
     # run had been paid for.
@@ -413,7 +709,8 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             continue
         binder = mapped["binder"]
         sc = F.score_pose(ref_complex, fp_idx, binder, probe=probe,
-                          n_points=npts, clash_distance=clash_d, free=free)
+                          n_points=npts, clash_distance=clash_d, free=free,
+                          watch=watch)
         # Clashes against the FULL structure, including the domains the
         # designer never saw. Only the clash count is wanted here, so this is
         # a direct distance count: going through score_pose recomputed 1JK8's
@@ -436,6 +733,20 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             "clashes_groove": sc["hard_clashes"],
             "clashes_full_structure": full_clash,
         }
+        if watch:
+            for key in watch:
+                row[key] = sc[key]
+        if arm_prefixes:
+            arm = next((a for pre, a in arm_prefixes.items()
+                        if p.name.startswith(pre)), None)
+            if arm is None:
+                errors.append({
+                    "design": p.name,
+                    "error": "belongs to no registered arm; its name does not "
+                             "start with any of "
+                             f"{sorted(arm_prefixes)}"})
+                continue
+            row["arm"] = arm
         row["passes"] = bool(
             row["coverage_A2"] >= crit["min_coverage_A2"]
             and row["specificity"] >= crit["min_specificity"]
@@ -541,12 +852,16 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             "why_this_is_registered": h2.get("why_this_is_registered"),
         })
         report["H2_shorter_binders_cover_less"] = result
+
+    if arm_prefixes:
+        report.update(_arm_report(spec, crit, rows, hypotheses))
+
     if publish:
         published.mkdir(parents=True, exist_ok=True)
         (published / "designs.json").write_text(json.dumps(report, indent=2))
         if rows:
             with (published / "designs.csv").open("w", newline="") as fh:
-                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w = csv.DictWriter(fh, fieldnames=FO_csv_fieldnames(rows))
                 w.writeheader()
                 w.writerows(rows)
     return report

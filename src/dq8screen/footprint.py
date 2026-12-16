@@ -460,7 +460,8 @@ def count_clashes(complex_res: list[Residue], candidate: list[Residue], *,
 def score_pose(complex_res: list[Residue], footprint_idx: list[int],
                candidate: list[Residue], *, probe: float = 1.4,
                n_points: int = 256, clash_distance: float = 2.2,
-               free: np.ndarray | None = None) -> dict:
+               free: np.ndarray | None = None,
+               watch: dict[str, list[int]] | None = None) -> dict:
     """Track B's objective for one placed candidate. Two numbers.
 
       coverage     A^2 of the footprint's free surface the candidate buries
@@ -471,6 +472,14 @@ def score_pose(complex_res: list[Residue], footprint_idx: list[int],
     project has already met twice. Specificity can only fall when a candidate
     buries area elsewhere, so the pair cannot be won by size alone. Both are
     pure geometry: a volunteer client recomputes them exactly.
+
+    `watch` names subsets of the complex's residues and adds their buried area
+    to the result under those names. It exists because the per-residue areas
+    this function already computes were being summed and thrown away, and
+    dq8-binder-exposed asks where the off-footprint area lands rather than only
+    how much of it there is. Passing nothing leaves the output byte-identical
+    to what the earlier campaigns published, which is a requirement: those
+    numbers are pinned by content hash in later campaigns' definitions.
     """
     if free is None:
         free = S.residue_sasa(complex_res, probe=probe, n_points=n_points)
@@ -486,7 +495,16 @@ def score_pose(complex_res: list[Residue], footprint_idx: list[int],
     clashes = count_clashes(complex_res, candidate,
                             clash_distance=clash_distance)
     n_atoms = sum(len(r.coords) for r in candidate)
+    watched = {}
+    for name, idx in (watch or {}).items():
+        if name in ("coverage_A2", "total_buried_A2", "specificity",
+                    "off_footprint_buried_A2", "hard_clashes"):
+            raise FootprintError(
+                f"watch name {name!r} would overwrite a measured field")
+        sel = np.array(sorted(set(idx)), dtype=int)
+        watched[name] = round(float(buried[sel].sum()) if sel.size else 0.0, 1)
     return {
+        **watched,
         "coverage_A2": round(fp_buried, 1),
         "coverage_fraction_of_footprint": round(fp_buried / float(free[fp].sum()), 4),
         "total_buried_A2": round(total_buried, 1),

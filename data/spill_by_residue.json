@@ -1,0 +1,7202 @@
+{
+ "designs_analysed": 250,
+ "off_footprint_A2_total": 18079.2,
+ "off_footprint_residues_touched": 35,
+ "spill_ranked": [
+  {
+   "residue": "C/4/ALA",
+   "mean_A2_per_design": 12.88,
+   "share_of_all_spill": 0.1781,
+   "designs_touching": 231,
+   "on_footprint": false
+  },
+  {
+   "residue": "C/14/GLY",
+   "mean_A2_per_design": 12.83,
+   "share_of_all_spill": 0.1774,
+   "designs_touching": 144,
+   "on_footprint": false
+  },
+  {
+   "residue": "C/9/CYS",
+   "mean_A2_per_design": 10.04,
+   "share_of_all_spill": 0.1388,
+   "designs_touching": 220,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/74/GLU",
+   "mean_A2_per_design": 6.34,
+   "share_of_all_spill": 0.0876,
+   "designs_touching": 198,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/65/LYS",
+   "mean_A2_per_design": 4.2,
+   "share_of_all_spill": 0.0581,
+   "designs_touching": 114,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/63/SER",
+   "mean_A2_per_design": 4.1,
+   "share_of_all_spill": 0.0567,
+   "designs_touching": 78,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/67/LYS",
+   "mean_A2_per_design": 3.84,
+   "share_of_all_spill": 0.0531,
+   "designs_touching": 57,
+   "on_footprint": false
+  },
+  {
+   "residue": "C/3/GLU",
+   "mean_A2_per_design": 3.74,
+   "share_of_all_spill": 0.0518,
+   "designs_touching": 207,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/60/LEU",
+   "mean_A2_per_design": 2.24,
+   "share_of_all_spill": 0.0309,
+   "designs_touching": 67,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/39/LYS",
+   "mean_A2_per_design": 1.68,
+   "share_of_all_spill": 0.0233,
+   "designs_touching": 54,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/61/TRP",
+   "mean_A2_per_design": 1.57,
+   "share_of_all_spill": 0.0217,
+   "designs_touching": 146,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/84/GLN",
+   "mean_A2_per_design": 1.55,
+   "share_of_all_spill": 0.0214,
+   "designs_touching": 26,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/78/VAL",
+   "mean_A2_per_design": 1.32,
+   "share_of_all_spill": 0.0182,
+   "designs_touching": 167,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/53/ARG",
+   "mean_A2_per_design": 1.17,
+   "share_of_all_spill": 0.0162,
+   "designs_touching": 31,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/71/ASN",
+   "mean_A2_per_design": 0.91,
+   "share_of_all_spill": 0.0126,
+   "designs_touching": 20,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/80/ARG",
+   "mean_A2_per_design": 0.67,
+   "share_of_all_spill": 0.0093,
+   "designs_touching": 18,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/75/LYS",
+   "mean_A2_per_design": 0.62,
+   "share_of_all_spill": 0.0086,
+   "designs_touching": 13,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/71/THR",
+   "mean_A2_per_design": 0.57,
+   "share_of_all_spill": 0.0078,
+   "designs_touching": 51,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/72/ILE",
+   "mean_A2_per_design": 0.42,
+   "share_of_all_spill": 0.0059,
+   "designs_touching": 21,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/37/GLU",
+   "mean_A2_per_design": 0.3,
+   "share_of_all_spill": 0.0041,
+   "designs_touching": 4,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/85/LEU",
+   "mean_A2_per_design": 0.26,
+   "share_of_all_spill": 0.0037,
+   "designs_touching": 21,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/72/ARG",
+   "mean_A2_per_design": 0.2,
+   "share_of_all_spill": 0.0027,
+   "designs_touching": 5,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/56/PRO",
+   "mean_A2_per_design": 0.14,
+   "share_of_all_spill": 0.0019,
+   "designs_touching": 11,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/54/PHE",
+   "mean_A2_per_design": 0.13,
+   "share_of_all_spill": 0.0018,
+   "designs_touching": 19,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/63/ILE",
+   "mean_A2_per_design": 0.12,
+   "share_of_all_spill": 0.0017,
+   "designs_touching": 5,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/13/TYR",
+   "mean_A2_per_design": 0.12,
+   "share_of_all_spill": 0.0016,
+   "designs_touching": 4,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/36/LEU",
+   "mean_A2_per_design": 0.1,
+   "share_of_all_spill": 0.0014,
+   "designs_touching": 3,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/88/ARG",
+   "mean_A2_per_design": 0.06,
+   "share_of_all_spill": 0.0009,
+   "designs_touching": 4,
+   "on_footprint": false
+  },
+  {
+   "residue": "A/18/PRO",
+   "mean_A2_per_design": 0.06,
+   "share_of_all_spill": 0.0008,
+   "designs_touching": 2,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/59/GLU",
+   "mean_A2_per_design": 0.06,
+   "share_of_all_spill": 0.0008,
+   "designs_touching": 1,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/62/ASN",
+   "mean_A2_per_design": 0.03,
+   "share_of_all_spill": 0.0004,
+   "designs_touching": 1,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/68/LEU",
+   "mean_A2_per_design": 0.02,
+   "share_of_all_spill": 0.0003,
+   "designs_touching": 1,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/47/TYR",
+   "mean_A2_per_design": 0.02,
+   "share_of_all_spill": 0.0002,
+   "designs_touching": 5,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/75/LEU",
+   "mean_A2_per_design": 0.01,
+   "share_of_all_spill": 0.0001,
+   "designs_touching": 2,
+   "on_footprint": false
+  },
+  {
+   "residue": "B/21/THR",
+   "mean_A2_per_design": 0.0,
+   "share_of_all_spill": 0.0,
+   "designs_touching": 1,
+   "on_footprint": false
+  }
+ ],
+ "cumulative_share_top": {
+  "1": 0.1781,
+  "3": 0.4943,
+  "5": 0.64,
+  "10": 0.8559,
+  "20": 0.9818,
+  "30": 0.999
+ },
+ "sources": [
+  {
+   "campaign": "dq8-binder-fold",
+   "designs": 100
+  },
+  {
+   "campaign": "dq8-binder-complex",
+   "designs": 150
+  }
+ ],
+ "per_campaign": [
+  {
+   "campaign": "dq8-binder-fold",
+   "designs": [
+    {
+     "design": "designs_dq8-binder-fold_0_model_0.cif.gz",
+     "off_footprint_A2": 29.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.943,
+     "top5": [
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "C/14/GLY",
+       5.2
+      ],
+      [
+       "B/74/GLU",
+       4.0
+      ],
+      [
+       "C/9/CYS",
+       3.8
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_0_model_1.cif.gz",
+     "off_footprint_A2": 55.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.868,
+     "top5": [
+      [
+       "B/65/LYS",
+       20.6
+      ],
+      [
+       "C/9/CYS",
+       10.3
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/4/ALA",
+       4.7
+      ],
+      [
+       "B/63/SER",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_0_model_2.cif.gz",
+     "off_footprint_A2": 99.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.962,
+     "top5": [
+      [
+       "B/63/SER",
+       39.5
+      ],
+      [
+       "B/65/LYS",
+       27.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ],
+      [
+       "C/9/CYS",
+       4.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_0_model_3.cif.gz",
+     "off_footprint_A2": 52.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.946,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/39/LYS",
+       13.7
+      ],
+      [
+       "A/67/LYS",
+       8.0
+      ],
+      [
+       "A/60/LEU",
+       5.8
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_0_model_4.cif.gz",
+     "off_footprint_A2": 75.9,
+     "off_footprint_residues": 7,
+     "top5_share": 0.895,
+     "top5": [
+      [
+       "B/65/LYS",
+       19.7
+      ],
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "C/4/ALA",
+       12.7
+      ],
+      [
+       "B/84/GLN",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       6.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_10_model_0.cif.gz",
+     "off_footprint_A2": 44.3,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "C/9/CYS",
+       13.4
+      ],
+      [
+       "B/74/GLU",
+       7.9
+      ],
+      [
+       "B/65/LYS",
+       5.2
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_10_model_1.cif.gz",
+     "off_footprint_A2": 89.8,
+     "off_footprint_residues": 11,
+     "top5_share": 0.775,
+     "top5": [
+      [
+       "B/65/LYS",
+       19.4
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "A/39/LYS",
+       7.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_10_model_2.cif.gz",
+     "off_footprint_A2": 127.8,
+     "off_footprint_residues": 14,
+     "top5_share": 0.692,
+     "top5": [
+      [
+       "B/63/SER",
+       23.9
+      ],
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "B/65/LYS",
+       16.7
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_10_model_3.cif.gz",
+     "off_footprint_A2": 44.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.968,
+     "top5": [
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_10_model_4.cif.gz",
+     "off_footprint_A2": 89.6,
+     "off_footprint_residues": 7,
+     "top5_share": 0.958,
+     "top5": [
+      [
+       "C/14/GLY",
+       55.9
+      ],
+      [
+       "B/74/GLU",
+       9.3
+      ],
+      [
+       "C/4/ALA",
+       9.0
+      ],
+      [
+       "C/9/CYS",
+       8.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_11_model_0.cif.gz",
+     "off_footprint_A2": 50.7,
+     "off_footprint_residues": 8,
+     "top5_share": 0.896,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/14/GLY",
+       9.7
+      ],
+      [
+       "B/74/GLU",
+       9.7
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ],
+      [
+       "B/85/LEU",
+       2.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_11_model_1.cif.gz",
+     "off_footprint_A2": 116.2,
+     "off_footprint_residues": 9,
+     "top5_share": 0.935,
+     "top5": [
+      [
+       "B/63/SER",
+       45.0
+      ],
+      [
+       "C/14/GLY",
+       26.2
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/84/GLN",
+       14.6
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_11_model_2.cif.gz",
+     "off_footprint_A2": 70.3,
+     "off_footprint_residues": 8,
+     "top5_share": 0.96,
+     "top5": [
+      [
+       "C/14/GLY",
+       41.1
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       5.3
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ],
+      [
+       "B/74/GLU",
+       2.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_11_model_3.cif.gz",
+     "off_footprint_A2": 64.9,
+     "off_footprint_residues": 9,
+     "top5_share": 0.87,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.4
+      ],
+      [
+       "B/74/GLU",
+       12.6
+      ],
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "B/65/LYS",
+       9.9
+      ],
+      [
+       "A/67/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_11_model_4.cif.gz",
+     "off_footprint_A2": 77.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.947,
+     "top5": [
+      [
+       "A/67/LYS",
+       34.0
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       10.3
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ],
+      [
+       "B/74/GLU",
+       5.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_12_model_0.cif.gz",
+     "off_footprint_A2": 86.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.891,
+     "top5": [
+      [
+       "C/14/GLY",
+       23.2
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_12_model_1.cif.gz",
+     "off_footprint_A2": 50.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.991,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "C/14/GLY",
+       13.8
+      ],
+      [
+       "C/9/CYS",
+       13.4
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ],
+      [
+       "B/71/THR",
+       0.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_12_model_2.cif.gz",
+     "off_footprint_A2": 32.4,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       3.3
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ],
+      [
+       "C/9/CYS",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_12_model_3.cif.gz",
+     "off_footprint_A2": 92.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.965,
+     "top5": [
+      [
+       "B/65/LYS",
+       31.5
+      ],
+      [
+       "A/39/LYS",
+       27.5
+      ],
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_12_model_4.cif.gz",
+     "off_footprint_A2": 83.4,
+     "off_footprint_residues": 8,
+     "top5_share": 0.893,
+     "top5": [
+      [
+       "C/14/GLY",
+       27.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/63/SER",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       8.3
+      ],
+      [
+       "B/74/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_13_model_0.cif.gz",
+     "off_footprint_A2": 78.1,
+     "off_footprint_residues": 10,
+     "top5_share": 0.881,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "C/14/GLY",
+       12.7
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_13_model_1.cif.gz",
+     "off_footprint_A2": 24.8,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "C/14/GLY",
+       2.3
+      ],
+      [
+       "B/78/VAL",
+       0.9
+      ],
+      [
+       "C/9/CYS",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_13_model_2.cif.gz",
+     "off_footprint_A2": 68.2,
+     "off_footprint_residues": 8,
+     "top5_share": 0.92,
+     "top5": [
+      [
+       "C/14/GLY",
+       18.9
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "A/60/LEU",
+       8.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_13_model_3.cif.gz",
+     "off_footprint_A2": 130.3,
+     "off_footprint_residues": 11,
+     "top5_share": 0.861,
+     "top5": [
+      [
+       "C/14/GLY",
+       42.3
+      ],
+      [
+       "A/67/LYS",
+       27.4
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/80/ARG",
+       10.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_13_model_4.cif.gz",
+     "off_footprint_A2": 36.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.961,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/14/GLY",
+       6.1
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "C/9/CYS",
+       4.8
+      ],
+      [
+       "B/78/VAL",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_14_model_0.cif.gz",
+     "off_footprint_A2": 85.6,
+     "off_footprint_residues": 12,
+     "top5_share": 0.77,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ],
+      [
+       "A/60/LEU",
+       9.5
+      ],
+      [
+       "A/53/ARG",
+       8.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_14_model_1.cif.gz",
+     "off_footprint_A2": 36.6,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       23.7
+      ],
+      [
+       "C/4/ALA",
+       8.5
+      ],
+      [
+       "B/74/GLU",
+       3.5
+      ],
+      [
+       "B/78/VAL",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_14_model_2.cif.gz",
+     "off_footprint_A2": 65.0,
+     "off_footprint_residues": 11,
+     "top5_share": 0.82,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "B/80/ARG",
+       10.7
+      ],
+      [
+       "C/4/ALA",
+       6.6
+      ],
+      [
+       "C/14/GLY",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_14_model_3.cif.gz",
+     "off_footprint_A2": 113.8,
+     "off_footprint_residues": 10,
+     "top5_share": 0.819,
+     "top5": [
+      [
+       "A/67/LYS",
+       24.1
+      ],
+      [
+       "A/60/LEU",
+       22.6
+      ],
+      [
+       "B/63/SER",
+       19.4
+      ],
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "A/39/LYS",
+       10.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_14_model_4.cif.gz",
+     "off_footprint_A2": 37.7,
+     "off_footprint_residues": 6,
+     "top5_share": 0.987,
+     "top5": [
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "C/14/GLY",
+       8.9
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_15_model_0.cif.gz",
+     "off_footprint_A2": 88.9,
+     "off_footprint_residues": 11,
+     "top5_share": 0.802,
+     "top5": [
+      [
+       "B/84/GLN",
+       28.7
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/80/ARG",
+       10.2
+      ],
+      [
+       "B/65/LYS",
+       8.3
+      ],
+      [
+       "B/74/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_15_model_1.cif.gz",
+     "off_footprint_A2": 36.8,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_15_model_2.cif.gz",
+     "off_footprint_A2": 60.9,
+     "off_footprint_residues": 9,
+     "top5_share": 0.809,
+     "top5": [
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "C/4/ALA",
+       10.4
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "A/60/LEU",
+       7.7
+      ],
+      [
+       "B/80/ARG",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_15_model_3.cif.gz",
+     "off_footprint_A2": 57.1,
+     "off_footprint_residues": 9,
+     "top5_share": 0.937,
+     "top5": [
+      [
+       "C/14/GLY",
+       17.7
+      ],
+      [
+       "B/84/GLN",
+       14.5
+      ],
+      [
+       "C/9/CYS",
+       9.3
+      ],
+      [
+       "B/88/ARG",
+       6.8
+      ],
+      [
+       "A/67/LYS",
+       5.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_15_model_4.cif.gz",
+     "off_footprint_A2": 21.7,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "C/3/GLU",
+       3.8
+      ],
+      [
+       "B/65/LYS",
+       2.4
+      ],
+      [
+       "A/67/LYS",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_16_model_0.cif.gz",
+     "off_footprint_A2": 155.7,
+     "off_footprint_residues": 11,
+     "top5_share": 0.855,
+     "top5": [
+      [
+       "B/65/LYS",
+       47.9
+      ],
+      [
+       "B/63/SER",
+       38.0
+      ],
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       12.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_16_model_1.cif.gz",
+     "off_footprint_A2": 57.0,
+     "off_footprint_residues": 10,
+     "top5_share": 0.87,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/14/GLY",
+       13.8
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "A/53/ARG",
+       2.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_16_model_2.cif.gz",
+     "off_footprint_A2": 92.2,
+     "off_footprint_residues": 6,
+     "top5_share": 0.95,
+     "top5": [
+      [
+       "C/14/GLY",
+       34.3
+      ],
+      [
+       "B/65/LYS",
+       20.7
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       9.9
+      ],
+      [
+       "B/74/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_16_model_3.cif.gz",
+     "off_footprint_A2": 17.6,
+     "off_footprint_residues": 2,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_16_model_4.cif.gz",
+     "off_footprint_A2": 98.2,
+     "off_footprint_residues": 12,
+     "top5_share": 0.763,
+     "top5": [
+      [
+       "A/67/LYS",
+       21.7
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/71/ASN",
+       16.2
+      ],
+      [
+       "C/9/CYS",
+       13.8
+      ],
+      [
+       "B/63/SER",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_17_model_0.cif.gz",
+     "off_footprint_A2": 244.4,
+     "off_footprint_residues": 16,
+     "top5_share": 0.657,
+     "top5": [
+      [
+       "A/67/LYS",
+       73.5
+      ],
+      [
+       "C/14/GLY",
+       26.5
+      ],
+      [
+       "A/71/ASN",
+       26.3
+      ],
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "A/72/ILE",
+       16.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_17_model_1.cif.gz",
+     "off_footprint_A2": 94.3,
+     "off_footprint_residues": 8,
+     "top5_share": 0.855,
+     "top5": [
+      [
+       "B/65/LYS",
+       24.3
+      ],
+      [
+       "A/39/LYS",
+       17.1
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "A/60/LEU",
+       8.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_17_model_2.cif.gz",
+     "off_footprint_A2": 142.4,
+     "off_footprint_residues": 9,
+     "top5_share": 0.904,
+     "top5": [
+      [
+       "B/84/GLN",
+       49.5
+      ],
+      [
+       "C/14/GLY",
+       33.4
+      ],
+      [
+       "B/80/ARG",
+       19.5
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       9.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_17_model_3.cif.gz",
+     "off_footprint_A2": 31.6,
+     "off_footprint_residues": 6,
+     "top5_share": 0.97,
+     "top5": [
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ],
+      [
+       "C/14/GLY",
+       5.4
+      ],
+      [
+       "B/84/GLN",
+       3.3
+      ],
+      [
+       "C/9/CYS",
+       2.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_17_model_4.cif.gz",
+     "off_footprint_A2": 47.3,
+     "off_footprint_residues": 9,
+     "top5_share": 0.909,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       11.8
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "A/53/ARG",
+       4.6
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_18_model_0.cif.gz",
+     "off_footprint_A2": 38.8,
+     "off_footprint_residues": 7,
+     "top5_share": 0.951,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "A/53/ARG",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "B/65/LYS",
+       4.6
+      ],
+      [
+       "B/61/TRP",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_18_model_1.cif.gz",
+     "off_footprint_A2": 29.2,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "C/9/CYS",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ],
+      [
+       "B/65/LYS",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_18_model_2.cif.gz",
+     "off_footprint_A2": 65.7,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "B/63/SER",
+       36.1
+      ],
+      [
+       "B/65/LYS",
+       14.5
+      ],
+      [
+       "B/74/GLU",
+       8.0
+      ],
+      [
+       "C/4/ALA",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_18_model_3.cif.gz",
+     "off_footprint_A2": 42.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.98,
+     "top5": [
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "B/65/LYS",
+       12.3
+      ],
+      [
+       "C/14/GLY",
+       7.3
+      ],
+      [
+       "B/74/GLU",
+       5.8
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_18_model_4.cif.gz",
+     "off_footprint_A2": 100.8,
+     "off_footprint_residues": 9,
+     "top5_share": 0.829,
+     "top5": [
+      [
+       "A/67/LYS",
+       35.4
+      ],
+      [
+       "A/60/LEU",
+       14.5
+      ],
+      [
+       "C/9/CYS",
+       13.8
+      ],
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "A/39/LYS",
+       9.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_19_model_0.cif.gz",
+     "off_footprint_A2": 45.8,
+     "off_footprint_residues": 7,
+     "top5_share": 0.934,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "B/65/LYS",
+       11.6
+      ],
+      [
+       "A/39/LYS",
+       7.7
+      ],
+      [
+       "A/60/LEU",
+       2.6
+      ],
+      [
+       "B/71/THR",
+       2.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_19_model_1.cif.gz",
+     "off_footprint_A2": 91.5,
+     "off_footprint_residues": 7,
+     "top5_share": 0.959,
+     "top5": [
+      [
+       "C/14/GLY",
+       41.2
+      ],
+      [
+       "A/67/LYS",
+       16.5
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       6.8
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_19_model_2.cif.gz",
+     "off_footprint_A2": 46.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       18.1
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "C/9/CYS",
+       3.8
+      ],
+      [
+       "B/65/LYS",
+       2.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_19_model_3.cif.gz",
+     "off_footprint_A2": 66.6,
+     "off_footprint_residues": 7,
+     "top5_share": 0.979,
+     "top5": [
+      [
+       "C/14/GLY",
+       27.5
+      ],
+      [
+       "C/4/ALA",
+       14.2
+      ],
+      [
+       "B/74/GLU",
+       9.7
+      ],
+      [
+       "C/9/CYS",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_19_model_4.cif.gz",
+     "off_footprint_A2": 90.9,
+     "off_footprint_residues": 8,
+     "top5_share": 0.914,
+     "top5": [
+      [
+       "C/14/GLY",
+       40.9
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "B/63/SER",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_1_model_0.cif.gz",
+     "off_footprint_A2": 85.3,
+     "off_footprint_residues": 10,
+     "top5_share": 0.903,
+     "top5": [
+      [
+       "B/63/SER",
+       34.0
+      ],
+      [
+       "C/9/CYS",
+       16.3
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "B/65/LYS",
+       10.2
+      ],
+      [
+       "C/3/GLU",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_1_model_1.cif.gz",
+     "off_footprint_A2": 123.1,
+     "off_footprint_residues": 13,
+     "top5_share": 0.741,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.1
+      ],
+      [
+       "B/84/GLN",
+       19.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/67/LYS",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_1_model_2.cif.gz",
+     "off_footprint_A2": 227.0,
+     "off_footprint_residues": 13,
+     "top5_share": 0.753,
+     "top5": [
+      [
+       "C/14/GLY",
+       72.8
+      ],
+      [
+       "A/67/LYS",
+       38.2
+      ],
+      [
+       "A/75/LYS",
+       28.2
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       15.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_1_model_3.cif.gz",
+     "off_footprint_A2": 173.0,
+     "off_footprint_residues": 8,
+     "top5_share": 0.893,
+     "top5": [
+      [
+       "C/14/GLY",
+       61.5
+      ],
+      [
+       "A/67/LYS",
+       38.1
+      ],
+      [
+       "A/71/ASN",
+       22.8
+      ],
+      [
+       "A/75/LYS",
+       18.1
+      ],
+      [
+       "A/72/ILE",
+       14.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_1_model_4.cif.gz",
+     "off_footprint_A2": 43.5,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "B/63/SER",
+       19.6
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/78/VAL",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_2_model_0.cif.gz",
+     "off_footprint_A2": 45.9,
+     "off_footprint_residues": 6,
+     "top5_share": 0.982,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "B/74/GLU",
+       6.2
+      ],
+      [
+       "C/3/GLU",
+       2.9
+      ],
+      [
+       "C/14/GLY",
+       2.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_2_model_1.cif.gz",
+     "off_footprint_A2": 60.8,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       31.7
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "C/4/ALA",
+       10.4
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_2_model_2.cif.gz",
+     "off_footprint_A2": 64.4,
+     "off_footprint_residues": 9,
+     "top5_share": 0.887,
+     "top5": [
+      [
+       "C/14/GLY",
+       16.2
+      ],
+      [
+       "A/39/LYS",
+       12.4
+      ],
+      [
+       "C/4/ALA",
+       10.4
+      ],
+      [
+       "A/67/LYS",
+       10.4
+      ],
+      [
+       "C/9/CYS",
+       7.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_2_model_3.cif.gz",
+     "off_footprint_A2": 41.5,
+     "off_footprint_residues": 7,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/14/GLY",
+       12.3
+      ],
+      [
+       "C/4/ALA",
+       7.5
+      ],
+      [
+       "B/74/GLU",
+       7.5
+      ],
+      [
+       "A/67/LYS",
+       7.1
+      ],
+      [
+       "C/9/CYS",
+       4.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_2_model_4.cif.gz",
+     "off_footprint_A2": 52.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.925,
+     "top5": [
+      [
+       "B/63/SER",
+       12.1
+      ],
+      [
+       "C/14/GLY",
+       11.7
+      ],
+      [
+       "C/4/ALA",
+       9.0
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/9/CYS",
+       7.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_3_model_0.cif.gz",
+     "off_footprint_A2": 41.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.932,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       6.4
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/65/LYS",
+       5.2
+      ],
+      [
+       "B/63/SER",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_3_model_1.cif.gz",
+     "off_footprint_A2": 43.6,
+     "off_footprint_residues": 7,
+     "top5_share": 0.895,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       7.8
+      ],
+      [
+       "C/3/GLU",
+       6.3
+      ],
+      [
+       "A/39/LYS",
+       4.7
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_3_model_2.cif.gz",
+     "off_footprint_A2": 48.5,
+     "off_footprint_residues": 9,
+     "top5_share": 0.817,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/14/GLY",
+       10.4
+      ],
+      [
+       "C/9/CYS",
+       4.8
+      ],
+      [
+       "A/53/ARG",
+       4.7
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_3_model_3.cif.gz",
+     "off_footprint_A2": 56.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.924,
+     "top5": [
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "C/14/GLY",
+       10.6
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_3_model_4.cif.gz",
+     "off_footprint_A2": 132.6,
+     "off_footprint_residues": 10,
+     "top5_share": 0.86,
+     "top5": [
+      [
+       "A/39/LYS",
+       31.8
+      ],
+      [
+       "A/60/LEU",
+       29.0
+      ],
+      [
+       "A/67/LYS",
+       18.9
+      ],
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_4_model_0.cif.gz",
+     "off_footprint_A2": 124.8,
+     "off_footprint_residues": 9,
+     "top5_share": 0.903,
+     "top5": [
+      [
+       "C/14/GLY",
+       59.1
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_4_model_1.cif.gz",
+     "off_footprint_A2": 58.3,
+     "off_footprint_residues": 8,
+     "top5_share": 0.879,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/14/GLY",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_4_model_2.cif.gz",
+     "off_footprint_A2": 60.9,
+     "off_footprint_residues": 7,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/14/GLY",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       9.8
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_4_model_3.cif.gz",
+     "off_footprint_A2": 61.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.848,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/63/SER",
+       12.6
+      ],
+      [
+       "C/9/CYS",
+       9.8
+      ],
+      [
+       "B/65/LYS",
+       8.7
+      ],
+      [
+       "B/74/GLU",
+       5.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_4_model_4.cif.gz",
+     "off_footprint_A2": 69.6,
+     "off_footprint_residues": 7,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "B/65/LYS",
+       35.0
+      ],
+      [
+       "C/4/ALA",
+       11.3
+      ],
+      [
+       "A/67/LYS",
+       9.9
+      ],
+      [
+       "A/60/LEU",
+       5.3
+      ],
+      [
+       "B/63/SER",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_5_model_0.cif.gz",
+     "off_footprint_A2": 48.8,
+     "off_footprint_residues": 7,
+     "top5_share": 0.904,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       11.8
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       4.8
+      ],
+      [
+       "B/71/THR",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_5_model_1.cif.gz",
+     "off_footprint_A2": 126.0,
+     "off_footprint_residues": 13,
+     "top5_share": 0.765,
+     "top5": [
+      [
+       "A/53/ARG",
+       29.3
+      ],
+      [
+       "C/14/GLY",
+       24.1
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_5_model_2.cif.gz",
+     "off_footprint_A2": 36.9,
+     "off_footprint_residues": 6,
+     "top5_share": 0.977,
+     "top5": [
+      [
+       "B/65/LYS",
+       13.1
+      ],
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       5.3
+      ],
+      [
+       "C/14/GLY",
+       4.4
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_5_model_3.cif.gz",
+     "off_footprint_A2": 77.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.844,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/14/GLY",
+       15.5
+      ],
+      [
+       "B/63/SER",
+       13.4
+      ],
+      [
+       "B/80/ARG",
+       11.1
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_5_model_4.cif.gz",
+     "off_footprint_A2": 71.7,
+     "off_footprint_residues": 9,
+     "top5_share": 0.839,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "A/39/LYS",
+       7.7
+      ],
+      [
+       "A/60/LEU",
+       4.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_6_model_0.cif.gz",
+     "off_footprint_A2": 21.5,
+     "off_footprint_residues": 3,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/61/TRP",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_6_model_1.cif.gz",
+     "off_footprint_A2": 66.2,
+     "off_footprint_residues": 6,
+     "top5_share": 0.964,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.0
+      ],
+      [
+       "C/4/ALA",
+       11.8
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_6_model_2.cif.gz",
+     "off_footprint_A2": 107.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.958,
+     "top5": [
+      [
+       "B/65/LYS",
+       37.8
+      ],
+      [
+       "C/14/GLY",
+       36.3
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       8.8
+      ],
+      [
+       "B/74/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_6_model_3.cif.gz",
+     "off_footprint_A2": 48.0,
+     "off_footprint_residues": 6,
+     "top5_share": 0.961,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "C/9/CYS",
+       10.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_6_model_4.cif.gz",
+     "off_footprint_A2": 105.6,
+     "off_footprint_residues": 9,
+     "top5_share": 0.882,
+     "top5": [
+      [
+       "B/65/LYS",
+       36.7
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_7_model_0.cif.gz",
+     "off_footprint_A2": 38.7,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/9/CYS",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_7_model_1.cif.gz",
+     "off_footprint_A2": 15.8,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       10.1
+      ],
+      [
+       "B/63/SER",
+       2.9
+      ],
+      [
+       "C/4/ALA",
+       1.9
+      ],
+      [
+       "B/78/VAL",
+       0.5
+      ],
+      [
+       "C/9/CYS",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_7_model_2.cif.gz",
+     "off_footprint_A2": 41.4,
+     "off_footprint_residues": 7,
+     "top5_share": 0.943,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "B/74/GLU",
+       11.9
+      ],
+      [
+       "B/63/SER",
+       4.2
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ],
+      [
+       "C/4/ALA",
+       2.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_7_model_3.cif.gz",
+     "off_footprint_A2": 129.2,
+     "off_footprint_residues": 11,
+     "top5_share": 0.863,
+     "top5": [
+      [
+       "A/67/LYS",
+       50.3
+      ],
+      [
+       "A/37/GLU",
+       16.7
+      ],
+      [
+       "C/14/GLY",
+       15.5
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "A/60/LEU",
+       13.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_7_model_4.cif.gz",
+     "off_footprint_A2": 51.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.927,
+     "top5": [
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       6.3
+      ],
+      [
+       "B/65/LYS",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_8_model_0.cif.gz",
+     "off_footprint_A2": 77.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.931,
+     "top5": [
+      [
+       "C/14/GLY",
+       36.6
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       9.3
+      ],
+      [
+       "B/74/GLU",
+       8.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_8_model_1.cif.gz",
+     "off_footprint_A2": 109.6,
+     "off_footprint_residues": 10,
+     "top5_share": 0.768,
+     "top5": [
+      [
+       "B/65/LYS",
+       22.3
+      ],
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "C/14/GLY",
+       17.6
+      ],
+      [
+       "B/63/SER",
+       14.6
+      ],
+      [
+       "C/4/ALA",
+       11.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_8_model_2.cif.gz",
+     "off_footprint_A2": 103.3,
+     "off_footprint_residues": 9,
+     "top5_share": 0.882,
+     "top5": [
+      [
+       "B/63/SER",
+       47.6
+      ],
+      [
+       "C/9/CYS",
+       13.8
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "B/65/LYS",
+       11.0
+      ],
+      [
+       "C/14/GLY",
+       5.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_8_model_3.cif.gz",
+     "off_footprint_A2": 69.7,
+     "off_footprint_residues": 9,
+     "top5_share": 0.798,
+     "top5": [
+      [
+       "C/14/GLY",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "C/4/ALA",
+       9.9
+      ],
+      [
+       "B/63/SER",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_8_model_4.cif.gz",
+     "off_footprint_A2": 72.5,
+     "off_footprint_residues": 10,
+     "top5_share": 0.865,
+     "top5": [
+      [
+       "C/14/GLY",
+       17.4
+      ],
+      [
+       "A/60/LEU",
+       16.0
+      ],
+      [
+       "C/4/ALA",
+       11.8
+      ],
+      [
+       "C/9/CYS",
+       8.8
+      ],
+      [
+       "B/65/LYS",
+       8.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_9_model_0.cif.gz",
+     "off_footprint_A2": 69.1,
+     "off_footprint_residues": 6,
+     "top5_share": 0.993,
+     "top5": [
+      [
+       "B/80/ARG",
+       28.3
+      ],
+      [
+       "B/84/GLN",
+       18.6
+      ],
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "B/65/LYS",
+       6.5
+      ],
+      [
+       "B/74/GLU",
+       3.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_9_model_1.cif.gz",
+     "off_footprint_A2": 46.3,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "A/67/LYS",
+       6.1
+      ],
+      [
+       "B/63/SER",
+       5.4
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_9_model_2.cif.gz",
+     "off_footprint_A2": 36.4,
+     "off_footprint_residues": 7,
+     "top5_share": 0.947,
+     "top5": [
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "B/63/SER",
+       7.1
+      ],
+      [
+       "A/39/LYS",
+       6.8
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/61/TRP",
+       2.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_9_model_3.cif.gz",
+     "off_footprint_A2": 78.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.886,
+     "top5": [
+      [
+       "B/63/SER",
+       20.3
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "B/74/GLU",
+       11.4
+      ],
+      [
+       "C/3/GLU",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-fold_9_model_4.cif.gz",
+     "off_footprint_A2": 134.3,
+     "off_footprint_residues": 11,
+     "top5_share": 0.819,
+     "top5": [
+      [
+       "A/53/ARG",
+       50.0
+      ],
+      [
+       "B/63/SER",
+       20.5
+      ],
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "C/4/ALA",
+       12.7
+      ],
+      [
+       "A/56/PRO",
+       9.9
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "dq8-binder-complex",
+   "designs": [
+    {
+     "design": "designs_dq8-binder-complex_0_model_0.cif.gz",
+     "off_footprint_A2": 55.0,
+     "off_footprint_residues": 6,
+     "top5_share": 0.966,
+     "top5": [
+      [
+       "C/14/GLY",
+       27.6
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "B/74/GLU",
+       5.9
+      ],
+      [
+       "C/9/CYS",
+       3.9
+      ],
+      [
+       "C/3/GLU",
+       2.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_0_model_1.cif.gz",
+     "off_footprint_A2": 48.4,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       34.0
+      ],
+      [
+       "B/65/LYS",
+       8.4
+      ],
+      [
+       "C/4/ALA",
+       3.3
+      ],
+      [
+       "B/74/GLU",
+       1.9
+      ],
+      [
+       "A/39/LYS",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_0_model_2.cif.gz",
+     "off_footprint_A2": 141.3,
+     "off_footprint_residues": 10,
+     "top5_share": 0.849,
+     "top5": [
+      [
+       "B/63/SER",
+       48.7
+      ],
+      [
+       "C/14/GLY",
+       27.5
+      ],
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "B/65/LYS",
+       14.7
+      ],
+      [
+       "C/4/ALA",
+       12.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_0_model_3.cif.gz",
+     "off_footprint_A2": 17.6,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "B/74/GLU",
+       8.0
+      ],
+      [
+       "C/4/ALA",
+       3.8
+      ],
+      [
+       "C/14/GLY",
+       2.5
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ],
+      [
+       "C/9/CYS",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_0_model_4.cif.gz",
+     "off_footprint_A2": 35.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.975,
+     "top5": [
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       1.4
+      ],
+      [
+       "B/61/TRP",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_10_model_0.cif.gz",
+     "off_footprint_A2": 79.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.861,
+     "top5": [
+      [
+       "C/14/GLY",
+       30.6
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/63/SER",
+       9.2
+      ],
+      [
+       "B/84/GLN",
+       7.5
+      ],
+      [
+       "B/65/LYS",
+       5.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_10_model_1.cif.gz",
+     "off_footprint_A2": 77.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.92,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.8
+      ],
+      [
+       "C/9/CYS",
+       16.3
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "C/4/ALA",
+       9.4
+      ],
+      [
+       "A/53/ARG",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_10_model_2.cif.gz",
+     "off_footprint_A2": 66.7,
+     "off_footprint_residues": 6,
+     "top5_share": 0.994,
+     "top5": [
+      [
+       "C/14/GLY",
+       46.7
+      ],
+      [
+       "C/9/CYS",
+       8.4
+      ],
+      [
+       "C/4/ALA",
+       7.5
+      ],
+      [
+       "B/65/LYS",
+       2.4
+      ],
+      [
+       "A/60/LEU",
+       1.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_10_model_3.cif.gz",
+     "off_footprint_A2": 39.7,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/14/GLY",
+       10.8
+      ],
+      [
+       "C/9/CYS",
+       9.8
+      ],
+      [
+       "C/3/GLU",
+       2.1
+      ],
+      [
+       "B/78/VAL",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_10_model_4.cif.gz",
+     "off_footprint_A2": 95.8,
+     "off_footprint_residues": 7,
+     "top5_share": 0.941,
+     "top5": [
+      [
+       "C/14/GLY",
+       56.7
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "C/9/CYS",
+       3.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_11_model_0.cif.gz",
+     "off_footprint_A2": 32.1,
+     "off_footprint_residues": 6,
+     "top5_share": 0.985,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       11.3
+      ],
+      [
+       "C/3/GLU",
+       2.5
+      ],
+      [
+       "B/78/VAL",
+       1.4
+      ],
+      [
+       "B/74/GLU",
+       0.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_11_model_1.cif.gz",
+     "off_footprint_A2": 28.5,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ],
+      [
+       "C/9/CYS",
+       4.5
+      ],
+      [
+       "B/63/SER",
+       2.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_11_model_2.cif.gz",
+     "off_footprint_A2": 104.8,
+     "off_footprint_residues": 10,
+     "top5_share": 0.848,
+     "top5": [
+      [
+       "C/14/GLY",
+       33.3
+      ],
+      [
+       "A/67/LYS",
+       23.1
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "A/71/ASN",
+       8.4
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_11_model_3.cif.gz",
+     "off_footprint_A2": 95.1,
+     "off_footprint_residues": 12,
+     "top5_share": 0.806,
+     "top5": [
+      [
+       "C/14/GLY",
+       24.1
+      ],
+      [
+       "A/60/LEU",
+       15.3
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       13.3
+      ],
+      [
+       "B/74/GLU",
+       9.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_11_model_4.cif.gz",
+     "off_footprint_A2": 49.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.982,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "C/4/ALA",
+       12.7
+      ],
+      [
+       "A/60/LEU",
+       3.0
+      ],
+      [
+       "B/71/THR",
+       2.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_12_model_0.cif.gz",
+     "off_footprint_A2": 91.1,
+     "off_footprint_residues": 7,
+     "top5_share": 0.902,
+     "top5": [
+      [
+       "C/14/GLY",
+       39.7
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "C/9/CYS",
+       8.9
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_12_model_1.cif.gz",
+     "off_footprint_A2": 57.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.946,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/65/LYS",
+       11.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_12_model_2.cif.gz",
+     "off_footprint_A2": 76.2,
+     "off_footprint_residues": 10,
+     "top5_share": 0.799,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "A/67/LYS",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       9.7
+      ],
+      [
+       "B/63/SER",
+       8.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_12_model_3.cif.gz",
+     "off_footprint_A2": 49.9,
+     "off_footprint_residues": 7,
+     "top5_share": 0.906,
+     "top5": [
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "B/63/SER",
+       13.8
+      ],
+      [
+       "C/4/ALA",
+       9.4
+      ],
+      [
+       "C/3/GLU",
+       3.3
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_12_model_4.cif.gz",
+     "off_footprint_A2": 165.8,
+     "off_footprint_residues": 11,
+     "top5_share": 0.871,
+     "top5": [
+      [
+       "C/14/GLY",
+       86.8
+      ],
+      [
+       "B/63/SER",
+       19.8
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "A/75/LYS",
+       12.8
+      ],
+      [
+       "C/9/CYS",
+       10.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_13_model_0.cif.gz",
+     "off_footprint_A2": 123.8,
+     "off_footprint_residues": 11,
+     "top5_share": 0.815,
+     "top5": [
+      [
+       "B/63/SER",
+       49.1
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/59/GLU",
+       14.0
+      ],
+      [
+       "C/4/ALA",
+       11.3
+      ],
+      [
+       "A/60/LEU",
+       10.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_13_model_1.cif.gz",
+     "off_footprint_A2": 118.0,
+     "off_footprint_residues": 9,
+     "top5_share": 0.885,
+     "top5": [
+      [
+       "C/14/GLY",
+       49.1
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "B/65/LYS",
+       8.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_13_model_2.cif.gz",
+     "off_footprint_A2": 52.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.932,
+     "top5": [
+      [
+       "C/14/GLY",
+       21.3
+      ],
+      [
+       "C/4/ALA",
+       9.9
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/9/CYS",
+       6.4
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_13_model_3.cif.gz",
+     "off_footprint_A2": 71.3,
+     "off_footprint_residues": 9,
+     "top5_share": 0.881,
+     "top5": [
+      [
+       "B/65/LYS",
+       27.4
+      ],
+      [
+       "C/9/CYS",
+       13.3
+      ],
+      [
+       "C/4/ALA",
+       9.9
+      ],
+      [
+       "A/39/LYS",
+       6.8
+      ],
+      [
+       "B/74/GLU",
+       5.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_13_model_4.cif.gz",
+     "off_footprint_A2": 36.0,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "A/39/LYS",
+       12.4
+      ],
+      [
+       "C/4/ALA",
+       9.4
+      ],
+      [
+       "C/9/CYS",
+       7.4
+      ],
+      [
+       "B/74/GLU",
+       3.6
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_14_model_0.cif.gz",
+     "off_footprint_A2": 89.8,
+     "off_footprint_residues": 9,
+     "top5_share": 0.827,
+     "top5": [
+      [
+       "B/84/GLN",
+       19.3
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/65/LYS",
+       13.4
+      ],
+      [
+       "B/74/GLU",
+       9.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_14_model_1.cif.gz",
+     "off_footprint_A2": 49.4,
+     "off_footprint_residues": 7,
+     "top5_share": 0.885,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "C/14/GLY",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_14_model_2.cif.gz",
+     "off_footprint_A2": 275.0,
+     "off_footprint_residues": 14,
+     "top5_share": 0.678,
+     "top5": [
+      [
+       "A/39/LYS",
+       66.2
+      ],
+      [
+       "A/60/LEU",
+       48.4
+      ],
+      [
+       "A/37/GLU",
+       32.8
+      ],
+      [
+       "A/67/LYS",
+       22.6
+      ],
+      [
+       "A/63/ILE",
+       16.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_14_model_3.cif.gz",
+     "off_footprint_A2": 95.4,
+     "off_footprint_residues": 12,
+     "top5_share": 0.764,
+     "top5": [
+      [
+       "C/14/GLY",
+       32.9
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "A/60/LEU",
+       8.0
+      ],
+      [
+       "A/72/ILE",
+       6.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_14_model_4.cif.gz",
+     "off_footprint_A2": 44.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "B/63/SER",
+       25.4
+      ],
+      [
+       "C/4/ALA",
+       5.7
+      ],
+      [
+       "B/74/GLU",
+       5.4
+      ],
+      [
+       "C/9/CYS",
+       4.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_15_model_0.cif.gz",
+     "off_footprint_A2": 64.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.913,
+     "top5": [
+      [
+       "C/14/GLY",
+       21.4
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ],
+      [
+       "C/9/CYS",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_15_model_1.cif.gz",
+     "off_footprint_A2": 103.5,
+     "off_footprint_residues": 9,
+     "top5_share": 0.957,
+     "top5": [
+      [
+       "C/14/GLY",
+       43.0
+      ],
+      [
+       "B/84/GLN",
+       30.9
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "B/74/GLU",
+       7.5
+      ],
+      [
+       "C/3/GLU",
+       2.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_15_model_2.cif.gz",
+     "off_footprint_A2": 61.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.832,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "A/67/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_15_model_3.cif.gz",
+     "off_footprint_A2": 41.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       11.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_15_model_4.cif.gz",
+     "off_footprint_A2": 68.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.95,
+     "top5": [
+      [
+       "B/65/LYS",
+       21.4
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       14.8
+      ],
+      [
+       "B/74/GLU",
+       7.2
+      ],
+      [
+       "A/60/LEU",
+       5.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_16_model_0.cif.gz",
+     "off_footprint_A2": 34.5,
+     "off_footprint_residues": 6,
+     "top5_share": 0.945,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       5.8
+      ],
+      [
+       "B/85/LEU",
+       4.7
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "B/84/GLN",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_16_model_1.cif.gz",
+     "off_footprint_A2": 59.9,
+     "off_footprint_residues": 6,
+     "top5_share": 0.949,
+     "top5": [
+      [
+       "C/14/GLY",
+       20.5
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ],
+      [
+       "A/67/LYS",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_16_model_2.cif.gz",
+     "off_footprint_A2": 70.3,
+     "off_footprint_residues": 7,
+     "top5_share": 0.92,
+     "top5": [
+      [
+       "B/84/GLN",
+       27.9
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       9.3
+      ],
+      [
+       "C/9/CYS",
+       5.9
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_16_model_3.cif.gz",
+     "off_footprint_A2": 44.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.916,
+     "top5": [
+      [
+       "C/9/CYS",
+       13.3
+      ],
+      [
+       "C/4/ALA",
+       8.5
+      ],
+      [
+       "B/74/GLU",
+       7.5
+      ],
+      [
+       "A/60/LEU",
+       6.3
+      ],
+      [
+       "A/67/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_16_model_4.cif.gz",
+     "off_footprint_A2": 37.4,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/65/LYS",
+       9.9
+      ],
+      [
+       "C/9/CYS",
+       8.8
+      ],
+      [
+       "B/78/VAL",
+       1.9
+      ],
+      [
+       "C/3/GLU",
+       1.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_17_model_0.cif.gz",
+     "off_footprint_A2": 59.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.869,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "B/74/GLU",
+       9.3
+      ],
+      [
+       "B/63/SER",
+       6.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_17_model_1.cif.gz",
+     "off_footprint_A2": 61.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.937,
+     "top5": [
+      [
+       "C/14/GLY",
+       32.9
+      ],
+      [
+       "C/4/ALA",
+       8.0
+      ],
+      [
+       "B/63/SER",
+       6.3
+      ],
+      [
+       "B/74/GLU",
+       6.2
+      ],
+      [
+       "C/3/GLU",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_17_model_2.cif.gz",
+     "off_footprint_A2": 107.5,
+     "off_footprint_residues": 9,
+     "top5_share": 0.919,
+     "top5": [
+      [
+       "C/14/GLY",
+       52.5
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "A/75/LYS",
+       9.8
+      ],
+      [
+       "C/9/CYS",
+       8.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_17_model_3.cif.gz",
+     "off_footprint_A2": 40.1,
+     "off_footprint_residues": 7,
+     "top5_share": 0.931,
+     "top5": [
+      [
+       "B/74/GLU",
+       11.5
+      ],
+      [
+       "C/4/ALA",
+       10.4
+      ],
+      [
+       "C/14/GLY",
+       8.2
+      ],
+      [
+       "C/3/GLU",
+       3.8
+      ],
+      [
+       "C/9/CYS",
+       3.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_17_model_4.cif.gz",
+     "off_footprint_A2": 65.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.844,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       11.9
+      ],
+      [
+       "B/63/SER",
+       10.9
+      ],
+      [
+       "C/14/GLY",
+       8.1
+      ],
+      [
+       "B/74/GLU",
+       7.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_18_model_0.cif.gz",
+     "off_footprint_A2": 94.9,
+     "off_footprint_residues": 7,
+     "top5_share": 0.971,
+     "top5": [
+      [
+       "C/14/GLY",
+       44.0
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_18_model_1.cif.gz",
+     "off_footprint_A2": 148.7,
+     "off_footprint_residues": 11,
+     "top5_share": 0.808,
+     "top5": [
+      [
+       "C/14/GLY",
+       44.2
+      ],
+      [
+       "A/75/LYS",
+       23.2
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "A/71/ASN",
+       17.9
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_18_model_2.cif.gz",
+     "off_footprint_A2": 19.5,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/9/CYS",
+       13.8
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ],
+      [
+       "C/4/ALA",
+       1.9
+      ],
+      [
+       "C/14/GLY",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_18_model_3.cif.gz",
+     "off_footprint_A2": 34.2,
+     "off_footprint_residues": 6,
+     "top5_share": 0.931,
+     "top5": [
+      [
+       "C/4/ALA",
+       9.9
+      ],
+      [
+       "C/14/GLY",
+       8.3
+      ],
+      [
+       "C/9/CYS",
+       5.5
+      ],
+      [
+       "B/63/SER",
+       4.2
+      ],
+      [
+       "B/74/GLU",
+       4.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_18_model_4.cif.gz",
+     "off_footprint_A2": 75.1,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       38.5
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_19_model_0.cif.gz",
+     "off_footprint_A2": 127.8,
+     "off_footprint_residues": 10,
+     "top5_share": 0.84,
+     "top5": [
+      [
+       "C/14/GLY",
+       38.0
+      ],
+      [
+       "A/71/ASN",
+       24.0
+      ],
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "A/75/LYS",
+       15.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_19_model_1.cif.gz",
+     "off_footprint_A2": 31.8,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       13.1
+      ],
+      [
+       "C/9/CYS",
+       8.8
+      ],
+      [
+       "A/72/ILE",
+       5.2
+      ],
+      [
+       "A/67/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_19_model_2.cif.gz",
+     "off_footprint_A2": 59.9,
+     "off_footprint_residues": 8,
+     "top5_share": 0.86,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       13.9
+      ],
+      [
+       "C/14/GLY",
+       7.9
+      ],
+      [
+       "B/74/GLU",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_19_model_3.cif.gz",
+     "off_footprint_A2": 79.2,
+     "off_footprint_residues": 11,
+     "top5_share": 0.764,
+     "top5": [
+      [
+       "A/71/ASN",
+       19.0
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "C/14/GLY",
+       8.5
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_19_model_4.cif.gz",
+     "off_footprint_A2": 53.2,
+     "off_footprint_residues": 6,
+     "top5_share": 0.982,
+     "top5": [
+      [
+       "A/67/LYS",
+       20.3
+      ],
+      [
+       "C/9/CYS",
+       15.3
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "A/60/LEU",
+       5.8
+      ],
+      [
+       "A/71/ASN",
+       2.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_1_model_0.cif.gz",
+     "off_footprint_A2": 47.2,
+     "off_footprint_residues": 10,
+     "top5_share": 0.759,
+     "top5": [
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "C/14/GLY",
+       8.5
+      ],
+      [
+       "A/53/ARG",
+       6.3
+      ],
+      [
+       "C/9/CYS",
+       5.4
+      ],
+      [
+       "B/65/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_1_model_1.cif.gz",
+     "off_footprint_A2": 74.9,
+     "off_footprint_residues": 9,
+     "top5_share": 0.908,
+     "top5": [
+      [
+       "A/67/LYS",
+       24.1
+      ],
+      [
+       "C/14/GLY",
+       17.6
+      ],
+      [
+       "C/9/CYS",
+       11.3
+      ],
+      [
+       "C/4/ALA",
+       9.0
+      ],
+      [
+       "B/65/LYS",
+       6.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_1_model_2.cif.gz",
+     "off_footprint_A2": 92.3,
+     "off_footprint_residues": 9,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "A/67/LYS",
+       33.5
+      ],
+      [
+       "A/60/LEU",
+       18.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_1_model_3.cif.gz",
+     "off_footprint_A2": 96.6,
+     "off_footprint_residues": 11,
+     "top5_share": 0.758,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "B/84/GLN",
+       12.7
+      ],
+      [
+       "B/65/LYS",
+       11.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_1_model_4.cif.gz",
+     "off_footprint_A2": 59.3,
+     "off_footprint_residues": 8,
+     "top5_share": 0.879,
+     "top5": [
+      [
+       "C/14/GLY",
+       24.8
+      ],
+      [
+       "A/53/ARG",
+       10.4
+      ],
+      [
+       "C/4/ALA",
+       9.0
+      ],
+      [
+       "C/3/GLU",
+       4.2
+      ],
+      [
+       "A/56/PRO",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_20_model_0.cif.gz",
+     "off_footprint_A2": 59.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.969,
+     "top5": [
+      [
+       "C/14/GLY",
+       32.0
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       2.8
+      ],
+      [
+       "C/9/CYS",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_20_model_1.cif.gz",
+     "off_footprint_A2": 92.8,
+     "off_footprint_residues": 6,
+     "top5_share": 0.964,
+     "top5": [
+      [
+       "B/65/LYS",
+       53.8
+      ],
+      [
+       "B/63/SER",
+       11.7
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "C/4/ALA",
+       9.9
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_20_model_2.cif.gz",
+     "off_footprint_A2": 60.8,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "A/67/LYS",
+       29.7
+      ],
+      [
+       "B/65/LYS",
+       18.5
+      ],
+      [
+       "C/9/CYS",
+       9.3
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_20_model_3.cif.gz",
+     "off_footprint_A2": 138.5,
+     "off_footprint_residues": 12,
+     "top5_share": 0.799,
+     "top5": [
+      [
+       "C/14/GLY",
+       39.5
+      ],
+      [
+       "B/63/SER",
+       23.4
+      ],
+      [
+       "B/84/GLN",
+       18.9
+      ],
+      [
+       "B/80/ARG",
+       15.6
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_20_model_4.cif.gz",
+     "off_footprint_A2": 51.7,
+     "off_footprint_residues": 8,
+     "top5_share": 0.89,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/65/LYS",
+       9.0
+      ],
+      [
+       "B/74/GLU",
+       8.0
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "C/9/CYS",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_21_model_0.cif.gz",
+     "off_footprint_A2": 110.3,
+     "off_footprint_residues": 11,
+     "top5_share": 0.735,
+     "top5": [
+      [
+       "B/84/GLN",
+       25.0
+      ],
+      [
+       "A/67/LYS",
+       15.1
+      ],
+      [
+       "A/39/LYS",
+       14.1
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "A/60/LEU",
+       13.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_21_model_1.cif.gz",
+     "off_footprint_A2": 72.0,
+     "off_footprint_residues": 10,
+     "top5_share": 0.808,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "A/67/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_21_model_2.cif.gz",
+     "off_footprint_A2": 43.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.967,
+     "top5": [
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "A/39/LYS",
+       12.0
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_21_model_3.cif.gz",
+     "off_footprint_A2": 23.1,
+     "off_footprint_residues": 6,
+     "top5_share": 0.982,
+     "top5": [
+      [
+       "B/74/GLU",
+       9.3
+      ],
+      [
+       "C/9/CYS",
+       5.9
+      ],
+      [
+       "B/65/LYS",
+       4.7
+      ],
+      [
+       "B/78/VAL",
+       1.4
+      ],
+      [
+       "B/61/TRP",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_21_model_4.cif.gz",
+     "off_footprint_A2": 67.4,
+     "off_footprint_residues": 9,
+     "top5_share": 0.846,
+     "top5": [
+      [
+       "B/84/GLN",
+       16.0
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       9.9
+      ],
+      [
+       "A/67/LYS",
+       7.5
+      ],
+      [
+       "B/74/GLU",
+       7.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_22_model_0.cif.gz",
+     "off_footprint_A2": 63.5,
+     "off_footprint_residues": 7,
+     "top5_share": 0.964,
+     "top5": [
+      [
+       "B/63/SER",
+       30.5
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "C/9/CYS",
+       10.3
+      ],
+      [
+       "B/61/TRP",
+       2.4
+      ],
+      [
+       "C/3/GLU",
+       2.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_22_model_1.cif.gz",
+     "off_footprint_A2": 34.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.3
+      ],
+      [
+       "C/4/ALA",
+       6.6
+      ],
+      [
+       "A/60/LEU",
+       5.0
+      ],
+      [
+       "C/3/GLU",
+       2.5
+      ],
+      [
+       "B/74/GLU",
+       1.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_22_model_2.cif.gz",
+     "off_footprint_A2": 31.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       13.2
+      ],
+      [
+       "C/9/CYS",
+       9.3
+      ],
+      [
+       "C/4/ALA",
+       6.1
+      ],
+      [
+       "C/3/GLU",
+       2.1
+      ],
+      [
+       "B/63/SER",
+       0.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_22_model_3.cif.gz",
+     "off_footprint_A2": 64.4,
+     "off_footprint_residues": 7,
+     "top5_share": 0.927,
+     "top5": [
+      [
+       "C/14/GLY",
+       20.1
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "C/9/CYS",
+       9.8
+      ],
+      [
+       "B/74/GLU",
+       9.7
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_22_model_4.cif.gz",
+     "off_footprint_A2": 60.1,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       34.3
+      ],
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       10.1
+      ],
+      [
+       "C/3/GLU",
+       2.5
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_23_model_0.cif.gz",
+     "off_footprint_A2": 37.4,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "A/53/ARG",
+       5.2
+      ],
+      [
+       "C/3/GLU",
+       2.5
+      ],
+      [
+       "B/78/VAL",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_23_model_1.cif.gz",
+     "off_footprint_A2": 27.2,
+     "off_footprint_residues": 6,
+     "top5_share": 0.985,
+     "top5": [
+      [
+       "C/14/GLY",
+       14.7
+      ],
+      [
+       "C/9/CYS",
+       7.8
+      ],
+      [
+       "B/74/GLU",
+       2.9
+      ],
+      [
+       "A/67/LYS",
+       0.9
+      ],
+      [
+       "A/39/LYS",
+       0.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_23_model_2.cif.gz",
+     "off_footprint_A2": 68.5,
+     "off_footprint_residues": 7,
+     "top5_share": 0.917,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "B/63/SER",
+       12.1
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_23_model_3.cif.gz",
+     "off_footprint_A2": 68.9,
+     "off_footprint_residues": 7,
+     "top5_share": 0.951,
+     "top5": [
+      [
+       "A/71/ASN",
+       21.2
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "A/75/LYS",
+       15.1
+      ],
+      [
+       "A/72/ILE",
+       10.8
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_23_model_4.cif.gz",
+     "off_footprint_A2": 45.7,
+     "off_footprint_residues": 6,
+     "top5_share": 0.948,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "A/60/LEU",
+       4.1
+      ],
+      [
+       "B/74/GLU",
+       4.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_24_model_0.cif.gz",
+     "off_footprint_A2": 82.8,
+     "off_footprint_residues": 11,
+     "top5_share": 0.824,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.6
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "A/53/ARG",
+       13.0
+      ],
+      [
+       "B/74/GLU",
+       7.1
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_24_model_1.cif.gz",
+     "off_footprint_A2": 56.4,
+     "off_footprint_residues": 8,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/74/GLU",
+       11.5
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_24_model_2.cif.gz",
+     "off_footprint_A2": 92.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.898,
+     "top5": [
+      [
+       "B/65/LYS",
+       38.5
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "B/63/SER",
+       9.2
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_24_model_3.cif.gz",
+     "off_footprint_A2": 74.7,
+     "off_footprint_residues": 12,
+     "top5_share": 0.798,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.8
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "B/74/GLU",
+       14.5
+      ],
+      [
+       "B/80/ARG",
+       7.1
+      ],
+      [
+       "B/71/THR",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_24_model_4.cif.gz",
+     "off_footprint_A2": 39.8,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/14/GLY",
+       15.0
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/78/VAL",
+       1.9
+      ],
+      [
+       "C/9/CYS",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_25_model_0.cif.gz",
+     "off_footprint_A2": 52.0,
+     "off_footprint_residues": 6,
+     "top5_share": 0.991,
+     "top5": [
+      [
+       "C/14/GLY",
+       24.3
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "B/65/LYS",
+       2.8
+      ],
+      [
+       "B/74/GLU",
+       0.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_25_model_1.cif.gz",
+     "off_footprint_A2": 110.6,
+     "off_footprint_residues": 13,
+     "top5_share": 0.663,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/71/ASN",
+       14.8
+      ],
+      [
+       "A/60/LEU",
+       14.5
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "A/67/LYS",
+       12.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_25_model_2.cif.gz",
+     "off_footprint_A2": 99.6,
+     "off_footprint_residues": 10,
+     "top5_share": 0.882,
+     "top5": [
+      [
+       "A/60/LEU",
+       36.6
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "A/39/LYS",
+       13.0
+      ],
+      [
+       "A/67/LYS",
+       12.3
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_25_model_3.cif.gz",
+     "off_footprint_A2": 68.2,
+     "off_footprint_residues": 9,
+     "top5_share": 0.875,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "B/63/SER",
+       6.7
+      ],
+      [
+       "B/65/LYS",
+       6.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_25_model_4.cif.gz",
+     "off_footprint_A2": 75.6,
+     "off_footprint_residues": 6,
+     "top5_share": 0.969,
+     "top5": [
+      [
+       "C/14/GLY",
+       41.6
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "B/74/GLU",
+       7.6
+      ],
+      [
+       "B/63/SER",
+       6.3
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_26_model_0.cif.gz",
+     "off_footprint_A2": 54.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.836,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/80/ARG",
+       9.7
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ],
+      [
+       "C/9/CYS",
+       4.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_26_model_1.cif.gz",
+     "off_footprint_A2": 123.0,
+     "off_footprint_residues": 12,
+     "top5_share": 0.753,
+     "top5": [
+      [
+       "C/14/GLY",
+       34.2
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       16.3
+      ],
+      [
+       "A/53/ARG",
+       12.9
+      ],
+      [
+       "B/63/SER",
+       12.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_26_model_2.cif.gz",
+     "off_footprint_A2": 72.5,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       39.7
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_26_model_3.cif.gz",
+     "off_footprint_A2": 75.5,
+     "off_footprint_residues": 9,
+     "top5_share": 0.823,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "B/74/GLU",
+       12.8
+      ],
+      [
+       "B/63/SER",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_26_model_4.cif.gz",
+     "off_footprint_A2": 81.3,
+     "off_footprint_residues": 9,
+     "top5_share": 0.884,
+     "top5": [
+      [
+       "C/14/GLY",
+       22.2
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/67/LYS",
+       14.2
+      ],
+      [
+       "C/9/CYS",
+       13.8
+      ],
+      [
+       "A/39/LYS",
+       4.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_27_model_0.cif.gz",
+     "off_footprint_A2": 71.9,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "A/67/LYS",
+       38.9
+      ],
+      [
+       "A/60/LEU",
+       13.6
+      ],
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "A/39/LYS",
+       3.8
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_27_model_1.cif.gz",
+     "off_footprint_A2": 28.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/9/CYS",
+       17.8
+      ],
+      [
+       "B/74/GLU",
+       3.3
+      ],
+      [
+       "C/14/GLY",
+       3.3
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ],
+      [
+       "B/71/THR",
+       0.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_27_model_2.cif.gz",
+     "off_footprint_A2": 98.9,
+     "off_footprint_residues": 12,
+     "top5_share": 0.769,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.8
+      ],
+      [
+       "B/72/ARG",
+       18.1
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       14.9
+      ],
+      [
+       "A/39/LYS",
+       7.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_27_model_3.cif.gz",
+     "off_footprint_A2": 29.3,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/14/GLY",
+       14.5
+      ],
+      [
+       "C/4/ALA",
+       9.4
+      ],
+      [
+       "B/74/GLU",
+       3.1
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_27_model_4.cif.gz",
+     "off_footprint_A2": 41.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.908,
+     "top5": [
+      [
+       "C/4/ALA",
+       12.3
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/14/GLY",
+       7.6
+      ],
+      [
+       "C/3/GLU",
+       6.3
+      ],
+      [
+       "B/65/LYS",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_28_model_0.cif.gz",
+     "off_footprint_A2": 36.4,
+     "off_footprint_residues": 6,
+     "top5_share": 0.988,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/72/ARG",
+       9.4
+      ],
+      [
+       "B/65/LYS",
+       7.6
+      ],
+      [
+       "C/3/GLU",
+       3.3
+      ],
+      [
+       "B/74/GLU",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_28_model_1.cif.gz",
+     "off_footprint_A2": 66.4,
+     "off_footprint_residues": 6,
+     "top5_share": 0.987,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.6
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       12.8
+      ],
+      [
+       "C/9/CYS",
+       6.8
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_28_model_2.cif.gz",
+     "off_footprint_A2": 51.2,
+     "off_footprint_residues": 8,
+     "top5_share": 0.826,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "B/65/LYS",
+       6.1
+      ],
+      [
+       "C/9/CYS",
+       5.4
+      ],
+      [
+       "A/39/LYS",
+       5.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_28_model_3.cif.gz",
+     "off_footprint_A2": 33.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       14.2
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ],
+      [
+       "B/74/GLU",
+       3.1
+      ],
+      [
+       "B/78/VAL",
+       1.9
+      ],
+      [
+       "C/3/GLU",
+       1.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_28_model_4.cif.gz",
+     "off_footprint_A2": 102.4,
+     "off_footprint_residues": 11,
+     "top5_share": 0.903,
+     "top5": [
+      [
+       "A/67/LYS",
+       45.7
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "B/74/GLU",
+       11.9
+      ],
+      [
+       "A/71/ASN",
+       11.3
+      ],
+      [
+       "B/65/LYS",
+       5.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_29_model_0.cif.gz",
+     "off_footprint_A2": 62.5,
+     "off_footprint_residues": 10,
+     "top5_share": 0.798,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.8
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "A/67/LYS",
+       9.0
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       4.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_29_model_1.cif.gz",
+     "off_footprint_A2": 82.3,
+     "off_footprint_residues": 8,
+     "top5_share": 0.894,
+     "top5": [
+      [
+       "C/14/GLY",
+       42.9
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "A/67/LYS",
+       6.6
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       4.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_29_model_2.cif.gz",
+     "off_footprint_A2": 76.7,
+     "off_footprint_residues": 8,
+     "top5_share": 0.902,
+     "top5": [
+      [
+       "C/14/GLY",
+       17.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       14.8
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_29_model_3.cif.gz",
+     "off_footprint_A2": 37.2,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       9.3
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ],
+      [
+       "B/74/GLU",
+       2.7
+      ],
+      [
+       "B/78/VAL",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_29_model_4.cif.gz",
+     "off_footprint_A2": 71.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.863,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ],
+      [
+       "B/65/LYS",
+       7.5
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_2_model_0.cif.gz",
+     "off_footprint_A2": 53.4,
+     "off_footprint_residues": 8,
+     "top5_share": 0.807,
+     "top5": [
+      [
+       "A/67/LYS",
+       22.2
+      ],
+      [
+       "C/4/ALA",
+       6.1
+      ],
+      [
+       "A/39/LYS",
+       5.6
+      ],
+      [
+       "A/71/ASN",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_2_model_1.cif.gz",
+     "off_footprint_A2": 25.0,
+     "off_footprint_residues": 6,
+     "top5_share": 0.962,
+     "top5": [
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "A/60/LEU",
+       4.5
+      ],
+      [
+       "C/4/ALA",
+       4.2
+      ],
+      [
+       "B/74/GLU",
+       2.1
+      ],
+      [
+       "B/78/VAL",
+       0.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_2_model_2.cif.gz",
+     "off_footprint_A2": 49.7,
+     "off_footprint_residues": 6,
+     "top5_share": 0.972,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "C/9/CYS",
+       14.3
+      ],
+      [
+       "A/39/LYS",
+       12.0
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "A/60/LEU",
+       1.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_2_model_3.cif.gz",
+     "off_footprint_A2": 79.9,
+     "off_footprint_residues": 10,
+     "top5_share": 0.86,
+     "top5": [
+      [
+       "A/39/LYS",
+       18.4
+      ],
+      [
+       "C/4/ALA",
+       15.1
+      ],
+      [
+       "B/63/SER",
+       14.2
+      ],
+      [
+       "A/60/LEU",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_2_model_4.cif.gz",
+     "off_footprint_A2": 33.2,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "A/67/LYS",
+       15.1
+      ],
+      [
+       "B/61/TRP",
+       1.9
+      ],
+      [
+       "A/39/LYS",
+       0.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_3_model_0.cif.gz",
+     "off_footprint_A2": 86.7,
+     "off_footprint_residues": 13,
+     "top5_share": 0.69,
+     "top5": [
+      [
+       "B/84/GLN",
+       17.9
+      ],
+      [
+       "C/14/GLY",
+       11.9
+      ],
+      [
+       "C/4/ALA",
+       10.8
+      ],
+      [
+       "C/9/CYS",
+       10.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_3_model_1.cif.gz",
+     "off_footprint_A2": 36.0,
+     "off_footprint_residues": 4,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "B/65/LYS",
+       12.3
+      ],
+      [
+       "C/14/GLY",
+       8.1
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_3_model_2.cif.gz",
+     "off_footprint_A2": 215.6,
+     "off_footprint_residues": 13,
+     "top5_share": 0.8,
+     "top5": [
+      [
+       "C/14/GLY",
+       70.7
+      ],
+      [
+       "A/53/ARG",
+       55.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_3_model_3.cif.gz",
+     "off_footprint_A2": 49.7,
+     "off_footprint_residues": 7,
+     "top5_share": 0.933,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       12.8
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "B/84/GLN",
+       5.2
+      ],
+      [
+       "B/85/LEU",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_3_model_4.cif.gz",
+     "off_footprint_A2": 80.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.916,
+     "top5": [
+      [
+       "C/14/GLY",
+       21.8
+      ],
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "B/74/GLU",
+       14.5
+      ],
+      [
+       "B/71/THR",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_4_model_0.cif.gz",
+     "off_footprint_A2": 77.2,
+     "off_footprint_residues": 8,
+     "top5_share": 0.969,
+     "top5": [
+      [
+       "C/14/GLY",
+       49.6
+      ],
+      [
+       "C/4/ALA",
+       14.6
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ],
+      [
+       "A/53/ARG",
+       4.6
+      ],
+      [
+       "A/54/PHE",
+       1.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_4_model_1.cif.gz",
+     "off_footprint_A2": 53.6,
+     "off_footprint_residues": 7,
+     "top5_share": 0.93,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       14.8
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       5.9
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_4_model_2.cif.gz",
+     "off_footprint_A2": 71.7,
+     "off_footprint_residues": 6,
+     "top5_share": 0.967,
+     "top5": [
+      [
+       "C/14/GLY",
+       26.1
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       13.4
+      ],
+      [
+       "B/74/GLU",
+       8.8
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_4_model_3.cif.gz",
+     "off_footprint_A2": 57.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.867,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "B/65/LYS",
+       6.8
+      ],
+      [
+       "B/63/SER",
+       5.4
+      ],
+      [
+       "C/3/GLU",
+       5.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_4_model_4.cif.gz",
+     "off_footprint_A2": 36.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.9,
+     "top5": [
+      [
+       "C/4/ALA",
+       11.3
+      ],
+      [
+       "C/9/CYS",
+       8.9
+      ],
+      [
+       "B/65/LYS",
+       6.1
+      ],
+      [
+       "B/74/GLU",
+       3.6
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_5_model_0.cif.gz",
+     "off_footprint_A2": 36.0,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       11.4
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/74/GLU",
+       2.6
+      ],
+      [
+       "B/85/LEU",
+       0.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_5_model_1.cif.gz",
+     "off_footprint_A2": 90.5,
+     "off_footprint_residues": 8,
+     "top5_share": 0.876,
+     "top5": [
+      [
+       "C/14/GLY",
+       34.1
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/63/SER",
+       15.1
+      ],
+      [
+       "C/9/CYS",
+       7.3
+      ],
+      [
+       "C/3/GLU",
+       6.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_5_model_2.cif.gz",
+     "off_footprint_A2": 66.4,
+     "off_footprint_residues": 9,
+     "top5_share": 0.829,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/67/LYS",
+       14.6
+      ],
+      [
+       "B/74/GLU",
+       11.0
+      ],
+      [
+       "B/65/LYS",
+       8.2
+      ],
+      [
+       "B/63/SER",
+       4.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_5_model_3.cif.gz",
+     "off_footprint_A2": 104.8,
+     "off_footprint_residues": 8,
+     "top5_share": 0.926,
+     "top5": [
+      [
+       "C/14/GLY",
+       41.2
+      ],
+      [
+       "B/80/ARG",
+       22.4
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/84/GLN",
+       9.3
+      ],
+      [
+       "B/74/GLU",
+       7.2
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_5_model_4.cif.gz",
+     "off_footprint_A2": 89.3,
+     "off_footprint_residues": 10,
+     "top5_share": 0.786,
+     "top5": [
+      [
+       "B/63/SER",
+       20.5
+      ],
+      [
+       "C/14/GLY",
+       13.7
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "B/74/GLU",
+       11.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_6_model_0.cif.gz",
+     "off_footprint_A2": 39.2,
+     "off_footprint_residues": 7,
+     "top5_share": 0.916,
+     "top5": [
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "C/9/CYS",
+       3.4
+      ],
+      [
+       "A/39/LYS",
+       2.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_6_model_1.cif.gz",
+     "off_footprint_A2": 74.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.945,
+     "top5": [
+      [
+       "A/60/LEU",
+       26.0
+      ],
+      [
+       "A/67/LYS",
+       22.6
+      ],
+      [
+       "A/39/LYS",
+       11.2
+      ],
+      [
+       "B/65/LYS",
+       6.1
+      ],
+      [
+       "C/9/CYS",
+       3.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_6_model_2.cif.gz",
+     "off_footprint_A2": 91.0,
+     "off_footprint_residues": 9,
+     "top5_share": 0.818,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.8
+      ],
+      [
+       "C/14/GLY",
+       18.2
+      ],
+      [
+       "C/4/ALA",
+       16.0
+      ],
+      [
+       "B/74/GLU",
+       14.5
+      ],
+      [
+       "A/53/ARG",
+       6.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_6_model_3.cif.gz",
+     "off_footprint_A2": 35.8,
+     "off_footprint_residues": 7,
+     "top5_share": 0.974,
+     "top5": [
+      [
+       "C/9/CYS",
+       16.3
+      ],
+      [
+       "B/74/GLU",
+       11.6
+      ],
+      [
+       "C/4/ALA",
+       5.2
+      ],
+      [
+       "B/61/TRP",
+       0.9
+      ],
+      [
+       "C/3/GLU",
+       0.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_6_model_4.cif.gz",
+     "off_footprint_A2": 197.8,
+     "off_footprint_residues": 17,
+     "top5_share": 0.653,
+     "top5": [
+      [
+       "A/67/LYS",
+       41.1
+      ],
+      [
+       "A/60/LEU",
+       32.2
+      ],
+      [
+       "A/37/GLU",
+       23.5
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "A/13/TYR",
+       15.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_7_model_0.cif.gz",
+     "off_footprint_A2": 118.0,
+     "off_footprint_residues": 10,
+     "top5_share": 0.805,
+     "top5": [
+      [
+       "A/60/LEU",
+       26.5
+      ],
+      [
+       "B/63/SER",
+       26.0
+      ],
+      [
+       "A/39/LYS",
+       18.0
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ],
+      [
+       "C/9/CYS",
+       7.9
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_7_model_1.cif.gz",
+     "off_footprint_A2": 102.3,
+     "off_footprint_residues": 7,
+     "top5_share": 0.964,
+     "top5": [
+      [
+       "B/63/SER",
+       38.6
+      ],
+      [
+       "B/65/LYS",
+       30.4
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ],
+      [
+       "C/9/CYS",
+       11.3
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_7_model_2.cif.gz",
+     "off_footprint_A2": 69.6,
+     "off_footprint_residues": 8,
+     "top5_share": 0.866,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.8
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.6
+      ],
+      [
+       "B/63/SER",
+       5.9
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_7_model_3.cif.gz",
+     "off_footprint_A2": 45.1,
+     "off_footprint_residues": 7,
+     "top5_share": 0.895,
+     "top5": [
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "C/4/ALA",
+       11.3
+      ],
+      [
+       "A/60/LEU",
+       9.7
+      ],
+      [
+       "A/39/LYS",
+       4.3
+      ],
+      [
+       "C/3/GLU",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_7_model_4.cif.gz",
+     "off_footprint_A2": 154.7,
+     "off_footprint_residues": 11,
+     "top5_share": 0.865,
+     "top5": [
+      [
+       "C/14/GLY",
+       68.4
+      ],
+      [
+       "B/84/GLN",
+       19.2
+      ],
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "B/74/GLU",
+       14.1
+      ],
+      [
+       "C/4/ALA",
+       13.7
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_8_model_0.cif.gz",
+     "off_footprint_A2": 112.8,
+     "off_footprint_residues": 12,
+     "top5_share": 0.815,
+     "top5": [
+      [
+       "C/14/GLY",
+       35.3
+      ],
+      [
+       "B/65/LYS",
+       16.2
+      ],
+      [
+       "C/9/CYS",
+       14.8
+      ],
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "B/74/GLU",
+       12.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_8_model_1.cif.gz",
+     "off_footprint_A2": 73.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.897,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       15.8
+      ],
+      [
+       "C/14/GLY",
+       14.9
+      ],
+      [
+       "B/74/GLU",
+       13.2
+      ],
+      [
+       "C/3/GLU",
+       4.6
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_8_model_2.cif.gz",
+     "off_footprint_A2": 70.0,
+     "off_footprint_residues": 10,
+     "top5_share": 0.855,
+     "top5": [
+      [
+       "C/9/CYS",
+       18.3
+      ],
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "B/74/GLU",
+       13.7
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ],
+      [
+       "B/71/THR",
+       3.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_8_model_3.cif.gz",
+     "off_footprint_A2": 88.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.968,
+     "top5": [
+      [
+       "C/14/GLY",
+       37.7
+      ],
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       14.8
+      ],
+      [
+       "B/74/GLU",
+       10.2
+      ],
+      [
+       "C/3/GLU",
+       7.1
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_8_model_4.cif.gz",
+     "off_footprint_A2": 203.1,
+     "off_footprint_residues": 12,
+     "top5_share": 0.846,
+     "top5": [
+      [
+       "B/63/SER",
+       57.2
+      ],
+      [
+       "C/14/GLY",
+       43.6
+      ],
+      [
+       "A/53/ARG",
+       37.1
+      ],
+      [
+       "C/9/CYS",
+       17.3
+      ],
+      [
+       "C/4/ALA",
+       16.5
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_9_model_0.cif.gz",
+     "off_footprint_A2": 42.3,
+     "off_footprint_residues": 6,
+     "top5_share": 0.949,
+     "top5": [
+      [
+       "C/4/ALA",
+       15.6
+      ],
+      [
+       "C/9/CYS",
+       11.3
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/65/LYS",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_9_model_1.cif.gz",
+     "off_footprint_A2": 27.1,
+     "off_footprint_residues": 5,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "B/74/GLU",
+       12.4
+      ],
+      [
+       "A/67/LYS",
+       11.3
+      ],
+      [
+       "A/71/ASN",
+       1.7
+      ],
+      [
+       "C/9/CYS",
+       0.9
+      ],
+      [
+       "B/71/THR",
+       0.8
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_9_model_2.cif.gz",
+     "off_footprint_A2": 49.1,
+     "off_footprint_residues": 8,
+     "top5_share": 0.909,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       11.8
+      ],
+      [
+       "B/74/GLU",
+       8.4
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       2.4
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_9_model_3.cif.gz",
+     "off_footprint_A2": 24.9,
+     "off_footprint_residues": 3,
+     "top5_share": 1.0,
+     "top5": [
+      [
+       "C/4/ALA",
+       13.2
+      ],
+      [
+       "C/9/CYS",
+       8.4
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    },
+    {
+     "design": "designs_dq8-binder-complex_9_model_4.cif.gz",
+     "off_footprint_A2": 51.0,
+     "off_footprint_residues": 7,
+     "top5_share": 0.946,
+     "top5": [
+      [
+       "C/4/ALA",
+       17.0
+      ],
+      [
+       "C/9/CYS",
+       12.3
+      ],
+      [
+       "B/74/GLU",
+       10.6
+      ],
+      [
+       "C/3/GLU",
+       5.0
+      ],
+      [
+       "B/61/TRP",
+       3.3
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
