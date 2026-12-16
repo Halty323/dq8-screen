@@ -56,6 +56,15 @@
 #                                     # the wheels, and the 3.5 MB of alignments
 #   bash runpod_complex.sh            # on the GPU
 #
+# RUN IT INSIDE tmux. The pod web terminal and an ssh session both SIGHUP
+# their children when the connection drops, and the design step goes with
+# them. `apt-get install -y tmux` if the image has none.
+#   tmux new -s run      # then start this script; Ctrl-b then d detaches
+#   tmux attach -t run   # after a dropped wi-fi, from any new terminal
+# Resuming is cheap either way: every rfd3 and rf3 call passes
+# skip_existing=true, so backbones, sequences and predictions already on
+# disk are reused rather than redone.
+#
 # Override if you want to: WORK=/some/dir, CKPT_DIR=/some/dir,
 # DQ8_ASSETS=/path/to/dq8-assets, DQ8_REPO=/path/to/checkout, REPO=<git url>,
 # FOLD_BUDGET_MIN=<minutes>, SKIP_COMPLEX=1.
@@ -449,7 +458,10 @@ fi
 # 30 batches x 5 = 150, matching campaign.yaml, with the registered seed.
 # Fifty more than campaign 4 because geometry is where the failure is and a
 # backbone measured at 12.4 s on an A40 is the cheap axis; the fold is not.
-say "5. design 150 backbones (50-70 aa), seed $SEED"
+N_BATCHES=30
+BATCH_SIZE=5
+WANT_BACKBONES=$(( N_BATCHES * BATCH_SIZE ))
+say "5. design $WANT_BACKBONES backbones (50-70 aa), seed $SEED"
 mkdir -p "$WORK/designs"
 N_BEFORE=$(find "$WORK/designs" -name '*.cif*' 2>/dev/null | wc -l)
 DESIGN_T0=$(date +%s)
@@ -458,8 +470,8 @@ rfd3 design \
   inputs="$WORK/designs.json" \
   out_dir="$WORK/designs" \
   ckpt_path="$RFD3_CKPT" \
-  n_batches=30 \
-  diffusion_batch_size=5 \
+  n_batches=$N_BATCHES \
+  diffusion_batch_size=$BATCH_SIZE \
   seed=$SEED \
   inference_sampler.num_timesteps=200 \
   inference_sampler.step_scale=1.5 \
@@ -471,9 +483,32 @@ N_AFTER=$(find "$WORK/designs" -name '*.cif*' | wc -l)
 N_NEW=$(( N_AFTER - N_BEFORE ))
 printf 'designed %d new backbones in %dm%02ds\n' \
   "$N_NEW" $((DESIGN_ELAPSED / 60)) $((DESIGN_ELAPSED % 60))
-[ "$N_NEW" -gt 0 ] || die "no new backbones. rfd3 has skip_existing=True, so a
-re-run over a full directory returns in seconds having done nothing - which
-would report a cost per backbone that measures file-skipping."
+# rfd3 has skip_existing=True, so a re-run over a full directory returns in
+# seconds having done nothing. Reporting a cost per backbone from that run
+# would be reporting the speed of skipping files. But a run that finished the
+# design step and then lost its terminal is exactly the case worth resuming,
+# and on a billing pod re-designing 150 backbones to recover is 31 minutes of
+# nothing. So: refuse the TIMING, not the run, and only when the directory
+# really does hold everything the campaign registered.
+if [ "$N_NEW" -gt 0 ]; then
+  DESIGN_MEASURED=1
+  PER_BACKBONE_NOTE="$(python3 -c \
+    "print(round($DESIGN_ELAPSED / $N_NEW, 1), 's a backbone')")"
+elif [ "$N_AFTER" -ge "$WANT_BACKBONES" ]; then
+  DESIGN_MEASURED=0
+  PER_BACKBONE_NOTE="backbone cost not measured by this run"
+  echo
+  echo "RESUMING: all $WANT_BACKBONES backbones were already on disk, so rfd3"
+  echo "skipped the design step. This run does NOT measure the cost per"
+  echo "backbone; timing.json keeps whatever an earlier run measured and"
+  echo "records timing_measured=false for this one. Everything after this"
+  echo "step runs normally."
+else
+  die "no new backbones, and only $N_AFTER of $WANT_BACKBONES on disk. rfd3
+has skip_existing=True, so it skipped what is there and produced nothing new,
+which means it failed rather than finished. Fix that before going on: a short
+backbone set would quietly change every count in the campaign."
+fi
 
 # ---------------------------------------------------------- 6. sequences
 # --write_structures 1 matters: the fold step reads its sequences off these
@@ -925,7 +960,8 @@ record = {
   'seed': $SEED,
   'backbones_generated_this_run': $N_NEW,
   'design_seconds': $DESIGN_ELAPSED,
-  'design_seconds_per_backbone': round($DESIGN_ELAPSED / max($N_NEW, 1), 2),
+  'design_seconds_per_backbone': (
+      round($DESIGN_ELAPSED / $N_NEW, 2) if $N_NEW else None),
   'sequence_seconds': $SEQ_ELAPSED,
   'designed_structures': $N_SEQ,
   'fold_probe_seconds': $PROBE_ELAPSED,
@@ -940,14 +976,22 @@ record = {
   'complex_arm_interpretable': $COMPLEX_OK == 1,
   'fold_seconds_this_step': $FOLD_ELAPSED,
   'predictions_on_disk': $N_FOLDED,
-  'timing_measured': $N_NEW > 0,
+  'timing_measured': $DESIGN_MEASURED == 1,
 }
+# A run resumed after a dropped connection skips the design step but really
+# does measure the folds. Keep the earlier design numbers instead of the cost
+# of skipping files, and keep this run's fold numbers instead of throwing the
+# whole record away, which is what discarding it wholesale used to do.
 if prior.get('timing_measured') and not record['timing_measured']:
-    print('keeping the earlier measured timing; this run skipped existing work')
-else:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(record, indent=2))
-    print(json.dumps(record, indent=2))
+    for key in ('backbones_generated_this_run', 'design_seconds',
+                'design_seconds_per_backbone'):
+        record[key] = prior.get(key)
+    record['timing_measured'] = True
+    record['design_timing_from_an_earlier_run'] = True
+    print('design timing kept from the earlier run; the fold timing is this one')
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(record, indent=2))
+print(json.dumps(record, indent=2))
 " || echo "note: could not write timing.json"
 
 cp -r "$WORK/designs" "$WORK/sequences" "$CAMPAIGN/published/" 2>/dev/null || true
@@ -975,9 +1019,8 @@ say "done"
 echo "Bring back: $TAR"
 echo
 echo "The numbers that matter even if nothing passed:"
-printf '  %s s a monomer fold, %s s a COMPLEX fold, %s s a backbone.\n' \
-  "$PER_FOLD" "$PER_COMPLEX" \
-  "$(PYTHONPATH=src python3 -c "print(round($DESIGN_ELAPSED/max($N_NEW,1),1))")"
+printf '  %s s a monomer fold, %s s a COMPLEX fold, %s.\n' \
+  "$PER_FOLD" "$PER_COMPLEX" "$PER_BACKBONE_NOTE"
 echo "  A complex fold had never been measured before this run."
 echo
 echo "Read $CAMPAIGN/published/target_control.txt before quoting anything"

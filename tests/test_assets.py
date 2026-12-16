@@ -469,10 +469,14 @@ def test_the_complex_script_runs_the_target_control_before_designing():
     """Campaign 4 ran it last and spent a fold budget on an arm already dead."""
     text = COMPLEX_SCRIPT.read_text()
     gate = text.index("4c. target control, with and without alignments")
-    design = text.index("5. design 150 backbones")
+    design = text.index("5. design $WANT_BACKBONES backbones")
     assert gate < design, (
         "the target control must run before any design: it is the gate on the "
         "arm this campaign exists for")
+    # The count is a variable now, so pin what it works out to: 30 x 5 = 150,
+    # which is what campaign.yaml registered.
+    assert "N_BATCHES=30" in text and "BATCH_SIZE=5" in text
+    assert "WANT_BACKBONES=$(( N_BATCHES * BATCH_SIZE ))" in text
 
 
 def test_the_complex_script_fetches_the_alignments_before_the_target_fold():
@@ -634,3 +638,98 @@ def test_the_ordering_check_does_not_object_to_a_default():
     can never be unbound. Flagging it would make the check unusable."""
     fine = 'echo "${FOLD_BUDGET_MIN:-180}"\nFOLD_BUDGET_MIN=240\n'
     assert _first_set_and_use(fine) == []
+
+
+# --------------------------------------------------------------- resuming
+# A dropped wi-fi closes the terminal, the shell SIGHUPs its children, and the
+# design step dies. The files survive, and rfd3's skip_existing=True means a
+# re-run reuses them -- but step 5 used to abort on "no new backbones", so a
+# run that had finished designing could not be resumed at all. These tests
+# execute the real guard, sliced out of the real script, rather than grepping
+# for words in it.
+
+def _design_guard(path):
+    """The step-5 branch, taken verbatim from the script."""
+    text = path.read_text()
+    start = text.index('if [ "$N_NEW" -gt 0 ]; then')
+    end = text.index("\nfi\n", start) + len("\nfi\n")
+    return text[start:end]
+
+
+def _run_guard(tmp_path, path, n_new, n_after, want):
+    harness = tmp_path / "guard.sh"
+    harness.write_text(
+        "set -euo pipefail\n"
+        'die() { printf "FATAL: %s\\n" "$*" >&2; exit 9; }\n'
+        f"N_NEW={n_new}\nN_AFTER={n_after}\nWANT_BACKBONES={want}\n"
+        "DESIGN_ELAPSED=1860\n"
+        + _design_guard(path)
+        + 'printf "MEASURED=%s\\nNOTE=%s\\n" "$DESIGN_MEASURED" '
+          '"$PER_BACKBONE_NOTE"\n'
+    )
+    return subprocess.run(
+        ["bash", str(harness)], capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_design_step_that_did_work_reports_its_cost(tmp_path, script, want):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=want, n_after=want, want=want)
+    assert done.returncode == 0, done.stderr
+    assert "MEASURED=1" in done.stdout
+    # 1860 s over 150 backbones is 12.4 s each, which is what campaign 4
+    # measured on an A40. The note has to carry the number, not just a word.
+    assert f"NOTE={round(1860 / want, 1)} s a backbone" in done.stdout
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_full_directory_resumes_and_refuses_the_timing(tmp_path, script,
+                                                         want):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=0, n_after=want, want=want)
+    assert done.returncode == 0, (
+        f"{script} aborts instead of resuming when every backbone is already "
+        f"on disk, which costs a billing pod the whole design step:\n"
+        f"{done.stderr}")
+    assert "RESUMING" in done.stdout
+    assert "MEASURED=0" in done.stdout
+    assert "not measured" in done.stdout
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_short_directory_still_dies(tmp_path, script, want):
+    """The guard must keep catching the case it was written for: rfd3 skipped
+    what was there and made nothing new, so it failed rather than finished.
+    Carrying on would change every count in the campaign silently."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=0, n_after=want - 113 % want,
+                      want=want)
+    assert done.returncode == 9
+    assert str(want) in done.stderr
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_the_pod_scripts_tell_you_to_use_tmux(script):
+    """The handoff route is a pasted script in a browser terminal, which is
+    exactly where a dropped connection kills the run."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    head = path.read_text().split("set -euo pipefail")[0]
+    assert "tmux new" in head and "tmux attach" in head
+
+
+@pytest.mark.parametrize("script", ["runpod_fold.sh", "runpod_complex.sh"])
+def test_a_resumed_run_keeps_both_halves_of_the_timing(script):
+    """Discarding the whole record because design was skipped would throw away
+    the fold timings this run really did measure -- and on campaign 5 that
+    includes the first complex-fold cost anyone here has."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    text = path.read_text()
+    assert "design_timing_from_an_earlier_run" in text
+    block = text[text.index("prior.get('timing_measured')"):]
+    block = block[:block.index('" || echo')]
+    assert "record[key] = prior.get(key)" in block
+    # The write must not sit under an else: that is what dropped the record.
+    assert "else:\n    out.parent.mkdir" not in block
