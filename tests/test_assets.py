@@ -460,7 +460,8 @@ def test_the_prediction_counter_does_not_count_per_sample_models(tmp_path):
     assert _find_count(folds, "-maxdepth", "2",
                        "-name", "*_model.cif*") == 2               # one an example
     text = FOLD_SCRIPT.read_text()
-    assert text.count("find \"$WORK/folds\" -maxdepth 2 -name '*_model.cif*'") == 2
+    assert text.count(
+        "count_files \"$WORK/folds\" -maxdepth 2 -name '*_model.cif*'") == 2
     assert "find \"$WORK/folds\" -name '*_model.cif*'" not in text
 
 
@@ -664,7 +665,8 @@ def _run_guard(tmp_path, path, n_new, n_after, want):
     harness.write_text(
         "set -euo pipefail\n"
         'die() { printf "FATAL: %s\\n" "$*" >&2; exit 9; }\n'
-        f"N_NEW={n_new}\nN_AFTER={n_after}\nWANT_BACKBONES={want}\n"
+        + _count_helper(POD_SCRIPTS[0])
+        + f"N_NEW={n_new}\nN_AFTER={n_after}\nWANT_BACKBONES={want}\n"
         "DESIGN_ELAPSED=1860\n"
         + _design_guard(path)
         + 'printf "MEASURED=%s\\nNOTE=%s\\n" "$DESIGN_MEASURED" '
@@ -955,7 +957,8 @@ def _run_step6(tmp_path, skip, designs=3, complete=0, half_done=0):
     harness.write_text(
         "set -euo pipefail\n"
         'die() { printf "FATAL: %s\\n" "$*" >&2; exit 9; }\n'
-        'mpnn() { echo "MPNN RAN $*"; }\n'
+        + _count_helper(POD_SCRIPTS[0])
+        + 'mpnn() { echo "MPNN RAN $*"; }\n'
         f'WORK="{work}"\nSEQ_OK=0\nSEQ_SKIPPED=0\nSEQ_T0=$(date +%s)\n'
         f'MPNN_CKPT=/dev/null\nSEED=1\nSKIP_SEQUENCES={skip}\n'
         + _step6(path=COMPLEX_SCRIPT)
@@ -1056,7 +1059,7 @@ def test_the_exposed_script_checks_both_arms_filled_before_going_on():
     none from the other passes a total check and leaves the campaign with no
     control."""
     text = EXPOSED_SCRIPT.read_text()
-    assert 'N_ARM=$(find "$WORK/designs"' in text
+    assert 'N_ARM=$(count_files "$WORK/designs"' in text
     assert '[ "$N_ARM" -ge "$PER_ARM" ]' in text
     assert "unequal or short arm" in text
 
@@ -1090,3 +1093,120 @@ def test_the_exposed_script_and_the_campaign_agree_on_the_arm_counts():
     assert "N_BATCHES=15" in text and "BATCH_SIZE=5" in text
     assert "PER_ARM=$(( N_BATCHES * BATCH_SIZE ))" in text
     assert "WANT_BACKBONES=$(( PER_ARM * 2 ))" in text
+
+
+# ---------------------------------------------------------------------------
+# Counting files that are not there.
+#
+# 16 Dec 2026: campaign 6's run stopped dead on a billing pod, twice, straight
+# after step 4c printed its input summary - no error, no heartbeat, nothing on
+# the GPU. rf3 had never been reached. `find` exits 1 on a directory that does
+# not exist; under `set -o pipefail` that becomes the pipeline's status, the
+# assignment fails, and `set -e` ends the script. The `2>/dev/null` on that
+# line did not save it, it only removed the one clue. `folds_target` is the
+# only counted directory that nothing creates in advance, which is why this
+# fired there and nowhere else.
+#
+# These tests execute the real helper and the real counting lines, sliced out
+# of the real scripts.
+
+def _count_helper(path: Path) -> str:
+    text = path.read_text()
+    start = text.index("count_files() {")
+    end = text.index("\n}\n", start) + len("\n}\n")
+    return text[start:end]
+
+
+def _count_line(path: Path, name: str) -> str:
+    """The script's own assignment for one counter, verbatim."""
+    text = path.read_text()
+    start = text.index(f"\n{name}=$(count_files ") + 1
+    return text[start:text.index("\n", start) + 1]
+
+
+def _run_count(tmp_path, body: str) -> subprocess.CompletedProcess:
+    harness = tmp_path / "count.sh"
+    harness.write_text("set -euo pipefail\n" + body)
+    return subprocess.run(["bash", str(harness)], capture_output=True,
+                          text=True)
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_every_pod_script_carries_the_same_safe_counter(script):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    pilot = _count_helper(POD_SCRIPTS[0])
+    assert _count_helper(path) == pilot, (
+        f"{script}'s count_files has drifted from runpod_pilot.sh's")
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_counting_a_missing_directory_returns_zero(tmp_path, script):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_count(tmp_path, _count_helper(path) + (
+        f'N=$(count_files "{tmp_path}/not-here" -maxdepth 2 '
+        f"-name '*_model.cif*')\n"
+        'printf "N=%s\\n" "$N"\n'))
+    assert done.returncode == 0, (
+        f"{script} still dies when it counts a directory that does not "
+        f"exist yet:\n{done.stderr}")
+    assert "N=0" in done.stdout
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_counting_a_real_directory_counts_its_files(tmp_path, script):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    d = tmp_path / "folds"
+    (d / "a").mkdir(parents=True)
+    (d / "a" / "x_model.cif").write_text("x")
+    (d / "a" / "y_model.cif.gz").write_bytes(b"y")
+    (d / "a" / "ignore.json").write_text("{}")
+    done = _run_count(tmp_path, _count_helper(path) + (
+        f'N=$(count_files "{d}" -maxdepth 2 -name \'*_model.cif*\')\n'
+        'printf "N=%s\\n" "$N"\n'))
+    assert done.returncode == 0, done.stderr
+    assert "N=2" in done.stdout, (
+        f"{script}'s counter miscounts a directory that does exist: "
+        f"{done.stdout}")
+
+
+@pytest.mark.parametrize("script", ["runpod_complex.sh", "runpod_exposed.sh"])
+def test_the_real_target_count_runs_before_the_directory_exists(tmp_path,
+                                                                script):
+    """The exact line the pod died on, with the directory absent, which is
+    the state every first run is in: nothing creates folds_target."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    body = (_count_helper(path)
+            + f'WORK="{tmp_path}/work"\nmkdir -p "$WORK"\n'
+            + _count_line(path, "N_TARGET_BEFORE")
+            + 'printf "BEFORE=%s\\n" "$N_TARGET_BEFORE"\n')
+    done = _run_count(tmp_path, body)
+    assert done.returncode == 0, (
+        f"{script} still stops at the target-fold count on a first run:\n"
+        f"{done.stderr}")
+    assert "BEFORE=0" in done.stdout
+
+
+def test_the_old_form_really_did_kill_the_script(tmp_path):
+    """Without this the tests above could pass for the wrong reason. The
+    pattern they replaced has to be shown to fail, including with the
+    `2>/dev/null` that was believed to make it safe."""
+    for suffix in ["2>/dev/null | wc -l", "| wc -l"]:
+        done = _run_count(tmp_path, (
+            'echo reached\n'
+            f'N=$(find "{tmp_path}/not-here" -maxdepth 2 '
+            f"-name '*.cif' {suffix})\n"
+            'echo survived\n'))
+        assert done.returncode != 0 and "survived" not in done.stdout, (
+            f"`find ... {suffix}` no longer fails on a missing directory, so "
+            f"these tests are not testing anything")
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_no_pod_script_counts_with_a_bare_find(script):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    text = re.sub(r"#.*", "", path.read_text())
+    bad = re.findall(r'\$\(\s*find\b.*?\|\s*wc -l\s*\)', text, re.S)
+    assert not bad, (
+        f"{script} counts files with a bare `find | wc -l`, which ends the "
+        f"script under `set -o pipefail` when the directory is not there "
+        f"yet; use count_files: {bad}")

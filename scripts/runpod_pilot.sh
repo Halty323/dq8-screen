@@ -62,6 +62,19 @@ WORK_SUBDIR="dq8-pilot"
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
+count_files() {
+  # A count of files that are not there is 0, not an error. `find` exits 1 on a
+  # directory that does not exist, and under `set -o pipefail` that failure
+  # becomes the pipeline's, so the assignment fails and `set -e` kills the
+  # script - with NO message at all wherever stderr went to /dev/null. That is
+  # what stopped a billing pod twice on 16 Dec 2026, at `folds_target`, the one
+  # counted directory nothing creates in advance. It read exactly like rf3
+  # dying on the card, and rf3 had not been reached.
+  local dir="$1"; shift
+  [ -d "$dir" ] || { printf '0\n'; return 0; }
+  { find "$dir" "$@" 2>/dev/null || true; } | wc -l
+}
+
 # A heartbeat for the long steps. pip shows a real byte-level bar while it is
 # downloading, but "Installing collected packages" is minutes of silence, and
 # silence on a box that bills by the hour is indistinguishable from a hang.
@@ -357,7 +370,7 @@ say "5. design 10 backbones"
 # failed will skip every backbone already on disk and finish in seconds. The
 # cost per backbone is the one number this pilot exists to measure, so count
 # what is already there and refuse to report a timing that was not measured.
-N_BEFORE=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) 2>/dev/null | wc -l)
+N_BEFORE=$(count_files "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \))
 START=$(date +%s)
 rfd3 design \
   inputs="$WORK/designs.json" \
@@ -372,7 +385,7 @@ END=$(date +%s)
 ELAPSED=$((END - START))
 
 # RFdiffusion3 writes gzipped mmCIF (one model per file), NOT PDB.
-N_BACKBONES=$(find "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \) | wc -l)
+N_BACKBONES=$(count_files "$WORK/designs" \( -name '*.cif.gz' -o -name '*.cif' -o -name '*.pdb' \))
 [ "$N_BACKBONES" -gt 0 ] || die "rfd3 produced no structures; see $WORK/rfd3.log"
 N_NEW=$((N_BACKBONES - N_BEFORE))
 if [ "$N_NEW" -gt 0 ]; then

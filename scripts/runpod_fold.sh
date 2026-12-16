@@ -68,6 +68,19 @@ WORK_SUBDIR="dq8-binder-fold"
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
+count_files() {
+  # A count of files that are not there is 0, not an error. `find` exits 1 on a
+  # directory that does not exist, and under `set -o pipefail` that failure
+  # becomes the pipeline's, so the assignment fails and `set -e` kills the
+  # script - with NO message at all wherever stderr went to /dev/null. That is
+  # what stopped a billing pod twice on 16 Dec 2026, at `folds_target`, the one
+  # counted directory nothing creates in advance. It read exactly like rf3
+  # dying on the card, and rf3 had not been reached.
+  local dir="$1"; shift
+  [ -d "$dir" ] || { printf '0\n'; return 0; }
+  { find "$dir" "$@" 2>/dev/null || true; } | wc -l
+}
+
 # A heartbeat for the long steps. pip shows a real byte-level bar while it is
 # downloading, but "Installing collected packages" is minutes of silence, and
 # silence on a box that bills by the hour is indistinguishable from a hang.
@@ -356,7 +369,7 @@ WANT_BACKBONES=$(( N_BATCHES * BATCH_SIZE ))
 say "5. design $WANT_BACKBONES backbones (60-85 aa), seed 20261214"
 SEED=20261214
 mkdir -p "$WORK/designs"
-N_BEFORE=$(find "$WORK/designs" -name '*.cif*' 2>/dev/null | wc -l)
+N_BEFORE=$(count_files "$WORK/designs" -name '*.cif*')
 DESIGN_T0=$(date +%s)
 heartbeat_start "designing"
 rfd3 design \
@@ -372,7 +385,7 @@ rfd3 design \
   || { heartbeat_stop; die "rfd3 design failed"; }
 heartbeat_stop
 DESIGN_ELAPSED=$(( $(date +%s) - DESIGN_T0 ))
-N_AFTER=$(find "$WORK/designs" -name '*.cif*' | wc -l)
+N_AFTER=$(count_files "$WORK/designs" -name '*.cif*')
 N_NEW=$(( N_AFTER - N_BEFORE ))
 printf 'designed %d new backbones in %dm%02ds\n' \
   "$N_NEW" $((DESIGN_ELAPSED / 60)) $((DESIGN_ELAPSED % 60))
@@ -429,7 +442,7 @@ done
 SEQ_ELAPSED=$(( $(date +%s) - SEQ_T0 ))
 # NOT '*.cif*': mpnn writes one FASTA per backbone as <name>.cif.fa, which that
 # glob matched, so this counted 500 "designed structures" for 400 of them.
-N_SEQ=$(find "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
+N_SEQ=$(count_files "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \))
 printf 'sequences for %d backbones in %dm%02ds: %d designed structures\n' \
   "$SEQ_OK" $((SEQ_ELAPSED / 60)) $((SEQ_ELAPSED % 60)) "$N_SEQ"
 [ "$SEQ_OK" -gt 0 ] || die "ProteinMPNN produced nothing. Without this the run
@@ -528,7 +541,7 @@ PROBE_ELAPSED=$(( $(date +%s) - PROBE_T0 ))
 # diffusion_batch_size=5 that is six files an example, so the measured cost per
 # fold came out six times too cheap and the budget guard projected a run six
 # times shorter than it was. The guard is only as safe as this count.
-N_PROBED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_PROBED=$(count_files "$WORK/folds" -maxdepth 2 -name '*_model.cif*')
 printf 'folded %d of 5 in %ds\n' "$N_PROBED" "$PROBE_ELAPSED"
 [ "$N_PROBED" -gt 0 ] || die "the probe produced no model files. Either every
 one early-stopped below the pLDDT threshold, or rf3 wrote somewhere else."
@@ -573,7 +586,7 @@ rf3 fold \
 still in $WORK/folds; re-running skips what is finished."; }
 heartbeat_stop
 FOLD_ELAPSED=$(( $(date +%s) - FOLD_T0 ))
-N_FOLDED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_FOLDED=$(count_files "$WORK/folds" -maxdepth 2 -name '*_model.cif*')
 printf 'folded %d sequences, %dm%02ds in this step\n' \
   "$N_FOLDED" $((FOLD_ELAPSED / 60)) $((FOLD_ELAPSED % 60))
 

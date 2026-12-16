@@ -102,6 +102,19 @@ WORK_SUBDIR="dq8-binder-complex"
 say() { printf '\n=== %s ===\n' "$*"; }
 die() { printf '\nFAILED: %s\n' "$*" >&2; exit 1; }
 
+count_files() {
+  # A count of files that are not there is 0, not an error. `find` exits 1 on a
+  # directory that does not exist, and under `set -o pipefail` that failure
+  # becomes the pipeline's, so the assignment fails and `set -e` kills the
+  # script - with NO message at all wherever stderr went to /dev/null. That is
+  # what stopped a billing pod twice on 16 Dec 2026, at `folds_target`, the one
+  # counted directory nothing creates in advance. It read exactly like rf3
+  # dying on the card, and rf3 had not been reached.
+  local dir="$1"; shift
+  [ -d "$dir" ] || { printf '0\n'; return 0; }
+  { find "$dir" "$@" 2>/dev/null || true; } | wc -l
+}
+
 # A heartbeat for the long steps. pip shows a real byte-level bar while it is
 # downloading, but "Installing collected packages" is minutes of silence, and
 # silence on a box that bills by the hour is indistinguishable from a hang.
@@ -426,8 +439,7 @@ python3 scripts/fold_controls.py target-input "$CAMPAIGN" \
 # Counted before, for the same reason as the fold probe: on a resumed run rf3
 # skips both of these and the elapsed time would be the cost of skipping them.
 # This is the only measurement anyone here has of a complex fold.
-N_TARGET_BEFORE=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' \
-  2>/dev/null | wc -l)
+N_TARGET_BEFORE=$(count_files "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*')
 TARGET_T0=$(date +%s)
 heartbeat_start "folding the target twice"
 rf3 fold \
@@ -439,7 +451,7 @@ rf3 fold \
   || { heartbeat_stop; echo "note: the target control did not run"; }
 heartbeat_stop
 TARGET_ELAPSED=$(( $(date +%s) - TARGET_T0 ))
-N_TARGET=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_TARGET=$(count_files "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*')
 N_TARGET_NEW=$(( N_TARGET - N_TARGET_BEFORE ))
 if [ "$N_TARGET_NEW" -gt 0 ]; then
   COMPLEX_MEASURED=1
@@ -491,7 +503,7 @@ BATCH_SIZE=5
 WANT_BACKBONES=$(( N_BATCHES * BATCH_SIZE ))
 say "5. design $WANT_BACKBONES backbones (50-70 aa), seed $SEED"
 mkdir -p "$WORK/designs"
-N_BEFORE=$(find "$WORK/designs" -name '*.cif*' 2>/dev/null | wc -l)
+N_BEFORE=$(count_files "$WORK/designs" -name '*.cif*')
 DESIGN_T0=$(date +%s)
 heartbeat_start "designing"
 rfd3 design \
@@ -507,7 +519,7 @@ rfd3 design \
   || { heartbeat_stop; die "rfd3 design failed"; }
 heartbeat_stop
 DESIGN_ELAPSED=$(( $(date +%s) - DESIGN_T0 ))
-N_AFTER=$(find "$WORK/designs" -name '*.cif*' | wc -l)
+N_AFTER=$(count_files "$WORK/designs" -name '*.cif*')
 N_NEW=$(( N_AFTER - N_BEFORE ))
 printf 'designed %d new backbones in %dm%02ds\n' \
   "$N_NEW" $((DESIGN_ELAPSED / 60)) $((DESIGN_ELAPSED % 60))
@@ -556,9 +568,8 @@ SEQ_SKIPPED=0
 # makes identical. This is the override for when you know they are done.
 # It still refuses to continue with an empty directory.
 if [ "${SKIP_SEQUENCES:-0}" = "1" ]; then
-  SEQ_ON_DISK=$(find "$WORK/sequences" -maxdepth 1 \
-    \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
-  SEQ_FASTAS=$(find "$WORK/sequences" -maxdepth 1 -name '*.fa' -size +0c | wc -l)
+  SEQ_ON_DISK=$(count_files "$WORK/sequences" -maxdepth 1 \( -name '*.cif' -o -name '*.cif.gz' \))
+  SEQ_FASTAS=$(count_files "$WORK/sequences" -maxdepth 1 -name '*.fa' -size +0c)
   echo "SKIP_SEQUENCES=1: taking what is in $WORK/sequences as final"
   echo "  $SEQ_ON_DISK designed structures, $SEQ_FASTAS FASTA files"
   [ "$SEQ_ON_DISK" -gt 0 ] || die "SKIP_SEQUENCES=1 but $WORK/sequences holds no
@@ -586,8 +597,7 @@ for cif in "$WORK"/designs/*.cif "$WORK"/designs/*.cif.gz; do
   # backbone 10 mark an unfinished backbone 1 as done.
   SEQ_BASE="$(basename "$cif")"
   SEQ_BASE="${SEQ_BASE%.gz}"
-  SEQ_WRITTEN=$(find "$WORK/sequences" -maxdepth 1 \
-    -name "${SEQ_BASE}_b*_d0.cif.gz" -size +0c 2>/dev/null | wc -l)
+  SEQ_WRITTEN=$(count_files "$WORK/sequences" -maxdepth 1 -name "${SEQ_BASE}_b*_d0.cif.gz" -size +0c)
   if [ -s "$WORK/sequences/$SEQ_BASE.fa" ] \
      && [ "$SEQ_WRITTEN" -ge 3 ]; then
     SEQ_SKIPPED=$(( SEQ_SKIPPED + 1 ))
@@ -619,7 +629,7 @@ else
 fi
 # NOT '*.cif*': mpnn writes one FASTA per backbone as <name>.cif.fa, which that
 # glob matched, so campaign 4 counted 500 "designed structures" for 400.
-N_SEQ=$(find "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
+N_SEQ=$(count_files "$WORK/sequences" \( -name '*.cif' -o -name '*.cif.gz' \))
 printf 'sequences for %d backbones in %dm%02ds: %d designed structures\n' \
   "$SEQ_OK" $((SEQ_ELAPSED / 60)) $((SEQ_ELAPSED % 60)) "$N_SEQ"
 [ $(( SEQ_OK + SEQ_SKIPPED )) -gt 0 ] || die "ProteinMPNN produced nothing, and
@@ -727,8 +737,7 @@ mkdir -p "$WORK/folds"
 # Counted BEFORE the probe. Without this the count is every prediction in the
 # directory, so a resumed run "probes" the four hundred already there in ten
 # seconds and measures a fold at zero.
-N_FOLDED_BEFORE=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' \
-  2>/dev/null | wc -l)
+N_FOLDED_BEFORE=$(count_files "$WORK/folds" -maxdepth 2 -name '*_model.cif*')
 PROBE_T0=$(date +%s)
 heartbeat_start "folding 5 to measure"
 rf3 fold \
@@ -749,7 +758,7 @@ PROBE_ELAPSED=$(( $(date +%s) - PROBE_T0 ))
 # diffusion_batch_size=5 that is six files an example, so the measured cost per
 # fold came out six times too cheap and the budget guard projected a run six
 # times shorter than it was. The guard is only as safe as this count.
-N_PROBE_AFTER=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_PROBE_AFTER=$(count_files "$WORK/folds" -maxdepth 2 -name '*_model.cif*')
 N_PROBED=$(( N_PROBE_AFTER - N_FOLDED_BEFORE ))
 printf 'folded %d new of 5 in %ds (%d predictions on disk)\n' \
   "$N_PROBED" "$PROBE_ELAPSED" "$N_PROBE_AFTER"
@@ -823,7 +832,7 @@ rf3 fold \
 still in $WORK/folds; re-running skips what is finished."; }
 heartbeat_stop
 FOLD_ELAPSED=$(( $(date +%s) - FOLD_T0 ))
-N_FOLDED=$(find "$WORK/folds" -maxdepth 2 -name '*_model.cif*' | wc -l)
+N_FOLDED=$(count_files "$WORK/folds" -maxdepth 2 -name '*_model.cif*')
 printf 'folded %d sequences, %dm%02ds in this step\n' \
   "$N_FOLDED" $((FOLD_ELAPSED / 60)) $((FOLD_ELAPSED % 60))
 
