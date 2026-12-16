@@ -919,3 +919,84 @@ def test_the_skip_marker_matches_what_mpnn_really_wrote(tmp_path):
     assert f"RUN {pending}" in out, (
         "an unfinished backbone was marked done by a finished one whose name "
         "it is a prefix of")
+
+
+def _step6(path):
+    """Step 6's skip logic, taken verbatim from the script."""
+    text = path.read_text()
+    start = text.index('if [ "${SKIP_SEQUENCES:-0}" = "1" ]; then')
+    end = text.index("SEQ_ELAPSED=$(( $(date +%s) - SEQ_T0 ))", start)
+    return text[start:end]
+
+
+def _run_step6(tmp_path, skip, designs=3, complete=0, half_done=0):
+    """complete: backbones with a FASTA and all three structures.
+    half_done: backbones with a FASTA but only one structure."""
+    work = tmp_path / "work"
+    seqs = work / "sequences"
+    seqs.mkdir(parents=True)
+    (work / "designs").mkdir()
+    for i in range(designs):
+        (work / "designs" / f"d{i}.cif.gz").write_bytes(b"x")
+    for i in range(complete):
+        (seqs / f"d{i}.cif.fa").write_text(">x\nMKV\n")
+        for b in range(3):
+            (seqs / f"d{i}.cif_b{b}_d0.cif.gz").write_bytes(b"x")
+    for i in range(complete, complete + half_done):
+        (seqs / f"d{i}.cif.fa").write_text(">x\nMKV\n")
+        (seqs / f"d{i}.cif_b0_d0.cif.gz").write_bytes(b"x")
+    harness = tmp_path / "step6.sh"
+    harness.write_text(
+        "set -euo pipefail\n"
+        'die() { printf "FATAL: %s\\n" "$*" >&2; exit 9; }\n'
+        'mpnn() { echo "MPNN RAN $*"; }\n'
+        f'WORK="{work}"\nSEQ_OK=0\nSEQ_SKIPPED=0\nSEQ_T0=$(date +%s)\n'
+        f'MPNN_CKPT=/dev/null\nSEED=1\nSKIP_SEQUENCES={skip}\n'
+        + _step6(path=COMPLEX_SCRIPT)
+        + 'printf "OK=%s SKIPPED=%s\\n" "$SEQ_OK" "$SEQ_SKIPPED"\n')
+    return subprocess.run(["bash", str(harness)], capture_output=True,
+                          text=True)
+
+
+def test_skip_sequences_runs_no_mpnn_at_all(tmp_path):
+    """The override Nikita asked for: the per-backbone inference can be wrong
+    about someone else's directory, and being wrong costs 25 minutes."""
+    done = _run_step6(tmp_path, skip=1, complete=3)
+    assert done.returncode == 0, done.stderr
+    assert "MPNN RAN" not in done.stdout
+    assert "SKIP_SEQUENCES=1: taking what is in" in done.stdout
+    assert "SKIPPED=9" in done.stdout   # 9 structures for 3 backbones
+
+
+def test_skip_sequences_refuses_an_empty_directory(tmp_path):
+    """Skipping into an empty directory would fold nothing and tar up a result
+    that looks finished. This is also what a wrong WORK looks like."""
+    done = _run_step6(tmp_path, skip=1)
+    assert done.returncode == 9
+    assert "holds no" in done.stderr
+    assert "WORK points somewhere else" in done.stderr
+
+
+def test_without_the_override_mpnn_still_runs(tmp_path):
+    """The flag must be opt-in: a normal run has to design sequences."""
+    done = _run_step6(tmp_path, skip=0)
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.count("MPNN RAN") == 3
+    assert "SKIPPED=0" in done.stdout
+
+
+def test_the_per_backbone_skip_still_works_without_the_override(tmp_path):
+    """Two of three backbones finished; only the third should be designed."""
+    done = _run_step6(tmp_path, skip=0, complete=2)
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.count("MPNN RAN") == 1
+    assert "SKIPPED=2" in done.stdout
+
+
+def test_a_backbone_interrupted_part_way_is_designed_again(tmp_path):
+    """A FASTA with only one of its three structures means mpnn was killed
+    mid-write. Counting that as done would silently shrink the sequence set."""
+    done = _run_step6(tmp_path, skip=0, complete=1, half_done=2)
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.count("MPNN RAN") == 2
+    assert "SKIPPED=1" in done.stdout
