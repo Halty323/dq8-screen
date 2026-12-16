@@ -380,3 +380,118 @@ def test_the_known_answer_control_does_not_publish():
     source = (Path(__file__).resolve().parents[1] / "scripts"
               / "known_answer_check.py").read_text()
     assert "publish=False" in source
+
+
+# ------------------------- campaign 5: comparison values pinned by content
+# Campaign 4 wrote the pilot's ten off-footprint values into campaign.yaml.
+# Campaign 5 compares against a hundred, and pins the published file by sha256
+# instead: for a hundred numbers that is the stronger provenance, not the
+# weaker, because a hundred numbers transcribed by hand can be mistyped.
+
+def _published(tmp_path: Path, values: list[float], *,
+               campaign_id: str = "prior-000000000000",
+               field: str = "off_footprint_A2") -> tuple[Path, str]:
+    path = tmp_path / "prior.json"
+    path.write_text(json.dumps({
+        "campaign_id": campaign_id,
+        "designs": [{field: v} for v in values]}, indent=2))
+    digest = __import__("hashlib").sha256(path.read_bytes()).hexdigest()
+    return path, digest
+
+
+def test_a_written_out_comparison_still_works(tmp_path):
+    """Campaign 4's form must keep working: its report has to keep reproducing."""
+    values, provenance = D._comparison_values(
+        {"pilot_off_footprint_A2": [1.0, 2.0, 3.0]}, "off_footprint_A2")
+    assert values == [1.0, 2.0, 3.0]
+    assert provenance["form"] == "written into campaign.yaml"
+    assert provenance["n"] == 3
+
+
+def test_a_pinned_comparison_is_read_and_verified(tmp_path):
+    path, digest = _published(tmp_path, [10.0, 20.0, 30.0])
+    values, provenance = D._comparison_values({"comparison_from_published": {
+        "file": str(path), "sha256": digest,
+        "campaign_id": "prior-000000000000"}}, "off_footprint_A2")
+    assert values == [10.0, 20.0, 30.0]
+    assert provenance["sha256"] == digest
+    assert provenance["n"] == 3
+
+
+def test_a_pinned_comparison_refuses_a_changed_file(tmp_path):
+    """The comparison a hypothesis was registered against cannot move."""
+    path, digest = _published(tmp_path, [10.0, 20.0, 30.0])
+    path.write_text(path.read_text().replace("30.0", "31.0"))
+    with pytest.raises(D.DesignError, match="does not match the sha256"):
+        D._comparison_values({"comparison_from_published": {
+            "file": str(path), "sha256": digest}}, "off_footprint_A2")
+
+
+def test_a_pinned_comparison_refuses_the_wrong_campaign(tmp_path):
+    path, digest = _published(tmp_path, [1.0], campaign_id="other-999999999999")
+    with pytest.raises(D.DesignError, match="pinned to"):
+        D._comparison_values({"comparison_from_published": {
+            "file": str(path), "sha256": digest,
+            "campaign_id": "prior-000000000000"}}, "off_footprint_A2")
+
+
+def test_a_pinned_comparison_refuses_a_missing_column(tmp_path):
+    path, digest = _published(tmp_path, [1.0])
+    with pytest.raises(D.DesignError, match="no column"):
+        D._comparison_values({"comparison_from_published": {
+            "file": str(path), "sha256": digest}}, "nonexistent_column")
+
+
+def test_a_hypothesis_without_comparison_values_is_refused():
+    with pytest.raises(D.DesignError, match="needs its comparison values"):
+        D._comparison_values({"prediction": "something"}, "off_footprint_A2")
+
+
+# --------------------------------------------- campaign 5: H2, the other half
+# H1 predicts shorter binders spill less; H2 predicts they also cover less.
+# Registering only the benefit would be the dishonest half of the experiment.
+
+def _h2_spec(tmp_path: Path, clearing: int, n: int, *,
+             declared: int | None = None) -> Path:
+    spec_path = _local_spec(tmp_path)
+    spec = yaml.safe_load(spec_path.read_text())
+    floor = spec["pass_criteria"]["min_coverage_A2"]
+    values = [floor + 1.0] * clearing + [floor - 100.0] * (n - clearing)
+    path, digest = _published(tmp_path, values, field="coverage_A2")
+    spec["hypotheses"] = {"H2_shorter_binders_cover_less": {
+        "prediction": "fewer clear the coverage floor",
+        "comparison_group": "the prior campaign",
+        "comparison_clearing": clearing if declared is None else declared,
+        "comparison_from_published": {
+            "file": str(path), "sha256": digest,
+            "campaign_id": "prior-000000000000",
+            "field": "coverage_A2", "threshold": floor}}}
+    spec_path.write_text(yaml.safe_dump(spec, sort_keys=True))
+    from dq8screen import footprint as F
+    digest2 = __import__("hashlib").sha256(F._canonical(spec).encode()).hexdigest()
+    (spec_path.parent / "published" / "campaign.registered.json").write_text(
+        json.dumps({"campaign_id": f"toy-publish-{digest2[:12]}",
+                    "definition_sha256": digest2, "definition": spec}))
+    return spec_path
+
+
+def test_h2_is_tested_against_the_pinned_proportion(tmp_path):
+    spec = _h2_spec(tmp_path, clearing=56, n=100)
+    _one_design(tmp_path / "designs", "0_model_0")
+    report = D.score_designs(spec, tmp_path / "designs",
+                             cache=tmp_path / "structures", publish=False)
+    h2 = report["H2_shorter_binders_cover_less"]
+    assert h2["clearing_there"] == 56 and h2["n_there"] == 100
+    assert h2["n_here"] == 1
+    assert h2["comparison_provenance"]["form"] == "pinned published file"
+    assert 0.0 <= h2["p"] <= 1.0
+    assert isinstance(h2["supported"], bool)
+
+
+def test_h2_refuses_a_declared_count_the_pinned_file_contradicts(tmp_path):
+    """The declared number and the pinned file must agree, or nothing is tested."""
+    spec = _h2_spec(tmp_path, clearing=56, n=100, declared=70)
+    _one_design(tmp_path / "designs", "0_model_0")
+    with pytest.raises(D.DesignError, match="declares 70"):
+        D.score_designs(spec, tmp_path / "designs",
+                        cache=tmp_path / "structures", publish=False)

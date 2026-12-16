@@ -38,6 +38,11 @@ be regenerated. A seed can only be added honestly before a definition is
 hashed; retrofitting one into a campaign already run would be a different
 campaign wearing the old one's id.
 
+> **This campaign has run.** It ran on 15 December 2026 and the result is in
+> [FOLD.md](FOLD.md): 0 of 100 passing, as registered, with the decoy control
+> passed, H1 supported, and the complex arm refused by its own control. Nothing
+> below was changed before or after the run.
+
 ## What has to be true for a design to pass
 
 Geometry, inherited unchanged from `dq8-cover-objective` at the weakest of four

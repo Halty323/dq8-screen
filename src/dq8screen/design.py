@@ -287,6 +287,66 @@ def map_design(design_res: list[Residue], reference: list[Residue], *,
 
 # ---------------------------------------------------------------- scoring
 
+def _comparison_values(hypothesis: dict, field: str) -> tuple[list[float], dict]:
+    """The numbers a registered hypothesis is tested against.
+
+    Two forms are accepted, and both put the values inside the campaign hash:
+
+      pilot_off_footprint_A2: [...]
+          Written out in campaign.yaml. Campaign 4 used this for the pilot's
+          ten, and it still works unchanged: that campaign's published report
+          must keep reproducing to the last digit.
+
+      comparison_from_published: {file, sha256, field}
+          The published results of an earlier campaign, pinned by content hash.
+          For a hundred values this is the stronger provenance, not the weaker:
+          a hundred numbers transcribed by hand can be mistyped and a sha256
+          cannot. The hash is verified here, so a comparison against a file
+          that has since changed fails loudly instead of quietly comparing
+          against something else.
+
+    `field` is the default column to read, and a pinned hypothesis may name a
+    different one.
+    """
+    if "pilot_off_footprint_A2" in hypothesis:
+        values = [float(v) for v in hypothesis["pilot_off_footprint_A2"]]
+        return values, {"form": "written into campaign.yaml",
+                        "n": len(values)}
+
+    pin = hypothesis.get("comparison_from_published")
+    if not pin:
+        raise DesignError(
+            "a registered hypothesis needs its comparison values, either as "
+            "pilot_off_footprint_A2 or as comparison_from_published")
+    path = Path(pin["file"])
+    if not path.is_file():
+        raise DesignError(f"H-comparison file {path} is missing")
+    raw = path.read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    if got != pin["sha256"]:
+        raise DesignError(
+            f"{path} does not match the sha256 registered for it.\n"
+            f"  registered: {pin['sha256']}\n"
+            f"  on disk:    {got}\n"
+            "The comparison this hypothesis was registered against has "
+            "changed, so the test cannot be run as registered.")
+    doc = json.loads(raw.decode())
+    if pin.get("campaign_id") and doc.get("campaign_id") != pin["campaign_id"]:
+        raise DesignError(
+            f"{path} was published by {doc.get('campaign_id')}, but this "
+            f"hypothesis is pinned to {pin['campaign_id']}")
+    column = pin.get("field", field)
+    try:
+        values = [float(d[column]) for d in doc["designs"]]
+    except KeyError as exc:
+        raise DesignError(
+            f"{path} has no column {column!r} to compare against") from exc
+    return values, {"form": "pinned published file",
+                    "file": str(path), "sha256": got,
+                    "campaign_id": doc.get("campaign_id"),
+                    "field": column, "n": len(values)}
+
+
 def score_designs(spec_path: str | Path, design_dir: str | Path, *,
                   cache: str | Path | None = None, publish: bool = True) -> dict:
     """Score every design in a directory against the registered objective.
@@ -387,6 +447,18 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
     size = np.array([r["binder_residues"] for r in rows], dtype=float)
     r_cov_size = (round(float(np.corrcoef(cov, size)[0, 1]), 4)
                   if len(rows) > 2 and cov.std() > 0 and size.std() > 0 else None)
+    # r(specificity, total buried area) is the second confounder this campaign
+    # registers for the geometry arm, and it had no code behind it until the
+    # first real run: the report carried one of the two. It is not expected to
+    # be near zero - the objective is built so that specificity falls when area
+    # is buried off the patch, which is the whole point of the pair - but it is
+    # registered with a limit, and a limit nothing computes is not a limit.
+    # Not `spec`: that name holds the campaign definition in this function.
+    specificity = np.array([r["specificity"] for r in rows], dtype=float)
+    buried = np.array([r["total_buried_A2"] for r in rows], dtype=float)
+    r_spec_buried = (round(float(np.corrcoef(specificity, buried)[0, 1]), 4)
+                     if len(rows) > 2 and specificity.std() > 0
+                     and buried.std() > 0 else None)
 
     report = {
         "campaign_id": campaign_id,
@@ -399,9 +471,13 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
         "expected_passing": crit.get("expected_passing_note"),
         "confounder": {
             "r_coverage_vs_binder_residues": r_cov_size,
+            "r_specificity_vs_total_buried_A2": r_spec_buried,
             "limit": crit.get("max_abs_confounder_correlation"),
             "pass": (None if r_cov_size is None
                      else abs(r_cov_size) < crit["max_abs_confounder_correlation"]),
+            "r_specificity_vs_total_buried_A2_pass": (
+                None if r_spec_buried is None
+                else abs(r_spec_buried) < crit["max_abs_confounder_correlation"]),
         },
         "best": rows[0] if rows else None,
         "designs": rows,
@@ -416,18 +492,55 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
     if h1 and len(rows) > 2:
         from . import fold as FO  # local: only campaigns with an H1 need it
         here = [r["off_footprint_A2"] for r in rows]
-        there = [float(v) for v in h1["pilot_off_footprint_A2"]]
+        there, provenance = _comparison_values(h1, "off_footprint_A2")
         result = FO.mann_whitney_u(here, there, alternative="less")
         result.update({
             "prediction": h1["prediction"],
             "this_campaign_median_A2": round(float(np.median(here)), 1),
             "comparison_median_A2": round(float(np.median(there)), 1),
             "comparison_group": h1.get("comparison_group"),
+            "comparison_provenance": provenance,
             "alpha": 0.05,
             "supported": bool(result["p"] < 0.05),
             "caveat": h1.get("caveat"),
         })
         report["H1_shorter_binders_spill_less"] = result
+
+    # H2 is the other half of the same experiment: shorter binders spill less
+    # (H1) AND cover less (H2). Registering only the benefit would be the
+    # dishonest half, so the cost is registered with its comparison numbers
+    # too, and both are read together - see the campaign file.
+    h2 = hypotheses.get("H2_shorter_binders_cover_less")
+    if h2 and rows:
+        from . import fold as FO
+        floor = float(crit["min_coverage_A2"])
+        there, provenance = _comparison_values(h2, "coverage_A2")
+        here_clearing = sum(1 for r in rows if r["coverage_A2"] >= floor)
+        there_clearing = sum(1 for v in there if v >= floor)
+        declared = h2.get("comparison_clearing")
+        if declared is not None and int(declared) != there_clearing:
+            raise DesignError(
+                f"H2 declares {declared} of the comparison campaign's designs "
+                f"clearing the coverage floor, but its pinned file has "
+                f"{there_clearing}. One of the two is wrong and the hypothesis "
+                "cannot be tested until it is known which.")
+        result = FO.fisher_exact_less(
+            here_clearing, len(rows) - here_clearing,
+            there_clearing, len(there) - there_clearing)
+        result.update({
+            "prediction": h2["prediction"],
+            "coverage_floor_A2": floor,
+            "clearing_here": here_clearing,
+            "n_here": len(rows),
+            "clearing_there": there_clearing,
+            "n_there": len(there),
+            "comparison_group": h2.get("comparison_group"),
+            "comparison_provenance": provenance,
+            "alpha": 0.05,
+            "supported": bool(result["p"] < 0.05),
+            "why_this_is_registered": h2.get("why_this_is_registered"),
+        })
+        report["H2_shorter_binders_cover_less"] = result
     if publish:
         published.mkdir(parents=True, exist_ok=True)
         (published / "designs.json").write_text(json.dumps(report, indent=2))

@@ -1,0 +1,41 @@
+{
+  "_comment": [
+    "Alignments for the reference structure's chains, from OpenProteinSet",
+    "(Ahdritz et al. 2023, 'OpenProteinSet: Training data for structural",
+    "biology at scale'), the published training set of OpenFold. It carries one",
+    "MSA per PDB chain, computed against UniRef90, BFD/UniClust30 and MGnify,",
+    "and it covers 1JK8 chain for chain - so the alignments this project needs",
+    "already exist and no search has to be run.",
+    "",
+    "Sizes and hashes are pinned for the same reason the checkpoints are: the",
+    "bucket does not publish either, and a truncated download of an a3m is not",
+    "a parse error, it is a shallower alignment. Hashed here 16 Dec 2026.",
+    "",
+    "The hhr/ files beside these in the bucket hold structural TEMPLATE hits",
+    "and are deliberately not listed: a template is coordinates, and handing",
+    "the model coordinates for the target is handing it the answer the complex",
+    "arm asks for.",
+    "",
+    "Chain C is the insulin peptide. Fourteen residues find almost nothing, and",
+    "its two 23-byte files are a query row and nothing else. That is expected",
+    "and recorded rather than hidden; the peptide is folded single-sequence."
+  ],
+  "bucket": "https://openfold.s3.amazonaws.com",
+  "prefix": "pdb",
+  "sources": ["uniref90_hits", "bfd_uniclust_hits", "mgnify_hits"],
+  "files": {
+    "1jk8_A/a3m/uniref90_hits.a3m": {"bytes": 3055322, "sha256": "bd80bc9b132d1df9d3cf2369bebf20eeecb394554861e36c51746e13fcaf5c07"},
+    "1jk8_A/a3m/bfd_uniclust_hits.a3m": {"bytes": 574322, "sha256": "c8191fd20c4a3fbf2f0f853a5e7ca717d750278d2f5284bce16e36ab9ed84f1b"},
+    "1jk8_A/a3m/mgnify_hits.a3m": {"bytes": 17648, "sha256": "e214ba81ce458b461425fb74d04bc5c08f26eeafcdb3416fa606ba1a7660c430"},
+    "1jk8_B/a3m/uniref90_hits.a3m": {"bytes": 3309346, "sha256": "4c1c9f4e2191dc6ae6079b96be50f0c739212b961562db38b7b0fc8d34a31d45"},
+    "1jk8_B/a3m/bfd_uniclust_hits.a3m": {"bytes": 572620, "sha256": "1c3e46ed701e16d64327eac9430f2015db1ccf8ce811c477cf82427fe5305585"},
+    "1jk8_B/a3m/mgnify_hits.a3m": {"bytes": 33723, "sha256": "e5207ae1aaac461beddb2819635990dc47f5825739e325f02ab4b6922e48f81d"},
+    "1jk8_C/a3m/uniref90_hits.a3m": {"bytes": 23, "sha256": "1d9ea275819e433cad5a9e8fd09c35e69dac008656a69438d351e837e5827130"},
+    "1jk8_C/a3m/bfd_uniclust_hits.a3m": {"bytes": 6303, "sha256": "cc4682f1a6ca6b36257f0693d6e9dfaef2b530609072db57dbd1a135080f4466"},
+    "1jk8_C/a3m/mgnify_hits.a3m": {"bytes": 23, "sha256": "1d9ea275819e433cad5a9e8fd09c35e69dac008656a69438d351e837e5827130"}
+  },
+  "measured_depth_after_cropping": {
+    "_comment": "rows that still cover the groove domain, as written 16 Dec 2026",
+    "note": "see campaigns/<campaign>/_work/msas/msa_report.json for a run's own counts"
+  }
+}

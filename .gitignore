@@ -19,7 +19,9 @@ peptide-data
 # complaining.
 /dq8-pilot/
 /dq8-binder-fold/
+/dq8-binder-complex/
 /dq8-assets/
+/dq8-msas/
 
 # Editable install metadata
 *.egg-info/

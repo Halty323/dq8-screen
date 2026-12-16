@@ -113,7 +113,9 @@ def binder_from_design(path: str | Path, ref_complex: list[S.Residue], *,
 def fold_inputs(spec_path: str | Path, seq_dir: str | Path,
                 out_path: str | Path, *, mode: str = "monomer",
                 cache: str | Path | None = None,
-                limit: int | None = None) -> dict:
+                limit: int | None = None,
+                msa_dir: str | Path | None = None,
+                names: list[str] | None = None) -> dict:
     """Write RF3's input JSON for every designed sequence in `seq_dir`.
 
     `mode` is "monomer" - the binder alone, which is the self-consistency
@@ -126,6 +128,21 @@ def fold_inputs(spec_path: str | Path, seq_dir: str | Path,
     ...}]}` that ships as an example elsewhere in the same package is for a
     different consumer and raises KeyError here. `sequence`/`id` are accepted
     as aliases of `seq`/`chain_id`.
+
+    `msa_dir` attaches an alignment to each TARGET chain in complex mode, as
+    `msa_path` on that component - a key `InferenceInput.from_json_dict` reads
+    and passes to atomworks, which loads it in preference to searching its own
+    directories. The binder never gets one and there is none to give it: a de
+    novo sequence has no homologs, and the self-consistency measurement would
+    be meaningless if it did. This is why campaign 4's complex arm could not be
+    interpreted - RF3 folded the target itself to 18.5 A single-sequence - and
+    it is a sequence alignment, not a template: no coordinate is passed.
+
+    `names` restricts the output to a given list of designs, which is how the
+    complex arm folds a registered slate instead of everything in `seq_dir`.
+    A name that is not there is reported in `missing` rather than skipped
+    silently: the slate is chosen by a registered rule and a slate that quietly
+    shrinks is a different slate.
     """
     if mode not in ("monomer", "complex"):
         raise FoldError(f"mode must be monomer or complex, not {mode!r}")
@@ -149,9 +166,40 @@ def fold_inputs(spec_path: str | Path, seq_dir: str | Path,
             f"{', '.join(S.STRUCTURE_SUFFIXES)}. ProteinMPNN writes these only "
             "with --write_structures 1.")
 
+    # Alignments, if any were asked for. Absolute paths: rf3 runs with its own
+    # working directory and a relative msa_path would simply not be found -
+    # and a chain whose alignment is not found is folded single-sequence with
+    # no error, which is the failure this is here to end.
+    alignments: dict[str, str] = {}
+    if msa_dir is not None:
+        if mode != "complex":
+            raise FoldError(
+                "msa_dir is only for the complex arm. The monomer arm folds "
+                "the binder alone, a de novo sequence with no homologs, and "
+                "there is no alignment to give it.")
+        msa_dir = Path(msa_dir)
+        for ref_chain in kept:
+            candidate = msa_dir / f"{ref_chain}.a3m"
+            if candidate.is_file():
+                alignments[ref_chain] = str(candidate.resolve())
+        if not alignments:
+            raise FoldError(
+                f"msa_dir {msa_dir} holds no alignment for any target chain "
+                f"(looked for {', '.join(c + '.a3m' for c in kept)}). Folding "
+                "the complex without them is what campaign 4 already did, and "
+                "its target control refused the arm; run scripts/fetch_msas.py "
+                "first.")
+
     by_name = {p.stem.replace(".cif", ""): p for p in paths}
     seed = int(spec["fold"]["seed"])
-    order = _seeded_order(sorted(by_name), seed)
+    missing: list[str] = []
+    if names is None:
+        order = _seeded_order(sorted(by_name), seed)
+    else:
+        # The slate's own order is kept: it was fixed by the registered rule,
+        # and re-shuffling it would undo the cut order the budget guard needs.
+        order = [n for n in names if n in by_name]
+        missing = [n for n in names if n not in by_name]
 
     entries, errors = [], []
     for name in order:
@@ -167,11 +215,16 @@ def fold_inputs(spec_path: str | Path, seq_dir: str | Path,
                        "chain_type": POLYPEPTIDE_L}]
         if mode == "complex":
             # Chain letters here are RF3's, not 1JK8's. The scorer finds the
-            # target by sequence afterwards and never reads them back.
-            for letter, (_, residues) in zip("BCD", kept.items()):
-                components.append({"seq": S.sequence(residues),
-                                   "chain_id": letter,
-                                   "chain_type": POLYPEPTIDE_L})
+            # target by sequence afterwards and never reads them back - but an
+            # alignment is named by the REFERENCE's chain letter, because that
+            # is the chain it was computed for.
+            for letter, (ref_chain, residues) in zip("BCD", kept.items()):
+                component = {"seq": S.sequence(residues),
+                             "chain_id": letter,
+                             "chain_type": POLYPEPTIDE_L}
+                if ref_chain in alignments:
+                    component["msa_path"] = alignments[ref_chain]
+                components.append(component)
         entries.append({"name": f"{name}__{mode}", "components": components})
         if limit is not None and len(entries) >= limit:
             break
@@ -187,7 +240,12 @@ def fold_inputs(spec_path: str | Path, seq_dir: str | Path,
     out_path.write_text(json.dumps(entries, indent=2))
     return {"campaign_id": registered["campaign_id"], "mode": mode,
             "written": len(entries), "refused": errors,
-            "order_seed": seed, "path": str(out_path)}
+            "order_seed": seed, "path": str(out_path),
+            "alignments": alignments,
+            "slate": None if names is None else list(names),
+            "missing_from_slate": missing,
+            "chains_without_an_alignment": [c for c in kept
+                                            if c not in alignments]}
 
 
 # ------------------------------------------------------- self-consistency
@@ -399,6 +457,53 @@ def mann_whitney_u(a, b, *, alternative: str = "less") -> dict:
             "n_a": n1, "n_b": n2}
 
 
+def fisher_exact_less(a: int, b: int, c: int, d: int) -> dict:
+    """One-sided Fisher exact test on a 2x2 table, exact and numpy-free.
+
+        rows    = the two campaigns
+        columns = clears the criterion / does not
+        a, b    = this campaign: clearing, not clearing
+        c, d    = the comparison campaign: clearing, not clearing
+
+    The alternative is that THIS campaign's proportion is LOWER, so the p-value
+    is the hypergeometric probability of `a` or fewer successes in the first
+    row given both margins. Summed with math.comb, which is exact integer
+    arithmetic: no approximation, no scipy, and no normal limit to worry about
+    at these counts.
+
+    Why Fisher rather than a binomial test against 0.56: the comparison
+    proportion is itself an estimate from a hundred designs, and a binomial
+    test would treat it as known and claim more significance than the data
+    carry.
+    """
+    for name, value in (("a", a), ("b", b), ("c", c), ("d", d)):
+        if int(value) != value or value < 0:
+            raise FoldError(f"Fisher exact needs non-negative counts; {name}={value!r}")
+    a, b, c, d = int(a), int(b), int(c), int(d)
+    row1, row2 = a + b, c + d
+    col1, total = a + c, a + b + c + d
+    if row1 == 0 or row2 == 0 or col1 == 0 or (b + d) == 0:
+        # A margin of zero leaves nothing to test: every table with these
+        # margins is the observed one.
+        return {"p": 1.0, "table": [[a, b], [c, d]],
+                "proportion_here": (a / row1) if row1 else None,
+                "proportion_there": (c / row2) if row2 else None,
+                "alternative": "less",
+                "note": "a zero margin leaves only one possible table"}
+
+    def prob(k: int) -> float:
+        return (math.comb(row1, k) * math.comb(row2, col1 - k)
+                / math.comb(total, col1))
+
+    lo = max(0, col1 - row2)
+    p = sum(prob(k) for k in range(lo, a + 1))
+    return {"p": round(float(min(1.0, max(0.0, p))), 6),
+            "table": [[a, b], [c, d]],
+            "proportion_here": round(a / row1, 4),
+            "proportion_there": round(c / row2, 4),
+            "alternative": "less"}
+
+
 def _corr(x, y) -> float | None:
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -450,10 +555,23 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
     and "scramble" is the registered decoy control - the same thresholds, on
     shuffled sequences, with a positional correspondence instead of an
     alignment (see scramble_consistency).
+
+    "scramble_complex" is campaign 5's second decoy, and the one nothing in
+    this project had ever run: a shuffled binder folded WITH the target,
+    through the complex path, to find out whether ipTM and the interface PAE
+    tell a designed binder from a shuffle of it. If they do not, a confident
+    complex means two chains were given to the model and the complex arm is not
+    a screen. Its registered verdict is the CONFIDENCE conjunction - ipTM and
+    interface PAE - not the full pass, because the full pass also contains
+    geometry thresholds a shuffle was never going to clear and clearing those
+    is not what would invalidate the arm.
     """
-    if mode not in ("monomer", "complex", "scramble"):
+    if mode not in ("monomer", "complex", "scramble", "scramble_complex"):
         raise FoldError(
-            f"mode must be monomer, complex or scramble, not {mode!r}")
+            "mode must be monomer, complex, scramble or scramble_complex, "
+            f"not {mode!r}")
+    is_complex = mode in ("complex", "scramble_complex")
+    is_scramble = mode in ("scramble", "scramble_complex")
     spec_path = Path(spec_path)
     root = spec_path.parent
     spec = yaml.safe_load(spec_path.read_text())
@@ -475,7 +593,7 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
     # by anything independent. None of this is needed for the monomer arm,
     # where there is no target in the prediction to measure against.
     geom = None
-    if mode == "complex":
+    if is_complex:
         meth = spec["method"]
         fp = json.loads(Path(spec["inherits"]["footprint_file"]).read_text())
         labels = [f"{r.chain}/{r.resid}/{r.name}" for r in ref_complex]
@@ -515,13 +633,13 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
             predicted = S.read_structure(found["model"])
             placed = None
-            if mode == "complex":
+            if is_complex:
                 placed = map_design(
                     predicted, ref_complex,
                     max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
                 predicted = placed["binder"]
             sc = (scramble_consistency(predicted, design_binder["binder"])
-                  if mode == "scramble"
+                  if is_scramble
                   else self_consistency(predicted, design_binder["binder"]))
         except (FoldError, DesignError, S.StructureError) as exc:
             errors.append({"design": name, "example_id": example_id,
@@ -577,6 +695,8 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             row["interface_pae_ok"] = bool(
                 row["interface_pae_A"] is not None
                 and row["interface_pae_A"] <= crit["max_interface_pae_A"])
+            row["confident_interface"] = bool(
+                row["iptm_ok"] and row["interface_pae_ok"])
             row["folds"] = bool(
                 row["folds"] and row["iptm_ok"] and row["interface_pae_ok"]
                 and row["predicted_complex_clears_geometry"])
@@ -606,7 +726,7 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 "min_coverage_A2": crit["min_coverage_A2"],
                 "min_specificity": crit["min_specificity"],
                 "max_hard_clashes": crit["max_hard_clashes"]}
-               if mode == "complex" else
+               if is_complex else
                {"not_applied_in_this_arm": [
                    "min_iptm", "max_interface_pae_A",
                    "predicted_complex_must_clear_geometry"]}),
@@ -622,24 +742,39 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
         "expected_passing": crit.get("expected_passing_note"),
         "predictions": rows,
     }
-    if mode == "scramble":
+    if is_scramble:
         # The verdict the control was registered with, stated here so that a
         # reader does not have to apply it by eye to a table of ten rows.
-        folding = report["folding"]
+        if mode == "scramble":
+            registered_n = 10
+            clearing = report["folding"]
+            limit = ("more than one of ten clearing the self-consistency "
+                     "filter means the filter is not discriminating and the "
+                     "monomer arm fails as a screen, whatever the designs "
+                     "scored")
+            measures = "the self-consistency filter"
+        else:
+            registered_n = 5
+            clearing = sum(1 for r in rows if r.get("confident_interface"))
+            limit = ("more than one of five clearing BOTH ipTM >= "
+                     f"{crit['min_iptm']} and worst interface PAE <= "
+                     f"{crit['max_interface_pae_A']} means the complex "
+                     "confidence filter does not tell a designed binder from a "
+                     "shuffle of it, and the complex arm fails as a screen "
+                     "whatever the designs scored")
+            measures = "the complex confidence filter (ipTM and interface PAE)"
         report["decoy"] = {
-            "registered_limit":
-                "more than one of ten clearing the self-consistency filter "
-                "means the filter is not discriminating and the monomer arm "
-                "fails as a screen, whatever the designs scored",
+            "registered_limit": limit,
+            "measures": measures,
             "scrambles_scored": len(rows),
-            "scrambles_clearing_the_filter": folding,
-            "filter_discriminates": bool(folding <= 1),
+            "scrambles_clearing_the_filter": clearing,
+            "filter_discriminates": bool(clearing <= 1),
             "correspondence": "positional, not aligned - see scramble_consistency",
         }
-        if len(rows) != 10:
+        if len(rows) != registered_n:
             report["decoy"]["caveat"] = (
-                f"the limit was registered for ten decoys and {len(rows)} were "
-                "scored; read it as a rate, not as a count")
+                f"the limit was registered for {registered_n} decoys and "
+                f"{len(rows)} were scored; read it as a rate, not as a count")
 
     for key in ("r_rmsd_vs_binder_residues", "r_plddt_vs_binder_residues"):
         value = report["confounder"][key]
@@ -654,6 +789,268 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             writer.writeheader()
             writer.writerows(rows)
     return report
+
+
+def complex_slate(spec_path: str | Path, *, mode: str = "monomer") -> dict:
+    """Which designs the complex arm folds, by the rule registered in the file.
+
+    WHY THIS IS NOT `survivors`. Campaign 4 gated its complex arm on designs
+    clearing every geometry threshold AND the monomer filter. Zero designs
+    cleared the geometry thresholds - exactly as that campaign had predicted in
+    advance - so the complex arm would have folded nothing even if its target
+    control had passed. A measurement behind a gate expected to be empty is not
+    a measurement, so campaign 5 registers three parts instead, and this
+    function is that rule:
+
+      survivors  every design clearing all three geometry thresholds and the
+                 monomer filter, folded first. Still expected to be empty.
+      best       the `fold.complex_slate.best` designs with the highest
+                 specificity among those whose sequence folds. SELECTED on
+                 specificity, which the complex arm then re-measures, so its
+                 numbers describe the best designs and not the population.
+      random     `fold.complex_slate.random` designs drawn by the registered
+                 seed from the same eligible set, with no reference to any
+                 score. This is the unbiased arm.
+
+    The three are returned separately and must be reported separately. A
+    design can appear in only one of them: survivors take precedence, then
+    best, then random, so pooling them by accident is not possible.
+
+    Eligibility is the monomer filter alone. One sequence per design is enough,
+    and the one kept is the design's best-folding sequence.
+    """
+    spec_path = Path(spec_path)
+    root = spec_path.parent
+    spec = yaml.safe_load(spec_path.read_text())
+    slate_spec = (spec.get("fold") or {}).get("complex_slate")
+    if not slate_spec:
+        raise FoldError(
+            "this campaign registers no fold.complex_slate. Campaign 4's rule "
+            "is `survivors`; do not invent a slate for a campaign that did not "
+            "register one.")
+
+    published = root / "published"
+    geometry_path = published / "designs.json"
+    folds_path = published / f"folds_{mode}.json"
+    for path in (geometry_path, folds_path):
+        if not path.is_file():
+            raise FoldError(f"{path} is missing; score that arm first")
+
+    geometry = json.loads(geometry_path.read_text())
+    folds = json.loads(folds_path.read_text())
+    by_backbone = {design_stem(d["design"]): d for d in geometry["designs"]}
+    passing_backbones = {k for k, d in by_backbone.items() if d["passes"]}
+
+    # One entry per DESIGN (one sequence), keeping the best-folding sequence of
+    # each. Several sequences of one backbone would be several copies of the
+    # same geometry in the slate.
+    best_sequence: dict[str, dict] = {}
+    for row in folds["predictions"]:
+        if not row.get("folds"):
+            continue
+        prior = best_sequence.get(row["design"])
+        if prior is None or row["self_consistency_rmsd_A"] < prior["self_consistency_rmsd_A"]:
+            best_sequence[row["design"]] = row
+
+    eligible = []
+    for name, row in best_sequence.items():
+        backbone = row["backbone"]
+        geom = by_backbone.get(backbone)
+        if geom is None:
+            raise FoldError(
+                f"{name} folds on backbone {backbone}, which is not in "
+                "designs.json. The geometry and fold arms disagree about which "
+                "designs exist.")
+        eligible.append({"design": name, "backbone": backbone,
+                         "self_consistency_rmsd_A": row["self_consistency_rmsd_A"],
+                         "specificity": geom["specificity"],
+                         "coverage_A2": geom["coverage_A2"],
+                         "clashes_full_structure": geom["clashes_full_structure"],
+                         "passes_geometry": bool(geom["passes"])})
+
+    taken: set[str] = set()
+    survivor_rows = sorted((e for e in eligible if e["backbone"] in passing_backbones),
+                          key=lambda e: e["design"])
+    taken.update(e["design"] for e in survivor_rows)
+
+    n_best = int(slate_spec["best"])
+    ranked = sorted((e for e in eligible if e["design"] not in taken),
+                    key=lambda e: (-e["specificity"], e["design"]))
+    best_rows = ranked[:n_best]
+    taken.update(e["design"] for e in best_rows)
+
+    n_random = int(slate_spec["random"])
+    remaining = sorted(e["design"] for e in eligible if e["design"] not in taken)
+    drawn = _seeded_order(remaining, int(spec["fold"]["seed"]))[:n_random]
+    chosen = set(drawn)
+    random_rows = [e for e in eligible if e["design"] in chosen]
+    random_rows.sort(key=lambda e: drawn.index(e["design"]))
+
+    return {
+        "campaign_id": _registered(root, spec)["campaign_id"],
+        "eligible": len(eligible),
+        "backbones_passing_geometry": len(passing_backbones),
+        "survivors": survivor_rows,
+        "best": best_rows,
+        "random": random_rows,
+        "order": ([e["design"] for e in survivor_rows]
+                  + [e["design"] for e in best_rows]
+                  + [e["design"] for e in random_rows]),
+        "ranking": slate_spec.get("ranking"),
+        "registered_best": n_best,
+        "registered_random": n_random,
+        # If there are not enough eligible designs to fill both, say so here
+        # rather than leaving a reader to infer it from two list lengths. An
+        # empty random slate means H4 cannot be tested at all, which is a
+        # reportable condition and not a quiet zero.
+        "short_of_the_registered_best": max(0, n_best - len(best_rows)),
+        "short_of_the_registered_random": max(0, n_random - len(random_rows)),
+        "random_slate_is_empty": not random_rows,
+        "note": ("The best slate is selected on specificity and the random "
+                 "slate is not. Report them separately; they do not answer the "
+                 "same question and pooling them would turn a selected sample "
+                 "into a claim about the population."),
+    }
+
+
+def complex_arm_report(spec_path: str | Path) -> dict:
+    """The complex arm's result, with the two slates kept apart, and H4.
+
+    Three registered things live here and nowhere else:
+
+      - the best slate and the random slate are reported SEPARATELY. The best
+        slate is selected on specificity, which this arm re-measures, so
+        pooling the two would turn a selected sample into a claim about the
+        population.
+      - H4: fewer than half of the RANDOM slate clears both ipTM and the
+        interface PAE. Tested on the random slate only, for the same reason.
+      - whether the arm is interpretable at all. The target control decides
+        that, and a campaign whose control refused the arm must report the
+        criteria as NOT APPLIED rather than apply them with a caveat.
+    """
+    spec_path = Path(spec_path)
+    root = spec_path.parent
+    spec = yaml.safe_load(spec_path.read_text())
+    registered = _registered(root, spec)
+    folds_path = root / "published" / "folds_complex.json"
+    if not folds_path.is_file():
+        raise FoldError(f"{folds_path} is missing; score the complex arm first")
+
+    slate = complex_slate(spec_path)
+    folds = json.loads(folds_path.read_text())
+    by_design = {r["design"]: r for r in folds["predictions"]}
+
+    def arm(rows: list[dict], label: str) -> dict:
+        scored = [by_design[e["design"]] for e in rows
+                  if e["design"] in by_design]
+        missing = [e["design"] for e in rows if e["design"] not in by_design]
+        confident = [r for r in scored if r.get("confident_interface")]
+        geometry = [r for r in scored
+                    if r.get("predicted_complex_clears_geometry")]
+        placements = [r["predicted_frame_rmsd_A"] for r in scored
+                      if r.get("predicted_frame_rmsd_A") is not None]
+        return {
+            "slate": label,
+            "designs_in_the_slate": len(rows),
+            "scored": len(scored),
+            "not_predicted": missing,
+            "clearing_iptm_and_interface_pae": len(confident),
+            "predicted_complex_clearing_geometry": len(geometry),
+            "passing_every_criterion": sum(1 for r in scored if r["folds"]),
+            "median_predicted_coverage_A2": _median(
+                [r["predicted_coverage_A2"] for r in scored], 1),
+            "median_predicted_specificity": _median(
+                [r["predicted_specificity"] for r in scored], 4),
+            "median_predicted_off_footprint_A2": _median(
+                [r["predicted_off_footprint_A2"] for r in scored], 1),
+            "median_target_recovery_rmsd_A": _median(placements, 3),
+            "designs": [r["design"] for r in scored],
+        }
+
+    report = {
+        "campaign_id": registered["campaign_id"],
+        "survivors": arm(slate["survivors"], "survivors"),
+        "best": arm(slate["best"], "best (selected on specificity)"),
+        "random": arm(slate["random"], "random (seeded, unselected)"),
+        "selection_note": slate["note"],
+    }
+
+    h4 = (spec.get("hypotheses") or {}).get("H4_most_complexes_are_not_confident")
+    if h4:
+        random_arm = report["random"]
+        n = random_arm["scored"]
+        confident = random_arm["clearing_iptm_and_interface_pae"]
+        result = {
+            "prediction": h4["prediction"],
+            "tested_on": "the random slate only",
+            "scored": n,
+            "clearing_both": confident,
+            "proportion": round(confident / n, 4) if n else None,
+            "registered_threshold": 0.5,
+            "basis": h4.get("basis"),
+            "if_contradicted": h4.get("if_contradicted"),
+        }
+        if n == 0:
+            result["supported"] = None
+            result["note"] = (
+                "the random slate is empty, so H4 could not be tested. This is "
+                "not a zero: nothing was measured.")
+        else:
+            result["supported"] = bool(confident / n < 0.5)
+        report["H4_most_complexes_are_not_confident"] = result
+
+    (root / "published" / "complex_arm.json").write_text(
+        json.dumps(report, indent=2))
+    return report
+
+
+def _median(values: list, digits: int):
+    clean = [v for v in values if v is not None]
+    if not clean:
+        return None
+    return round(float(np.median(clean)), digits)
+
+
+def cut_slate(slate: dict, budget: int, *, floor: int = 5) -> dict:
+    """Shrink a slate to `budget` complexes in the registered cut order.
+
+    Registered order: the best slate is cut first, then the random slate,
+    neither below `floor`, and survivors are never cut - a design that cleared
+    every geometry threshold is the whole point of the arm. If the floors
+    together do not fit, the caller is told to report the complex arm as NOT
+    RUN rather than run it partially, because a three-design slate answers
+    nothing and would be quoted as though it had.
+    """
+    survivors = list(slate["survivors"])
+    best = list(slate["best"])
+    random_rows = list(slate["random"])
+    floor_best = min(floor, len(best))
+    floor_random = min(floor, len(random_rows))
+
+    if budget < len(survivors) + floor_best + floor_random:
+        return {"fits": False, "survivors": survivors, "best": [], "random": [],
+                "order": [], "budget": budget,
+                "minimum_needed": len(survivors) + floor_best + floor_random,
+                "verdict": ("THE COMPLEX ARM IS NOT RUN. The budget does not "
+                            "hold the registered floor of five best, five "
+                            "random and every survivor.")}
+
+    # Cut the best slate until the whole thing fits, but not below its floor:
+    # `budget - survivors - the FULL random slate` is how much room the best
+    # slate has while the random slate is still whole.
+    keep_best = min(len(best),
+                    max(floor_best, budget - len(survivors) - len(random_rows)))
+    best = best[:keep_best]
+    keep_random = min(len(random_rows), budget - len(survivors) - len(best))
+    random_rows = random_rows[:keep_random]
+    return {"fits": True, "survivors": survivors, "best": best,
+            "random": random_rows, "budget": budget,
+            "order": ([e["design"] for e in survivors]
+                      + [e["design"] for e in best]
+                      + [e["design"] for e in random_rows]),
+            "cut_best": len(slate["best"]) - len(best),
+            "cut_random": len(slate["random"]) - len(random_rows),
+            "verdict": "within budget"}
 
 
 def scramble(sequence: str, seed: int) -> str:
@@ -672,8 +1069,31 @@ def scramble(sequence: str, seed: int) -> str:
 
 def write_scramble_inputs(spec_path: str | Path, seq_dir: str | Path,
                           out_path: str | Path, *, count: int = 10,
-                          cache: str | Path | None = None) -> dict:
-    """Input JSON for the scramble decoy control."""
+                          cache: str | Path | None = None,
+                          mode: str = "monomer",
+                          msa_dir: str | Path | None = None) -> dict:
+    """Input JSON for the scramble decoy control.
+
+    `mode="monomer"` is campaign 4's decoy: a shuffled binder folded alone and
+    compared with the backbone it was shuffled from. It passed - shuffles at a
+    median 14.17 A against the designs' 0.94 A - and it is the only decoy this
+    project has ever run that did not break the arm it tested.
+
+    `mode="complex"` is new in campaign 5 and is the control that matters most
+    there. A shuffled binder is folded WITH the target, through the complex
+    path and with the same alignments, and its ipTM and interface PAE are
+    compared with the designs'. If a shuffle scores as confidently as a design,
+    then a confident complex means "two chains were given to the model" and not
+    "these two chains bind". The complex arm would then be the fourth bulk-property
+    screen in this project rather than the fix for the third. Nothing here has
+    ever tested that: campaign 4's decoy covered the monomer arm only.
+
+    The scramble seed is `fold.seed + offset`, the same for both modes, so a
+    design scrambled for the monomer decoy and for the complex decoy gets the
+    SAME shuffled sequence when it holds the same place in the seeded order.
+    """
+    if mode not in ("monomer", "complex"):
+        raise FoldError(f"mode must be monomer or complex, not {mode!r}")
     spec_path = Path(spec_path)
     spec = yaml.safe_load(spec_path.read_text())
     root = spec_path.parent
@@ -683,7 +1103,25 @@ def write_scramble_inputs(spec_path: str | Path, seq_dir: str | Path,
     cache_dir = Path(cache) if cache else root / "_work" / "structures"
     ref_path = F.fetch(spec["reference"]["pdb_id"], cache_dir)
     ref_by = S.by_chain(S.parse_pdb(ref_path.read_text()))
-    ref_complex = [r for rs in _groove_residues(ref_by, spec).values() for r in rs]
+    kept = _groove_residues(ref_by, spec)
+    ref_complex = [r for rs in kept.values() for r in rs]
+
+    alignments: dict[str, str] = {}
+    if msa_dir is not None:
+        if mode != "complex":
+            raise FoldError(
+                "msa_dir is only for the complex decoy. The monomer decoy "
+                "folds a shuffled binder alone and has no target to align.")
+        for ref_chain in kept:
+            candidate = Path(msa_dir) / f"{ref_chain}.a3m"
+            if candidate.is_file():
+                alignments[ref_chain] = str(candidate.resolve())
+        if not alignments:
+            raise FoldError(
+                f"msa_dir {msa_dir} holds no alignment for any target chain. "
+                "The complex decoy must be folded through the SAME path as the "
+                "designs, alignments included, or it is not a control on that "
+                "path; run scripts/fetch_msas.py first.")
 
     designs = {}
     for pattern in S.STRUCTURE_SUFFIXES:
@@ -698,17 +1136,26 @@ def write_scramble_inputs(spec_path: str | Path, seq_dir: str | Path,
                                      max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
         except (FoldError, DesignError, S.StructureError):
             continue
-        entries.append({
-            "name": f"{name}__scramble",
-            "components": [{"seq": scramble(got["sequence"], seed + offset),
-                            "chain_id": "A", "chain_type": POLYPEPTIDE_L}],
-        })
+        components = [{"seq": scramble(got["sequence"], seed + offset),
+                       "chain_id": "A", "chain_type": POLYPEPTIDE_L}]
+        if mode == "complex":
+            for letter, (ref_chain, residues) in zip("BCD", kept.items()):
+                component = {"seq": S.sequence(residues), "chain_id": letter,
+                             "chain_type": POLYPEPTIDE_L}
+                if ref_chain in alignments:
+                    component["msa_path"] = alignments[ref_chain]
+                components.append(component)
+        suffix = "scramble" if mode == "monomer" else "scramble_complex"
+        entries.append({"name": f"{name}__{suffix}", "components": components})
     if not entries:
         raise FoldError(f"no sequences to scramble in {seq_dir}")
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(entries, indent=2))
-    return {"written": len(entries), "order_seed": seed, "path": str(out_path)}
+    return {"written": len(entries), "order_seed": seed, "path": str(out_path),
+            "mode": mode, "alignments": alignments,
+            "chains_without_an_alignment": [c for c in kept
+                                            if c not in alignments]}
 
 
 def groove_rmsd(prediction: list[S.Residue], reference: list[S.Residue], *,

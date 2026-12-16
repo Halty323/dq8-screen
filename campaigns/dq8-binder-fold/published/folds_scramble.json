@@ -1,0 +1,2519 @@
+{
+  "campaign_id": "dq8-binder-fold-bc136b1ae82c",
+  "mode": "scramble",
+  "predictions_scored": 10,
+  "predictions_missing": 390,
+  "early_stopped": 0,
+  "failures": [
+    {
+      "design": "designs_dq8-binder-fold_0_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_0_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_10_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_11_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_11_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_12_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_12_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_13_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_13_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_14_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_15_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_15_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_16_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_16_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_17_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_18_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_19_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_19_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_1_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_2_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_2_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_3_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_3_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_4_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_5_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_5_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_6_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_6_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_7_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_2_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_8_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_8_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_0_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_0_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_0_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_0_b3_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_0_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_1_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_1_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_1_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_1_b3_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_1_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_2_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_2_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_2_b3_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_2_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_3_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_3_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_3_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_3_b3_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_3_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_4_b0_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_4_b1_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_4_b2_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_4_b3_d0",
+      "example_id": "designs_dq8-binder-fold_9_model_4_b3_d0__scramble",
+      "error": "no output directory",
+      "early_stopped": false
+    }
+  ],
+  "folding": 0,
+  "backbones_with_a_folding_sequence": 0,
+  "backbones_seen": 10,
+  "thresholds": {
+    "max_self_consistency_rmsd_A": 2.0,
+    "min_overall_plddt": 0.8,
+    "plddt_scale": "0-1, not 0-100",
+    "not_applied_in_this_arm": [
+      "min_iptm",
+      "max_interface_pae_A",
+      "predicted_complex_must_clear_geometry"
+    ]
+  },
+  "confounder": {
+    "r_rmsd_vs_binder_residues": 0.0259,
+    "r_plddt_vs_binder_residues": -0.5632,
+    "limit": 0.5,
+    "r_rmsd_vs_binder_residues_pass": true,
+    "r_plddt_vs_binder_residues_pass": false
+  },
+  "expected_passing": "Zero is the expected result; nought to four would be consistent with the published precedent's 4 per 100 against a weaker filter. More than ten passing is a suspected bug until proven otherwise.\n",
+  "predictions": [
+    {
+      "design": "designs_dq8-binder-fold_11_model_3_b3_d0",
+      "backbone": "designs_dq8-binder-fold_11_model_3",
+      "binder_residues": 60,
+      "self_consistency_rmsd_A": 11.6337,
+      "aligned_residues": 60,
+      "overall_plddt": 0.7097,
+      "ptm": 0.3482484519481659,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0696,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_7_model_4_b0_d0",
+      "backbone": "designs_dq8-binder-fold_7_model_4",
+      "binder_residues": 79,
+      "self_consistency_rmsd_A": 12.2133,
+      "aligned_residues": 79,
+      "overall_plddt": 0.7348,
+      "ptm": 0.4872261583805084,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0974,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_18_model_2_b1_d0",
+      "backbone": "designs_dq8-binder-fold_18_model_2",
+      "binder_residues": 83,
+      "self_consistency_rmsd_A": 12.8778,
+      "aligned_residues": 83,
+      "overall_plddt": 0.6988,
+      "ptm": 0.3416758179664612,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0683,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_17_model_2_b3_d0",
+      "backbone": "designs_dq8-binder-fold_17_model_2",
+      "binder_residues": 74,
+      "self_consistency_rmsd_A": 13.8304,
+      "aligned_residues": 74,
+      "overall_plddt": 0.665,
+      "ptm": 0.2672645151615143,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0535,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_4_model_2_b3_d0",
+      "backbone": "designs_dq8-binder-fold_4_model_2",
+      "binder_residues": 63,
+      "self_consistency_rmsd_A": 14.1485,
+      "aligned_residues": 63,
+      "overall_plddt": 0.7266,
+      "ptm": 0.4989197552204132,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0998,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_10_model_1_b3_d0",
+      "backbone": "designs_dq8-binder-fold_10_model_1",
+      "binder_residues": 80,
+      "self_consistency_rmsd_A": 14.1835,
+      "aligned_residues": 80,
+      "overall_plddt": 0.6691,
+      "ptm": 0.3303411602973938,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0661,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_1_model_0_b1_d0",
+      "backbone": "designs_dq8-binder-fold_1_model_0",
+      "binder_residues": 81,
+      "self_consistency_rmsd_A": 14.8731,
+      "aligned_residues": 81,
+      "overall_plddt": 0.6806,
+      "ptm": 0.2987004220485687,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0597,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_14_model_3_b3_d0",
+      "backbone": "designs_dq8-binder-fold_14_model_3",
+      "binder_residues": 78,
+      "self_consistency_rmsd_A": 14.9683,
+      "aligned_residues": 78,
+      "overall_plddt": 0.6438,
+      "ptm": 0.34841203689575195,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0697,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_0_model_4_b2_d0",
+      "backbone": "designs_dq8-binder-fold_0_model_4",
+      "binder_residues": 62,
+      "self_consistency_rmsd_A": 16.2403,
+      "aligned_residues": 62,
+      "overall_plddt": 0.7888,
+      "ptm": 0.5845234990119934,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.1169,
+      "folds": false
+    },
+    {
+      "design": "designs_dq8-binder-fold_9_model_2_b1_d0",
+      "backbone": "designs_dq8-binder-fold_9_model_2",
+      "binder_residues": 75,
+      "self_consistency_rmsd_A": 19.5951,
+      "aligned_residues": 75,
+      "overall_plddt": 0.7218,
+      "ptm": 0.4453176259994507,
+      "iptm": 0.0,
+      "interface_pae_A": null,
+      "has_clash": false,
+      "ranking_score": 0.0891,
+      "folds": false
+    }
+  ],
+  "decoy": {
+    "registered_limit": "more than one of ten clearing the self-consistency filter means the filter is not discriminating and the monomer arm fails as a screen, whatever the designs scored",
+    "scrambles_scored": 10,
+    "scrambles_clearing_the_filter": 0,
+    "filter_discriminates": true,
+    "correspondence": "positional, not aligned - see scramble_consistency"
+  }
+}
