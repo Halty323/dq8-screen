@@ -1,0 +1,22 @@
+{
+  "chain_ptm": [0.7],
+  "chain_pair_pae_min": [
+    [null]
+  ],
+  "chain_pair_pde_min": [
+    [null]
+  ],
+  "chain_pair_pae": [
+    [null]
+  ],
+  "chain_pair_pde": [
+    [null]
+  ],
+  "overall_plddt": 0.6973,
+  "overall_pde": 3.9192,
+  "overall_pae": 11.0843,
+  "ptm": 0.36948204040527344,
+  "iptm": 0.0,
+  "has_clash": false,
+  "ranking_score": 0.0739
+}

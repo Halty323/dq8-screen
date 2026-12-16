@@ -1,0 +1,2731 @@
+{
+  "campaign_id": "dq8-binder-complex-b0aec2ef71bd",
+  "mode": "complex",
+  "predictions_scored": 0,
+  "predictions_missing": 450,
+  "early_stopped": 0,
+  "failures": [
+    {
+      "design": "designs_dq8-binder-complex_0_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_3_b0_d0__complex",
+      "error": "target superposition RMSD 6.65 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_3_b1_d0__complex",
+      "error": "target superposition RMSD 1.46 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_3_b2_d0__complex",
+      "error": "target superposition RMSD 6.07 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_0_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_0_model_4_b2_d0__complex",
+      "error": "target superposition RMSD 1.55 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_10_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_10_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_1_b0_d0__complex",
+      "error": "target superposition RMSD 1.50 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_1_b1_d0__complex",
+      "error": "target superposition RMSD 1.49 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_1_b2_d0__complex",
+      "error": "target superposition RMSD 2.18 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_11_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_11_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_12_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_12_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_13_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_13_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_14_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_14_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_15_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_15_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_1_b0_d0__complex",
+      "error": "target superposition RMSD 1.98 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_16_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_16_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_17_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_17_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_18_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_18_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_19_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_19_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_1_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_1_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_20_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_20_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_3_b0_d0__complex",
+      "error": "target superposition RMSD 1.45 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_3_b1_d0__complex",
+      "error": "target superposition RMSD 1.96 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_3_b2_d0__complex",
+      "error": "target superposition RMSD 2.05 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_21_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_21_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_22_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_22_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_23_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_23_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_24_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_24_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_25_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_25_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_4_b1_d0__complex",
+      "error": "target superposition RMSD 2.46 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_26_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_26_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_27_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_27_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_28_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_28_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_3_b0_d0__complex",
+      "error": "target superposition RMSD 9.23 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_29_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_29_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_1_b0_d0__complex",
+      "error": "target superposition RMSD 6.21 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_1_b1_d0__complex",
+      "error": "target superposition RMSD 1.94 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_1_b2_d0__complex",
+      "error": "target superposition RMSD 1.39 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_2_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_2_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_3_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_3_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_4_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_4_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_5_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_5_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_6_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_6_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_0_b0_d0__complex",
+      "error": "target superposition RMSD 2.80 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_0_b1_d0__complex",
+      "error": "target superposition RMSD 2.06 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_7_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_7_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_0_b2_d0__complex",
+      "error": "target superposition RMSD 1.33 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_1_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_3_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_3_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_3_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_4_b1_d0__complex",
+      "error": "target superposition RMSD 2.02 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_8_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_8_model_4_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_0_b0_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_0_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_0_b1_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_0_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_0_b2_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_0_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_1_b0_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_1_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_1_b1_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_1_b1_d0__complex",
+      "error": "target superposition RMSD 1.51 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_1_b2_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_1_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_2_b0_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_2_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_2_b1_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_2_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_2_b2_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_2_b2_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_3_b0_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_3_b0_d0__complex",
+      "error": "target superposition RMSD 7.06 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_3_b1_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_3_b1_d0__complex",
+      "error": "target superposition RMSD 8.84 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_3_b2_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_3_b2_d0__complex",
+      "error": "target superposition RMSD 6.12 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_4_b0_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_4_b0_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_4_b1_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_4_b1_d0__complex",
+      "error": "no output directory",
+      "early_stopped": false
+    },
+    {
+      "design": "designs_dq8-binder-complex_9_model_4_b2_d0",
+      "example_id": "designs_dq8-binder-complex_9_model_4_b2_d0__complex",
+      "error": "target superposition RMSD 1.98 A exceeds 1.0 A. The design's target is not the one it was scored against; refusing to report a score.",
+      "early_stopped": false
+    }
+  ],
+  "folding": 0,
+  "backbones_with_a_folding_sequence": 0,
+  "backbones_seen": 0,
+  "thresholds": {
+    "max_self_consistency_rmsd_A": 2.0,
+    "min_overall_plddt": 0.8,
+    "plddt_scale": "0-1, not 0-100",
+    "min_iptm": 0.5,
+    "max_interface_pae_A": 10.0,
+    "min_coverage_A2": 867.7,
+    "min_specificity": 0.973,
+    "max_hard_clashes": 0
+  },
+  "confounder": {
+    "r_rmsd_vs_binder_residues": null,
+    "r_plddt_vs_binder_residues": null,
+    "limit": 0.5,
+    "r_rmsd_vs_binder_residues_pass": null,
+    "r_plddt_vs_binder_residues_pass": null
+  },
+  "expected_passing": "Zero is the expected result; nought to six would be consistent with the published precedent's 4 per 100 against a weaker filter. More than fifteen passing is a suspected bug until proven otherwise.\n",
+  "predictions": []
+}

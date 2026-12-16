@@ -1,0 +1,68 @@
+{
+  "pdb_id": "1jk8",
+  "chains": {
+    "A": {
+      "rows": 5247,
+      "rows_read": 11300,
+      "dropped_all_gap": 4115,
+      "dropped_duplicate": 1936,
+      "start_column": 0,
+      "columns": 84,
+      "taxon_ids_added": 583,
+      "sources": [
+        "1jk8_A_uniref90_hits.a3m",
+        "1jk8_A_bfd_uniclust_hits.a3m",
+        "1jk8_A_mgnify_hits.a3m"
+      ]
+    },
+    "B": {
+      "rows": 10494,
+      "rows_read": 12013,
+      "dropped_all_gap": 856,
+      "dropped_duplicate": 661,
+      "start_column": 0,
+      "columns": 93,
+      "taxon_ids_added": 953,
+      "sources": [
+        "1jk8_B_uniref90_hits.a3m",
+        "1jk8_B_bfd_uniclust_hits.a3m",
+        "1jk8_B_mgnify_hits.a3m"
+      ]
+    },
+    "C": {
+      "rows": 59,
+      "rows_read": 61,
+      "dropped_all_gap": 0,
+      "dropped_duplicate": 0,
+      "start_column": 0,
+      "columns": 14,
+      "taxon_ids_added": 44,
+      "sources": [
+        "1jk8_C_uniref90_hits.a3m",
+        "1jk8_C_bfd_uniclust_hits.a3m",
+        "1jk8_C_mgnify_hits.a3m"
+      ]
+    }
+  },
+  "written": {
+    "A": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m",
+    "B": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m",
+    "C": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+  },
+  "skipped": {},
+  "registered_depths": {
+    "A": {
+      "rows": 5247,
+      "columns": 84
+    },
+    "B": {
+      "rows": 10494,
+      "columns": 93
+    },
+    "C": {
+      "rows": 59,
+      "columns": 14
+    }
+  },
+  "matches_registered_depths": true
+}

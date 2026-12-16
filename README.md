@@ -438,7 +438,8 @@ backbones, sequences and predictions are committed under
 ### Campaign 5: the complex arm, with alignments
 
 **[`dq8-binder-complex/REGISTERED.md`](campaigns/dq8-binder-complex/REGISTERED.md)**
-— registered 16 December 2026, **not yet run**. Campaign id
+— registered and run 16 December 2026; the result is
+[`COMPLEX.md`](campaigns/dq8-binder-complex/COMPLEX.md). Campaign id
 `dq8-binder-complex-b0aec2ef71bd`. It exists to do the thing campaign 4 could
 not: check that a designed binder folds *onto* DQ8, not merely into its own
 backbone.
@@ -488,6 +489,57 @@ CPU** for the whole campaign, so scoring stays on the GPU box. And
 `tests/test_registered_criteria.py` now fails if any registered criterion,
 hypothesis or control has no code applying it — the fault campaign 4 found
 twice, once in its rehearsal and once in its real run.
+
+#### What it measured
+
+**[`dq8-binder-complex/COMPLEX.md`](campaigns/dq8-binder-complex/COMPLEX.md)** —
+run 16 December 2026 on a rented A40. **Verdict FAIL, 0 of 150 passing, as
+registered.** The complex arm produced numbers for the first time in this
+project, and the decoy it had never run answered the question above.
+
+**ipTM does not tell a designed binder from a shuffle of it.** All 25 real
+complexes and all 5 shuffled decoys clear ipTM ≥ 0.50, with ranges that overlap
+completely (0.61–0.87 against 0.62–0.80). The interface PAE separates them: 2 of
+25 designs clear ≤ 10 Å, 0 of 5 decoys, and the decoys' best is worse than the
+designs' median. The registered limit — more than one of five clearing **both**
+means the filter fails as a screen — is met at zero of five, so the control
+passes, but only because one half of the conjunction works. That is the fifth
+metric here a shuffle has walked straight through, and the first time a
+registered partner criterion caught it in the same campaign. Register the
+interface PAE as the primary next time and keep ipTM as a column.
+
+**The alignments worked. H3 supported**: the target came back **1.229 Å** from
+1JK8 over all 191 residues, against 18.5 Å single-sequence, and the
+MSA-delivery control confirms the alignments reached the model rather than two
+identical folds agreeing for the wrong reason. **H4 supported**: 0 of the 10
+unselected complexes are confident.
+
+**H1 and H2 both not supported, which is the useful negative.** Shortening the
+binder from 60–83 to 50–70 changed neither spill (median 65.8 Å² against
+campaign 4's 65.3, p = 0.341) nor coverage (79 of 150 against 56 of 100,
+p = 0.349). Campaign 4's gain was real and it has saturated. **Length is not the
+lever**, and the registered "bracketed between 50 and 83" reading does not
+apply, because there is no trade-off to bracket — the response is flat.
+
+**And one registered criterion turned out to be unreachable.** The predicted
+complex's geometry was **not applied** to any of the 25. `max_frame_rmsd_A: 1.0`
+is registered in the method block as the tolerance for deciding that the target
+in a structure really is 1JK8; it was written for the arms where RFdiffusion3
+*copies* those coordinates, where the error is 0.04 Å. A *predicted* target can
+never be that close — the binder-free control is 1.229 Å and the complexes run
+1.33 to 9.23 Å. The threshold has **not** been changed after the fact; the next
+campaign must register a tolerance written for predictions, and the 30
+predictions already on disk can then be rescored with no GPU time. Note what
+this does to the audit: all four of those criteria *had* code applying them, and
+`tests/test_registered_criteria.py` cannot see that another registered parameter
+makes a criterion impossible to reach. Neither could the full-scale rehearsal,
+whose synthetic complexes copied the target and recovered the frame to 0.0004 Å.
+
+The monomer decoy passed again (10 shuffles at a 12.0 Å median against the
+designs' 1.05 Å; 0 of 10 cleared), 299 of 450 sequences fold on 119 of 150
+backbones, all four confounder limits pass, and 1 of 150 designs cleared
+specificity. **A complex fold costs 39.5 s on an A40**, about four and a half
+times a monomer fold, which is the number to budget any future complex arm on.
 
 ## The volunteer compute application
 

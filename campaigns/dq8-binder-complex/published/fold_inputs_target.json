@@ -1,0 +1,45 @@
+[
+  {
+    "name": "target_only__msa",
+    "components": [
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  },
+  {
+    "name": "target_only__nomsa",
+    "components": [
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  }
+]

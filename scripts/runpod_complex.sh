@@ -67,7 +67,14 @@
 #
 # Override if you want to: WORK=/some/dir, CKPT_DIR=/some/dir,
 # DQ8_ASSETS=/path/to/dq8-assets, DQ8_REPO=/path/to/checkout, REPO=<git url>,
-# FOLD_BUDGET_MIN=<minutes>, SKIP_COMPLEX=1.
+# FOLD_BUDGET_MIN=<minutes>, SKIP_COMPLEX=1, SKIP_SEQUENCES=1.
+#
+# RESUMING a run whose terminal died: point WORK at the directory the
+# first run used, or it will start an empty one and redo everything.
+#   WORK=/root/dq8-screen/scripts/dq8-binder-complex ./runpod_complex.sh
+# Add SKIP_SEQUENCES=1 if ProteinMPNN already finished; the script tries
+# to work that out from the files, and this is the override for when it
+# gets it wrong. rfd3 and rf3 skip their own finished work on their own.
 #
 # What it needs: an NVIDIA GPU with CUDA 12.x and at least ~16 GB, Python
 # 3.12+, ~70 GB of disk, and outbound access to pypi.org, github.com,
@@ -541,7 +548,31 @@ mkdir -p "$WORK/sequences"
 SEQ_T0=$(date +%s)
 SEQ_OK=0
 SEQ_SKIPPED=0
+
+# SKIP_SEQUENCES=1 takes the sequences on disk as final and does not run mpnn
+# at all. The per-backbone skip below infers the same thing from the file
+# names, but an inference can be wrong about someone else's directory, and
+# being wrong costs 25 minutes of billing GPU for answers the registered seed
+# makes identical. This is the override for when you know they are done.
+# It still refuses to continue with an empty directory.
+if [ "${SKIP_SEQUENCES:-0}" = "1" ]; then
+  SEQ_ON_DISK=$(find "$WORK/sequences" -maxdepth 1 \
+    \( -name '*.cif' -o -name '*.cif.gz' \) | wc -l)
+  SEQ_FASTAS=$(find "$WORK/sequences" -maxdepth 1 -name '*.fa' -size +0c | wc -l)
+  echo "SKIP_SEQUENCES=1: taking what is in $WORK/sequences as final"
+  echo "  $SEQ_ON_DISK designed structures, $SEQ_FASTAS FASTA files"
+  [ "$SEQ_ON_DISK" -gt 0 ] || die "SKIP_SEQUENCES=1 but $WORK/sequences holds no
+structures. Either WORK points somewhere else than the run you are resuming, or
+the sequences were never written. Check with: ls \"$WORK/sequences\" | head"
+  SEQ_SKIPPED=$SEQ_ON_DISK
+fi
+
 for cif in "$WORK"/designs/*.cif "$WORK"/designs/*.cif.gz; do
+  # Not `[ test ] && break`: under set -e an AND-list whose left side fails
+  # returns non-zero, and that is the kind of thing that kills a billing run.
+  if [ "${SKIP_SEQUENCES:-0}" = "1" ]; then
+    break
+  fi
   [ -e "$cif" ] || continue
   # mpnn has no skip_existing of its own. A re-run after a dropped connection
   # would re-derive every sequence - the same answers, since the seed is

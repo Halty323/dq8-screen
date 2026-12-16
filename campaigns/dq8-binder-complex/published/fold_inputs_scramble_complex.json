@@ -1,0 +1,142 @@
+[
+  {
+    "name": "designs_dq8-binder-complex_3_model_1_b1_d0__scramble_complex",
+    "components": [
+      {
+        "seq": "GLGACALVRLSGELVRAGLAETLGELVRDPPGDAGVGEAPVLLIALACAP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "D",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_1_b0_d0__scramble_complex",
+    "components": [
+      {
+        "seq": "LVNEGAAMAFYAVDTDIDRLAERAGGSLVDARPAKVGVNAKPKAMADANALESLAFSEVLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "D",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_3_b1_d0__scramble_complex",
+    "components": [
+      {
+        "seq": "LHTPGLGEGVTADQVALRLGAVVVPDERTNLRDFETAPTGVTPSAVEGVAPDLVAGALVFGSTVHTT",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "D",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_3_b0_d0__scramble_complex",
+    "components": [
+      {
+        "seq": "GGLRRGIAGSLSADEPYEKVDALVAALPRGSNGPGVWEGYPGVIVLVSEVYTAANAEE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "D",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_3_b0_d0__scramble_complex",
+    "components": [
+      {
+        "seq": "LATEGGGQRVTGTDVTAAPEVGRRSAFGVTHGHVELLVHVFVLLTVSKLDGVTTSGVDDRTDQPNPT",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      },
+      {
+        "seq": "VADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATN",
+        "chain_id": "B",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/A.a3m"
+      },
+      {
+        "seq": "SPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRV",
+        "chain_id": "C",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/B.a3m"
+      },
+      {
+        "seq": "LVEALYLVCGERGG",
+        "chain_id": "D",
+        "chain_type": "polypeptide(L)",
+        "msa_path": "/root/dq8-screen/campaigns/dq8-binder-complex/_work/msas/C.a3m"
+      }
+    ]
+  }
+]
