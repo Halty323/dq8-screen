@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA A40",
+  "seed": 20261216,
+  "backbones_generated_this_run": 0,
+  "design_seconds": 11,
+  "design_seconds_per_backbone": null,
+  "sequence_seconds": 0,
+  "designed_structures": 450,
+  "fold_probe_seconds": 24,
+  "fold_probe_count": 0,
+  "fold_seconds_per_prediction": 0,
+  "sequences_queued_to_fold": 450,
+  "projected_minutes_for_all": 0,
+  "fold_budget_minutes": 240,
+  "target_control_seconds": 25,
+  "target_control_predictions": 2,
+  "complex_fold_seconds_each": 0,
+  "complex_arm_interpretable": true,
+  "fold_seconds_this_step": 26,
+  "predictions_on_disk": 450,
+  "steps_measured_this_run": {
+    "design": false,
+    "sequences": false,
+    "folds": false,
+    "complex": false
+  },
+  "timing_measured": false
+}

@@ -547,6 +547,7 @@ def _backbone_of(design: str) -> str:
 
 def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 fold_dir: str | Path, *, mode: str = "monomer",
+                names: list[str] | None = None,
                 cache: str | Path | None = None) -> dict:
     """Score every prediction in `fold_dir` against the registered criteria.
 
@@ -618,6 +619,19 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
     if not designs:
         raise FoldError(f"no designed structures in {seq_dir}")
 
+    # An arm that folds a slate, rather than everything, has to be scored
+    # against the slate. Without this the decoy and complex arms enumerate all
+    # four hundred and fifty sequences and report four hundred and twenty five
+    # "no output directory" failures for predictions nobody asked for, which
+    # buries the five or twenty five that were queued.
+    not_designed: list[str] = []
+    if names is not None:
+        not_designed = [n for n in names if n not in designs]
+        designs = {n: designs[n] for n in names if n in designs}
+        if not designs:
+            raise FoldError(
+                f"none of the {len(names)} queued designs are in {seq_dir}")
+
     rows, errors = [], []
     for name in sorted(designs):
         example_id = f"{name}__{mode}"
@@ -633,11 +647,22 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
             predicted = S.read_structure(found["model"])
             placed = None
+            frame_ok = True
             if is_complex:
-                placed = map_design(
-                    predicted, ref_complex,
-                    max_rmsd_A=float(spec["method"]["max_frame_rmsd_A"]))
+                # MEASURE the placement, then judge it, rather than refusing
+                # inside map_design. The protection against a wrong chain
+                # mapping is min_match and min_identity_fraction, not the
+                # RMSD; the RMSD says whether the predicted target is close
+                # enough to 1JK8 for geometry measured in 1JK8's frame to mean
+                # anything. Those are different questions, and conflating them
+                # threw away ipTM, interface PAE, pLDDT and the
+                # self-consistency RMSD - none of which need the frame - for
+                # every complex in campaign 5.
+                placed = map_design(predicted, ref_complex,
+                                    max_rmsd_A=float("inf"))
                 predicted = placed["binder"]
+                frame_ok = (placed["rmsd_A"]
+                            <= float(spec["method"]["max_frame_rmsd_A"]))
             sc = (scramble_consistency(predicted, design_binder["binder"])
                   if is_scramble
                   else self_consistency(predicted, design_binder["binder"]))
@@ -672,24 +697,49 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
             # They were in campaign.yaml before any code read them, which is
             # how this gap was found: the row carried ipTM and interface PAE
             # as columns and nothing ever compared them with their thresholds.
-            pg = F.score_pose(ref_complex, geom["fp_idx"], predicted,
-                              probe=geom["probe"], n_points=geom["npts"],
-                              clash_distance=geom["clash_d"], free=geom["free"])
-            pclash = F.count_clashes(ref_all, predicted,
-                                     clash_distance=geom["clash_d"])
-            row.update({
-                "predicted_frame_rmsd_A": placed["rmsd_A"],
-                "predicted_coverage_A2": pg["coverage_A2"],
-                "predicted_specificity": pg["specificity"],
-                "predicted_total_buried_A2": pg["total_buried_A2"],
-                "predicted_off_footprint_A2": round(
-                    pg["total_buried_A2"] - pg["coverage_A2"], 1),
-                "predicted_clashes_full_structure": pclash,
-            })
-            row["predicted_complex_clears_geometry"] = bool(
-                pg["coverage_A2"] >= crit["min_coverage_A2"]
-                and pg["specificity"] >= crit["min_specificity"]
-                and pclash <= crit["max_hard_clashes"])
+            row["predicted_frame_rmsd_A"] = placed["rmsd_A"]
+            row["max_frame_rmsd_A"] = float(spec["method"]["max_frame_rmsd_A"])
+            row["frame_recovered"] = bool(frame_ok)
+            if frame_ok:
+                pg = F.score_pose(ref_complex, geom["fp_idx"], predicted,
+                                  probe=geom["probe"], n_points=geom["npts"],
+                                  clash_distance=geom["clash_d"],
+                                  free=geom["free"])
+                pclash = F.count_clashes(ref_all, predicted,
+                                         clash_distance=geom["clash_d"])
+                row.update({
+                    "predicted_coverage_A2": pg["coverage_A2"],
+                    "predicted_specificity": pg["specificity"],
+                    "predicted_total_buried_A2": pg["total_buried_A2"],
+                    "predicted_off_footprint_A2": round(
+                        pg["total_buried_A2"] - pg["coverage_A2"], 1),
+                    "predicted_clashes_full_structure": pclash,
+                })
+                row["predicted_complex_clears_geometry"] = bool(
+                    pg["coverage_A2"] >= crit["min_coverage_A2"]
+                    and pg["specificity"] >= crit["min_specificity"]
+                    and pclash <= crit["max_hard_clashes"])
+            else:
+                # The geometry criteria are NOT APPLIED, not failed, and not
+                # caveated: coverage and specificity are measured in 1JK8's
+                # frame, and this prediction's target is not in it. Campaign 4
+                # refused its whole complex arm the same way rather than
+                # reporting a number with a footnote.
+                row.update({
+                    "predicted_coverage_A2": None,
+                    "predicted_specificity": None,
+                    "predicted_total_buried_A2": None,
+                    "predicted_off_footprint_A2": None,
+                    "predicted_clashes_full_structure": None,
+                    "predicted_complex_clears_geometry": None,
+                    "geometry_not_applied": (
+                        f"the predicted target sits {placed['rmsd_A']:.3f} A "
+                        f"from {registered.get('reference', {}).get('pdb_id', '1JK8')}, "
+                        f"over the registered method.max_frame_rmsd_A of "
+                        f"{spec['method']['max_frame_rmsd_A']} A. Coverage and "
+                        "specificity are defined in that frame, so they are "
+                        "not applied to this prediction."),
+                })
             row["iptm_ok"] = bool(row["iptm"] is not None
                                   and row["iptm"] >= crit["min_iptm"])
             row["interface_pae_ok"] = bool(
@@ -697,9 +747,12 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
                 and row["interface_pae_A"] <= crit["max_interface_pae_A"])
             row["confident_interface"] = bool(
                 row["iptm_ok"] and row["interface_pae_ok"])
+            # A prediction whose geometry could not be applied cannot pass:
+            # `predicted_complex_must_clear_geometry` is registered true, and
+            # an unapplied criterion is not a cleared one.
             row["folds"] = bool(
                 row["folds"] and row["iptm_ok"] and row["interface_pae_ok"]
-                and row["predicted_complex_clears_geometry"])
+                and row["predicted_complex_clears_geometry"] is True)
         rows.append(row)
 
     rows.sort(key=lambda r: (r["self_consistency_rmsd_A"],
@@ -711,12 +764,27 @@ def score_folds(spec_path: str | Path, seq_dir: str | Path,
         "mode": mode,
         "predictions_scored": len(rows),
         "predictions_missing": len(errors),
+        **({"queued": len(names), "queued_without_a_sequence": not_designed}
+           if names is not None else {}),
         "early_stopped": sum(1 for e in errors if e.get("early_stopped")),
         "failures": errors,
         "folding": sum(1 for r in rows if r["folds"]),
         "backbones_with_a_folding_sequence": len(
             {r["backbone"] for r in rows if r["folds"]}),
         "backbones_seen": len({r["backbone"] for r in rows}),
+        **({"frame_recovered": sum(1 for r in rows
+                                   if r.get("frame_recovered")),
+            "geometry_not_applied": sum(1 for r in rows
+                                        if r.get("geometry_not_applied")),
+            "confident_interface": sum(1 for r in rows
+                                       if r.get("confident_interface")),
+            "clearing_iptm": sum(1 for r in rows if r.get("iptm_ok")),
+            "clearing_interface_pae": sum(1 for r in rows
+                                          if r.get("interface_pae_ok")),
+            "predicted_frame_rmsd_A_median": _median(
+                [r["predicted_frame_rmsd_A"] for r in rows
+                 if r.get("predicted_frame_rmsd_A") is not None], 3),
+            } if is_complex else {}),
         "thresholds": {
             "max_self_consistency_rmsd_A": crit["max_self_consistency_rmsd_A"],
             "min_overall_plddt": crit["min_overall_plddt"],
@@ -956,6 +1024,11 @@ def complex_arm_report(spec_path: str | Path) -> dict:
             "not_predicted": missing,
             "clearing_iptm_and_interface_pae": len(confident),
             "predicted_complex_clearing_geometry": len(geometry),
+            # Without this, a slate whose geometry was never applied reads as
+            # "0 cleared geometry", which is a different statement from "the
+            # criterion was not applied to any of them".
+            "geometry_not_applied": sum(
+                1 for r in scored if r.get("geometry_not_applied")),
             "passing_every_criterion": sum(1 for r in scored if r["folds"]),
             "median_predicted_coverage_A2": _median(
                 [r["predicted_coverage_A2"] for r in scored], 1),

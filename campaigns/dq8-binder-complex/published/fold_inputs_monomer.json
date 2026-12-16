@@ -1,0 +1,4502 @@
+[
+  {
+    "name": "designs_dq8-binder-complex_3_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DACLAIPDLAEAAACLSRELGRPVTVLPLEEALAAGGGLPLVVGGRGVGL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MKKFVVALDANNNLIDSRALPPDASEAEAEAVGRAMLAAAGYAEVDVLFDGSGLTAVARAK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GARTATFTLEGVPVTVTVAPDGTVRLEGAEALNGVAGSTHDPTVVLQGHSGDLAVVAPDLTVELRPF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GGGWREASPEEIAAIEALVGRPLADGESVALSGLTVDGGPPANVEASRLNGKVYVYVY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GARTTTFTLEGVPVTVTVDPDGTVRLEGAEQLNGVHGSSHDPTVVLQGHSGRLAVVDADGTVTLRKF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "PITVSVPIARGERYRDAIARAEARHPDYRAYQADFWNAERGLARIPYGSPALDLPAPEDGTLHVLMVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ADLAGTEIVDARTGAVLATAASDAELAAALAAAAAAGKSVTLTQNGNVFSGQAAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DGEALLRRTRVDGALSLALGTDLSLAEAAALCGFASAEELDRAFRELYGVTLREAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AERSPEAIAERLKPLFEGCDHQAIGPVDGRYNAIGKKVGDEVEVTLVDVSAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AEARPMPGVTYTVRGRGRDGRLATATSTDLGAAVDAVRAAVGPDHSSGVTATA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GVSLSAKTEDGVTTLTASFVNGKGMDLVRLPGGRTAVAYYAGDSIDLILLDANGNPLWV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AEEVYVDEGVPLRDDPAVRAAMRARRAAVAAEPNVEVILSTDWKLQYIRRLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DLQDGAVIAGRQVPASAPTPVRLAAINAGRALRAQNPNTTDAEIAAAARAAAAAAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MLPVEYVGGFKAEEAGEFTVNIESDRPIHKVTVYHDNVLLKTVEVDSVKSATVTFEAEPGWYSIRVEVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VAELRARPPGPHLYESLQRIAAECTEKIASTKTSRTDGEWSPEQKAYAAEALAATQAMLARLEETA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTPEEIAAMARLELARAARVPSLTAADLVTALQTHAHASPEQARATLAALGVAVPE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MRRFVLAYDENNNLLDARALPADASLEEARAVGREMLRAHGYEEVEVLVDGSGRTAVARAK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AYAALAKAAELVAKGWRIVSADIPATGTCTITMEKTDTSGPTPKTETKTFVDDVGAQEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PEGATSGSGVSVTKDGIPLQVVTTNTAAGLDAAGTRYTATIAAKSTYADGQAATGALTATPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AGILSLEESLNAEGTLTLTCVTEDSVLEVDERGLLYLDGELAAGGDPRTAAEQFRALA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GTVKIGRIVDPETGEVDLVVVDENNVVLVKYRTSTGKTVRSNELIPPENLAVAGEIPASLVLD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GLLVQQEVRDGHLVTTYTNLGSEPQTITAPDGSPVTIPAGQSVTLDTGVAVDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "STTHLLRVTLADGKVLTLTDREVGVADGSKATDEELIERARLAMAAVGLEVESIEVIPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MIEIEAVTHKLVAEGLALEIETLHGGRCEIRPAEHPDQAVLRAVAGPRRP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ALAALNAEAAAASGATFKGGSLYGKTPAPEVEAELLARLAALLAAEDARIAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MVITITHADADAAIAAAAALAKELGPNATFGISYEDGVWVGTVFVLPEPG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "STATLETTTHDTLEAAEASLAEIVEEKGIENIIGGSIYKEDGKWVVRVGTLTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SEVSSERRPGELTRYRKNATADFRDTYSNGVRTTTNLTTGETVTEPVAPPVW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AVTDLILAAIAAGGSLAGGYYRPGVEAAAVVQLPDGRRLVITERDGVLSTELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MVLHEAVVRDENGEILASGVIVRENGKYVAYVWGRGGGLERREFDTFEAALAWMEERLAEAAKRVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SEVSSKREPGKLTRTYKNETAEFEVTYSNGVITLTNLTTGESVTEPVAAPTW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GTALVTLGASGAPGEARAAARAALDAELAAAEAAGGRVLERVELPNAVVARVEVPASY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTPEEIEALARQLLAEQARVPELTVEDLVTALRTHAHASEAEARAALAALGVEVPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TMIIAGGALNYATAPAAEREAAAAALRAALTPPPGARLEVVAHPDGSLSLYFLAPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "KKVRYLVVALDGGEVRVVRVAPDTPRDEVLARVAAEAGASNAVLLAEGILEE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LDFVGPPPQPGESLLLVDPDGNLALPMANPPGDPAPRTAGGILFRSLERA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AGKEANKKLAALWEAAAATAEALGYDPALVADLYTQAAVHYEEAGDEAAAAAARAKAAAAD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APAETTVLDTAIRRAGDGEYEALIVVENKEKGAQAAFGRGPTPEAALAAARAVAQARI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ADIETAPLRGLELGPRPRVLTAYASSADDPNIAEIVSDEEATRAYLGEKFGVPPERIEVIR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GEPIDREETKALVKEICPDASDADIDAAIEAYLDSADNNIEMAGLVARRLGAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "TLWRAYVRVRDKANPNNYAFGSAIGFPTAEAALAAARAKAEAAFSSPAEVVLARAEPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "NKLSAETIANLALQAAANAPPEQAAAAVAGTLAALAPLASAADLAAAKAAVAAALA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AEANARADALAAVQADGADALDTDAVAAEIAARYGISLETARAAIDEAKALWQA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTAEEIAAGARQLIAIAARVPSFTAQDLVTALQVHCHASEAQARAALAALGVEVAP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ATWELVAVLAEDPERGIRTVLYRDLDTGMEVAVTEQKNPVTGEWEIAGGGVVHAPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TVIEVTAPPGKTAEDCMAALMKVPGFLNGAIVSDTTAVALVEDEALPAAVAALKALGATVTV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VAAVRRLFITRPTLEEARATALALARSLNPGGPITLRDAGRLNAQGDALALLDVRLDADGRPVAVEVTVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VLRVVAVDEAALRAAGATPEQIDRLLGQLGANFPCDREEAERALSEMTGLSVETVRAVVTFVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PEGATSGSGVAVRKDGIPLQVVTTRLAAGLGPDGTRYTAEIAPREEYADGEEAVGELTAVPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VSLAEAALACGGEALNRAIAAVIAEVGVAAFCGATGEERAALEARVVARTLEIC",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTYLITLRYGGEGETETVTAPSEEAAWAILEARREALAKELGVPPSRVLGQVTKLS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ANVALRGTVTYKGKEGRWAMDAETNRVLVDASADPEVIAYIKQAFGIVEEVPAEVV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DEKTTIEVNAGQFAGDVANRAIHAGVPLDEARALAEEVRKRLLAESTDLASFERAAEREWAEVDALLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AKTKYLGVGSALDAEGRVLAAGVAIADTEEEARAKARELAERLMALDPEAAGTEVRVYALG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "NKLSAETLTALALQQRANAPPEQAAAAAEGTLAAYAPLATPADLAAARAALAAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ATWVLERVVAEDPERGIRTVLYRDTDTGMEVEVTEQLNPKTGKWIIAGGGVVHAPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MKTREIALEKDAEGNPILNIGSRLERRPDGSLVLVSSATYLENGEEKTVTHREPVPPGS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MVLAEGVVRDENGRILASYVIEEVNGKYVLRVWGRGGGLTRQEFETFDAALAAGQALLAEAAARVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MEYARQAAAALRAGRGLEALLLYQQAVAAYGQEAALQALADLGVDPAEFAAAVLAALAAAG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "RDEEAARLIGMQPGVERVEVDPEKKTIRVYRGEGNLELVEAAVAAVKAAYPDYTFEIVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ASKTIEICAAPERTTLTASPGATVKWISPVTIEVSGPPGTYTLTITINLSGAGPTLTLTLTITLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "IKVGDTVLADGIKVKLLELLGSSDEYDVFVGVTEDGRPAIVSYNKETGELRLRLME",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GARTTTTTIEGVEVTVTIDPDGTVRLEGAEKLNGVHGSSHDPTIVLQAHDGSLAVVDADGTVTLRKF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TWRAYVALVATKNGKIVDIAWGVGFGPTPEEALAAAREAALAAVPQEPGVEVEVLDSVAVDWD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SQTIITATGPSGEEAAAKAKAKCAALGLEVRSLSVRSIKDANGNELYEAIAYCAKPED",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SACLAIPDLAEAAACLSAELGRPVEVVPLAEGLAAGGGLPLVVGGRGVAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MGIKSLEESKNENGTVTVRVTTEDATLEVNEEGLLYLNGELAAGGSPRTALEAFRALA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTAAEALLKNGGEAYNRAVQQVIDEVGVAAYCGASGAEREALEQEIIERTLAIG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "APRRLRCDQSPVPESLLPGKNAVLRELSEDEETELALLVDQETNAQHYLLVPAGTFRPLLKAYRPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GSPVDAAEAAALVRAIKPDAADADIDAALAAVAGDADNNVEAAGLAARLLGAV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "TAADAAYSATAKYVDADGRQAQAVGYGKNAEEAAAAAQAAAKAKVAASTYSAS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AAADPRPGVTHTVRGVGRDGRIASATSTDLGAAVDAVTAAVGPDNTSSVSSTE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SLADAAYSAGQKYVDADGRQAYAVGYGPDAASAAAAAQAKAKAAVAASTFSAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "APLTGSQWQELLDATKDPAKKAQIEALIAEIARVRRLAAEEGLPIEELYARETALSQQAKAIA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LGEELAALAERNGYIDEEEAKRIIAERFGVDPSKITILDAHYGDGAVLVRFNLEEDGAVGTLVVGLAAP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AGKADYKALAAAWTAAADTAAALGADPALVANLYDAAAVAYEEAGDEAAAAAARAKAAAAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MPYCVIGDLVNSALEPDVTEEDAIARALAAAKALGAKEVEVEVLRSPGEAPLLRVRVLGYR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MRFRVTITSKSGPPFTQSLNVRAPSEEAALAAAAALAAELAAQHNLSAVDVTVERLPE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VKVTVEGDFISVEAEADTPAAAYAAALAAAKAAAAALGVDPSKLRLSGGSIGNVDGSPRVVVRLTFTVG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TLRRITVAGPDGYYTTTVPVDESDILRVSQALNADVSLAVTGEAKAVTALIRKSDGSVVYVPLDAPPAPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LKILKRLTDDSGAETNAAVVAARMKIFIANGKITKEEAERIIERETGVKVSIE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TTITLTRGSRTAVVTTDGDTATLTLYRDGALVRRMTLPNVAEAIAAGRLLLADPAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GSALRTFVKYSNLTPGSATAEEKAAALAALVADAAAALGVAPEDVEAEVLYEDASRLYVELTVPK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TIVRVTAPAGKTAEDAMAALAKVPGYLNGTIVDDTTLVAAVEDAALAAAVAALAALGCTVTV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MPYCVIGALYNAALEPDVTEAQIVARAEAAARALGAERIEVEVLRAPGEAPLLYVRVLGYK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTALELMKKVNPELSEEMKEILAEAAEAGCNLDEVMAHKDDLEKAKALVEAHKKRIGM",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LETPPAISPLAAAAVLAAAATCPGEAAEEAAKRAGLARLEALAPYASEEAEVAAAVAVAQAILAENGKL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MKNEILQLLVAPHSTVTVTVKGPPGAKVDVYLNGKLVATLTTDANGTVKVTVTNPTDERAVATIVVTD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GSLVPLVPREVPGVRPDETIYWRSVTTDENGTLVLLGRARRSATVAVPEAPTSLEVRTLPAD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MLTLTLRCHAAGAVANAEMVVTVSAPSEAAALDAAVRQARAAAVVDPENPLLEPLVSQTVLSR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SALAELVGKSGLSRDQLAVLLGIDSTLSDEEIAAAATEKTGLKVVRDPETGLFTVLPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GPDRCLRVEIDEEADLITVHTENSIRVVRRSLEYPGLSPEEAAAAAAAALNA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ALPRAVFYAENAEESLKNIAAWLATTQGLEVLAEPYPTEYEGKKAVAQPFRDTRTGREFDVVVVDSS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MLESAINLAAELLLGGASPEYVLALVSERFGVSPEEVAAAFRERFGMTLEELAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MIEIEEVTHKLVAAGRALEYETLHGGTCEISDAEDPDEAILKCTAGPRRP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DLQDGAVIAGRQIPADAPPAVRLAAICAGRALRAADPNTTDAEIRAAARAAAAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GTVRVGRIRDPETGQENLVVVDADNVLLVEYDTVTGKTIRSGERIPAENLAVAGEIPASRVLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPWREVTATYTLDPSLTPEEKRAQLARLAEYEAGSSNSTRQVVSIEVDEEAGVLTVTWAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ADVKTAPLRGLLLGPRPTLLGAYASSTDDPDIDRVVSDEAALRAYLGERHGVPPEQIRPVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LRTLTLTREFASEDDALATLGQNLTRESILALPGGEAVAAAMPADSFAVVTDVRQLGPTTFELTLLVVPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPWVERVATFRLPETLSPEERRAQLARLAELERGASNSTRRVVSVEVDEEAGVLRVTWREA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TVLARREEDIKDAADGSTLRRVVVEVQGAAVQVLDVVVDTKTGTILGGTVYTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TTARVLFLAVHEDPAQWGVLSVEDGEILRPTPLSFLGKPVYEVRGTSLPKGTAFGILDE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "PLVLVAPGLEATMPEAKAKLLELLGDKVISSEEDGNKVYATVVNDANPSGGRLSPGAVWSPTTVIPTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DGTRLWPITYETPDGTIKNTVVKAKDVEDALKKLAKELGIDPKDLKLLPAGL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VEADRLEVEELPTGVIATAVAADGETAARAAIAAVEAAGAVPIGLSVTTAPDGSGVAVVLGIYRELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ETALRLAEKVNPELSEEMKKILAEAMEYGANLDEVMAEKDDPEKARAIVEAHKKKIGI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AETHRLIATLADGRVLTLTDGDVGVADGSLATDEELVARARLALASIGLEVESIRVEKL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MRRFVLAYDSNNNLLDARALPPDASRAEAEAVGRAMLAAHGYSEVTVLWDGSGRTAVARAK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VTLEVLVDAAAVEAAIAAARAVPGVRSVAARPVPDTDKAIVTVDADDEAARDAALAALLAVPGVLGPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MKPTYVVTVEGDARAVAPDLVGQNRGETVRLTFATLEEAEAFKKKLEAKGLKATVEVLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GDALRTVVKWTNPVPGAATPEELAAARAALVADAAAALGVDPADVEAEVLYEDPSRLLVELTVAK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SRQELAERIRRLLYERTGVYPSVFIREDGTLVVRGEPSMELAREAAREVGWEGPVVGG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPEPPPGFELVAEDGNLRVWRRELPDGGVAVAVYEYNEETGKWDYLGGYTSG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AVGETFTVKDPVTGEELTVTIIAEIGDTVIYEISKEVDGRLVTSSVSEDKSNSPLL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GVKLTAKEENGKITLEAEFVDGEGMDLVRLPGGRVAVAYYAGDRIDLVLLDANGNPLSI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SITLSVPIKKGEKFIDAVNKALAKNPDYKPDQVSFYNETRGLAHIPYGSPYLNWEAPEDGTLHVSLVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VPRFLSTELLASVWGKTPAEVDPSGFDSVTLSPEDGQWLATLTRGSARGTVAIPLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MVRLTFRNPAAVAALIRLLRLPLEVLPDGSVIVPAELAEALEHMFGAAAREEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTYQITLRHGGEFETFTVTAASEEEAQAILDARRAELAARLGVPPERVLGSVTKLS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MSPILAHLLAAAEAAPGDAAVVDVAGVECLGVTLDPHYAIVARAPGDVNLLAQFLTREAAEAFLAAVRAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "IAGAAVVAAYLLGVRGWTPEEAERYLVEEMGLSPEEARAAVEAALPLAERLRAAEAARA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VTLVVLVDKAAVEAAIAAARAVPGVQSVAARPVPDTDLAEVFVTTDDEAAAAAARAALAAVPGCHGVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SGITPGTTVTATVLRPVPGRPANVYWAVAEYNGQYELAVVAVTGGAVVAPGATVTGTVLSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTITITRGARTATVTTDGDTATLTVTRDGALVRKTTLGNINEAIAAGRALLADPAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MEAELAALRAELRALCEALGGSAEVHGTALVGYALHPEGLEVRFCVDARNKECLRAAVEAARSLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TLWRAYVRVRDKANPDVFASGSAIGAASAEEALAAALAQAKAAFDSEAEVVYAGAAPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GSCAVQAAQLAALAAQAARHADPALRARLLALAAAQIDALAAEGCDPATLAALRAAVAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VLVLVAPGCEHLTPEAAAAALEALGDRVVSAERDGNTVTLVVEADANPAGYSLGPAAVASPTHVIPKP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GGLTAEEAAAALKAAGLMAKFGSDDVDEVVAKAATAVMLGENATQVDAEAVATYLG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GPDRCLRVEIDEESDLITVHTENTVLVYDNRLHFPGKSLEEAAAAAAAAVNA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AACLQIPDLAAAAACFSAELGRPVTVVPLAEALAAGGGLPLVVGGQGVGL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DILEKLAEEAAKFFPEEAKEARENKDMDLVACLLAKAYGIPNEPLLGIKKAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DTGYITDATEGAAAARQAALLGDAALLALVEAAARASPSPACRATILAAIAAVT",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MIETVSVTVPRTASAEEVAARLAAASGAEVDPRVPAAIAEGLKAYPNVEQKTVTAFVRDGRIVDVGVQPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "FKPLTADELRALAAAARAAHPGDEVAAAAAIAAELVARGVDIGGGHRDLVAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ALPRAVFYAPDAAASLEALTAWLATTLGEVRLAEPYPTTYEGKPAVAVPLLDTRTGKRYDLVVVDSS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AVHPVAAKVAASSPDILPEQTQGWRLAGGYVDANGTVHAVFESLGPAKKEFAVGEATP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AVGETFRRRDPVTGEELTVTIRAIDGNTVVYELAREVDGRLVTSSVTEDKANSPLL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MWVEGVVLEVGPTSVRVRVTVDGKEYELLCTARGEVGVKVGDKVVRVPADPRRLRPGDVVECYVD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DILERLAAAAAAHFPEEAARALADKNMDLVACLLARAHGIPDRPLEAIRRAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GPVVAAVEVRPARFGDKGMWEAVATCTDGSVFTGFGPNAEAAATAATLRARQA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TLRYITVAGPDGYYRTTEPVDESDILNVSQALNAAQSLAVTGEAVAVVALVLKSDGSVRYVRLDAPAAPD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GPDKCLRVEIDEESDLITVHTENTVLVVDVRLEYPGLSMEAAAAAAAAAWNA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AHDARAVRTVARFLAMGLSPEEALAAARRLFAHEGRPLPTEAEAAAAAELAAAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PATGYVGVTSAPDLAASRAAAAATVAELEAAGYTVLRVDVFAGAARILVAEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TLWRAVVRVRSKANPGIFASGSAIGAPTAEAALAEALAKARAAFDSPAEVVYAGAAPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MLPVVYVGGFRAEEPGTFTVTLSSDRPIKRVHVYHDNRLVKTVDVDSVKSATVTFEAEPGWYSVYVEVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MSPILEHLLAAAEAAPGDAAVVDVGGVEVLGQTSDPHYVLVARAPGDVTPLAQFLTREAAEAFLAAVRAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DALKEAALILIEAAEKLPGADKELIEKAKKLMEEKGDWEGALILAEAAVQEAFARQPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "KKVKYLVVALEGGKVVIVKVAPDEPLEEVAARVAKEHGAKKAVVLAEGIIEE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTYQITLRYGGEFETTTITAPSEEAAWAILEARRAAKAKELGVDPARVLGQVTKLS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ADVEYLPLRALAETAEPTLLTAVASSRDDPDIERIASDEEALRAYLGARHGVPPELIRPLR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DLANAEALAAYLKSIGIDASHLLKLPGASAAYEALLAVVYTVVHGVPTPLAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ANVALRGTVTVDGHEARWAMDAETNRILVDADAPPVVLAYIRGRFGNVVAVPAEVV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MKAREKALEWDAKGNPIQNIGARLERQPDGSLVLVESVDYLENGKLKSYEDRVPVPPGV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DREALAAAIREALHARTGVYPSVFIRPDGTLVVRGEPSLELARAVARECGYTGPVVGG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DGAALLERTRVDGALSLALGTDLSLAEAAALCGFPSAAALDAAFKARYGVSLRDFR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AADYGPAGPATARLGAADPAFAKAIAKAKFKPGEIAGYLTTGLLTGDQALVDKGIALLKAAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LSPELQAAVDRHLAILKACLAAGKPCPVPSAMRGFADLPELKAAVEACAALNKA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "KFGELLKRYGDEAGRTAGLMRLLAESQDPLIAALIDAMPAEVKAKAEEILAEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VLRVVAVDEDALRAAGATPEQIDRLLSKLGATFPCSREEALAALAAETGLSEETVAAVVTFVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GTGILSGLFPTTDKAEAEAAIKARYGDAFKRVLHVHVLDDGTTLVRYEVDIDV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAVAAGEAATGARVGDLVRVTLKDGTVLELVLDGVTPDGSYLVSRLSGLHAPRLIPAADIASVERVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MQAEVWAELGVTLHRTPTGYALTVEDARRAIEAAEADPERREEILEAMSGAGVLGP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DLAALQAAGYRVVSEEEDPEKNTRRVRLVHADDPSLRLEVVFDLDSGILIGGRLSS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GGRVVSEVLAVAAREGDRLLFRVRLDDGSITYVASDIADPAAAAAALTGAVV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ALTITPLVIPDPELGDRVLYEAYNENGELVAAGSAPDLAAAEAAARAQIAANHPDVKAATLVVRAPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VEPHDVLVSIRLKDGSSTSALVKNVGDIADPATRAAAVATALAQTGVAAADVESVTIAGAEPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPWRERTAVFKMDPSLTPEEKKAQLARLAELEAGSSNSRLQVASIEVDEEKGVLTVTWREA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AYAALAEAAALVSQGWEIVAADIPATGTTTITMAKTDTSGPVPVTETKTLVDDVGAQDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ANVALEGTVTVKGKEGKWRQDALTNRILVDASAPQIVKDYVRGRFGIVEEVPAEVV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SPLKELVGKGGISADQLAVLLGIDSTLSLEEIQKAVEEKTGLKAVRDPETGLFTILPG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DAANAEALVAYLKSIGIDASPLLQLPGAAAAYEALRARVYEVVHGVPTPLAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PPLPSPKTVELAAKAMAIVYEAANSGLPLEEQEALIKERAAKELGITVPYTHLDEISCLEWLKAKGVGE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DEAATIRANADRFAGWAANRLVHAGVPLDEALARAEELRARLLAASRNLAELEAAMAEADAELDAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MVGELVKKYGDEAVRTAGLMRLYAETKDPEIQALIDAMPEEVKARAEKILKEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GTVTVGRYVNPETGTVNEVVVDENNVVLVEYDTKTGKVIRSNEVLPPENIAVAGTIPASLVLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APLTGSEWAALLASTKDPAKKAQIEALIQAVVAADREAAEKGTPIEELYARKTALSAQAKAIA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AEPSAEEIAARLKPLFEGHEHQAIGPVEGRYNAVGKRVGDEVEVTMIDVSAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DTAYRLARVVCPELSEEMQRILAEAAEYGANLDEVLAHRDDPAAAQAIVDAHKARIGV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GSALRGYAFYRNPVPGSATPEEIAAAIARLVADTAAALGVDPADVEVEVLYEDPSSVYLRLTVPK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LPACVFGDLVNSCLEPDLTREQALARMRAAAEAAGCKSLEVEVLESPGECPLLRVRVYGYR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VEGATSGCGKSVMKDGIPLQVVSTNLAAGLDAAGNRYTAEIPAKETYEDGDEATGELTVTPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APEEYVDEGVPLRDDPAVRAAMRARAAEIAALPNVEVILSTDWKLQYRRTLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ALDARAVRTVARWLAMGRTPEEALAAARAAFAAEGFPLPTEEEAAAGARLAAEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MLESAINLARELLLGGESPETVLRLVEETFGVSREEVAAALEREFGMTPEELAALA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LGEELAALAKRNGRIDEAEAKELIAKRFGVPAEKVTILSAHYADGAVGVRFNLAEDGETGTLGVGLAEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AADVGNAGPSTVLLAARDPAFGRRIARARFEPGEIAGYLTTGLLTGDAALVAKGIALLRAAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VAAVRRLYFTYPTREEAKATGLALAKSIAPGKPITFTDEGKLDENGDALCLIDVLLDENGEPVAVEVTVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AATGYVGVTSAPDLAASRAAAAATVAALEAAGYTVLEVDVGAGAARILYAEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GMTPTPEEEILAAARRALAAGYPESTVLALIHSMDPSLSPEEAEALLARARA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MHLVETAKELGLTKAKMLDPGTLELPTAEEAQRLADALRARGVDARVVSETTVTVLGAG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GAEGDAAVLQAALDACTQEEVRAEARALAQTEDVAVAAYRAGRRQQALARAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTVVAPTEEEARAAAARLRALLPEYRDLPVTCEKDPVSGLWACSLGGKYDDVITVEDLERAF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VLRVVAVDEALLKAAGASPEQIDKLLAQLGATFPCSREEALAALAELTGLSEALIAAAVTFVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TVLARREEPIKDAADGSELTRVVEEVQGAAVVVLDTVVDSKTGVILGGTVYTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAVTAAEAATGARVGDLVRVTLRDGTVLERVLGGATPDGSYLVSPLSGLHPPELIPASAIASVELVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MVLDETAIRDENGEILASGVIEKRNGKYVAYVEGRGGGLEVREFDTFEAARAYVEERLEEAAKRVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MEEAAREGARATAKRIFGPEAEILSAEVLSIEGDRALVVVTLRKDGKTIKVIVECREGEPASGASVTVS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DLLARLGAKVGDVVTVEAHCSNAPTIAAAMSREAEVELLSCSETSVTFRVVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GGGWREATPAEVAQIEALLGRPLADGESRALSGLTVNGGAPSNAAASRLNGKTYVEVY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ATWVLEEVLAEDPERGLRTVRWRDTDTGMEVELTLQKNPKTGEWRIAGGGVTHAPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTIYAATEAEARAAAARLRALRPEYADLPVTVRKDPVSGLWACDLGGKYEDVVTVEHLDRVF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TRRLMRVLGVHEDPAQWGVLSVEEVEVLRPTPLSFLGRPVYLGRCTSTPEGETLVIPAE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ETRRVLFLAAHPDPAQWGVASVEEGEILRPTPLSFLGRPVYLARGTSLPKGEVLAIPDE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AAAVPTPGVTHTVRGRGRDGRLASATSTDLGAAVDTVRAAVGPDLTSGVTSTE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PTPEQIAAWAARALAAARAVLGADRRFRVEAVVVVSDDLVYVLLVEETPERRRVAVKIVGDDLVGVSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TMIVAGGALNYSTAPAEDRAAARAALLAALTPPPGATLEVIAHEDGSLSVLFLAPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "NRISAINLAAELLLGGVAPETALRLVSERFGLSPEEVARLFEEEFGMTLAELHAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MLTLTLKCIASGAIANQEQTITVTAPSEAEALDAAVRKAQAAAVVDPNNPLLQPLVSLEVLSR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MLEYLEVAGDNGVYRTTEPVDASDILRVSQALNCAQSLAVTGKAEAVVALVRKSDGSVVYVPLDAPCAPD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VPRFLSTALIASIWGKTPSQIDPSGFDSVTLREEDGQWLATLTRGDARATVRVPLD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MQAAVLAELGVTLHRTPLGYALTEEGLRRAIAAAEENPERRREILEAISGFGILGS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTITITRGDRTAVVTSEGDKARLRVYRNGELVRETTLPNVAEAIAAGRALLADPAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APSGVTRTLVLEDPVPGGDGVCYAELEETSSGPTRVGGICGPRELVERVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SEVSSEREPGRLTRHSRNAEADFADTYENGVRTLTNLTTGETVVEPTAPPVW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LETLTLTRTFASAADAQAMLGQNLTRENIAKLPGGAEVAAKVPENSFAVITDVTQTGPNTFTLTLAVVPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MRFRVVITALAGPPFIQGLNVLAPSREAAEAQAAALAAELAAQHGLAAVRVELRELPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GGGWREATPEEIAAIEALLGRPLADGESRALSGLTVGGGPPANVAASRLNGRTYIYVY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ASVTLEICAHRERTTIEASEGATVSWISPVTIQVSGPPGTYKLTITINISGAGPAFTAELTITLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "RAAEAARLIGMQSGVERVEVDEERKVITVYLGEGNRELVRAACDAVRAAYPDWTVEIVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AEPYALQPVEMLEGGRPTGEVRLLKLYEDGSLVDAATGEPVDPSDVIGSVAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MKNDILRRLIAPHSTVTVTVTGPAGATVKVYLNGELVATKTTDANGTVTVTVTNPTDERAVATITISD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ALAALNARAKAASGATFKGGSLYGKTPDPATLAELEAARAELLAAEAARIAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAGNQAVLDAALAAATDQAVKDAAKELAKTEDVNVAAYEAGARQQALARAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AGKAAYEALAAQFEAAAETARALGYDPALVANLYIQASVFYREAGKEEEAAAALAKAAAER",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VTREEVVCPECGETLAVFRGAKLSEHFSGVSGAVAVDPETESVVVVSLGRGLGCARRLAAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SGIKPGTTVTATVLEPVPGRPADEYWAVAEYNGQYELAVVRVEGGEVVPPGATVTGTVVSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GVRPGQRVVVVTTEAAKGSAEALAALLAQQYGAETEVLVAPSRAAAEALAAELAKEPGVYVLLWVTSES",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AGLDAAAWRAVLAEAAAAVGLTLEELLALTAAPRTSEDVARVARAWGAIELAQ",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "APEIYHDEGVPLRDDPAVIAAMEARNAEIAKIPNVEVILATPWKLIYKEKLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AQRVVTATGASGEEAMAKARAQCAAAGLDVRSLSVLTEKDANGNTVYRAIALCARPED",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MSPILAALLAAAEAAPGSAAVVDVGGVEVLGVTSDPHYVLVARAPGSVTPLAQFETREAAEAFLAAIRAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AEANAQAYALAAVLAEGKEALDVDAAAEEIAARFGIPLETARAAIEQAKALVQE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GMTPTPREEILAAARRAIAAGYPDTTVLALIHSMNPALTPEEVEALYAEAKA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AEANVQAEALAAVQADGKEALDVDAAAAEIAARYGVSLEAARAAIERAMALWQE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AAVTLTLRVAPDADPDSPDLRALRAAGLPTEPGATYTLEGLGAEVAAAYAAHYALGGGLEVVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GPEVASVETRPARFGDKGMWEAVATTTDGRVFTGVGTNAAEAATAAELRARQA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MVPDIILEEIANGGSLAGGYYQPGVAAEASVRLPDGSVLVIREENGVLSTELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SILDTLADEAAKHFPEEAAEARANKDFDLVACLLAKAYGIPDRPLLGVRKAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GGRVIAEVLGVADVRGDRRVLRVRLDDGSIVYVETPIADPEEAKAALTGAVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GVVVRVVDPTTALVRCSCGTEALVSRSGLGHCAVCKTLVVADLARPGEELRVGQRARDIPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AKAALAKAAELVAKGWEIVDADIPDTGKTTITMAKTDTSGPTPKTETKTLVDDVGARDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MKLPEELVNLVYIDENGERKVLPNVIVLEIYVDPETGEVILRVRNAETGEVSDIPWSRVVYVEPIP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GRGVLSALLPTTDEAEAIARIKERYGEHFVKVLHIHRLDDGTTLVRYEIDEDV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LAEEEVTPEELRRYAVEVRGLDPALADQLAALLAWARAHLPPELRRLATAPLAAAV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MVRLTFKNPAAVAALLELLKYPIEVLPDGSAIVPPELAEALAHMFGAAAREEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MAVVLDTTATSATLAAPRPFAAGQRVLVTNNLGELVEATVLSGDGNVVTVDAGAVLNGGQAVELRPAE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "APRRLLCDNSPLPESLLPGKNAVIRALSRDAEHELLEAVDTDTDAQHYLRLPAGTALPYLEAYREL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAAARAAAARATALAAAYAARDAEKLAALRPDMSLAEAKALCASSNVALLAAQYAAAAKLYADYAAYL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MPRVGVAQKYGKAGETVTLTFTPSESGRFRVLQLPSGKITEEELFAEAGKEVTVTYTAEEDGLVLLMRE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AVAYFLFADCAIRAAQAGRLDEAAALLAQAQAALAAYEAGQPDALLEAARAAAAAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ATAYFLFGHVAILLAQAGRLEEAAAALEKAKEALAAYEAGKPDALLDEALAELAKV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "PPEPSPATLARAARLAAIVQEALNSGLPLEERERRIREEARRELGVEVPYTCTTVPACLAHLRAIGVGE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ATQVRLTDPNAEHPVAILGLGQATLGGVPNPTGTAVLSPEALAALKAAYPDVEVSNVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AVVHTGGLADLVAAGLVPESVAAEVAARGVARVTLETPEGPLTVLAFGHRASPDAPVDLARSLTVIYKE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GTATVTLGASGAPGAARAAARAALDAEVARIEAAGGRVLERREFENAVVAVAEVPGSY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "KAAELAALIAELTALCRALGGSAEVHGTALVGYAVHPDGLEVRFCVDALNAECLQAAVDTVRSLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GTALVTLGASGAPGAARDAARAALEAEVARAEAAGGRVLRREEFENAVVATLEVPGSY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AVTDIVLAEIAAGGSLAGGYYVPGVEAACSVRRPDGSVLVITERNGVVSTELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GLAALEEAGYVVESREVDEEKETETVRLVHADDPAVRLEVVFDLKSGNIVGGRLTS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SPIVSVDVEEREEDGLVVATATATATDGTTGTGTAVGHPSDAELVRAEAELWAKNEVYRKL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MLKIEPLVIPSPELGDRVLYAAYNENGELVASGSAPDLEAAIAKARAQIEANYPDVKAATLVVRQPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SALRAEAEKELAAQIAAVLADPTVSSATVFSVVLSPDKTRFVLKQVILENGKVSEEWEAELEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPEPPEGFEEVSREGNRVVYRKELPDGGVWTAIYELNEETGKWHLVGGYTSG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AVTVTSADVRALRRAGAEGVLVDGKPAEEAAEIALAELLKKGPIGDPTVSATVTDPLVVAAIQQVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PITVSVPIKKGEKYSDAVAKALAKNPDYKPDQVYFYNEERGVAAIPYGSPALEEEAPEDGTLLVSLVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ETVDMKILSESIRRDGDGTWVCQVVAYTEKNGNQAASGRGPTPEAARAAALEVLQRKA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GPVVASVEVSPAPFGDKGMWQAVATATDGSRYTGFGTNAENAATNARLRARQA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "APWIALGSVVVDGEVVFTTSAAAPTAEAARAAATAALRAEAEALGVADRARVEVLLLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AVEPGKRVVVVTTAAGLAGAEALAALLAQQYGTETEVVLAPSEAAARALAAELAKVPGVTVLLWVTAES",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GAPVDPAEAAALVREICPDAADADIAAAIAAVAGDADNNVEAAGLAARRLGAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "NKLTAETIATLALAAAANAPPAEAAAAVEGTLAALAPLATPEDLAAARAAVAAARA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AIHPVAAAVAASSPLVAPSQAQGWRLAGGYVDAQGRIVAVFESLGPAAAEFAVGEALP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VHEEIVAETVEEGIRLAKERAKELAKTHPRVTVTVYAKENGKTVVLTYITSPTGEVNLVDTKVID",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "REVRYLVVALEGGRVRIVRVDPETPLEEVAARVAAEAGASRAVVLAEGILEE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AGPAPPAGFRLVAEDGNRRVWRRELPDGGVATAIYEYNPETGTWDYVGGYTSG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "EVGETFTRLDPVTGEPLTVTIRAIDGDTVVLELSRVVDGRLVTSSVIEDKSSSPWL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TLKITPLRIPSPELGDKVLYEAYDENGQLVASGSADDVAAAEAKARAQIEANHPDVKSATLVLRVPE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "APLTGSEEQELLEATKDPEKKAKIEALIAERVALHRRHAEEGLPIEELYAGETALSEEMRKIA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MEYARQAVAALRAGDALQALRLLQQAVAAVGQEAALAALAALGVDPAAFTAAVLAGLAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MEVEGVVVEVGEDSVLVRVTVDGKEYLLLCRARGMVGVEVGDHWVEVPADHRVHRPGDRVTCYVN",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MKPTYVVVVEGDARAVAPDLVPGNRGAPVRLTFATEEDALAFKKRLEAKGLKATVERLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GSLTDEELRALAREAGLMERFGSDDLWEVFAKAAEAVVLGRDATPEDAALVATALG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PEVREENGARIITLPADTPPEEAEAVLDEALAAGLRVGLSWDPETQTLVVTLTPTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GSCAVRAARIAAAAAQAARLADPALRARLLALARAEIARLAAEGCPADVLAAAAAAVAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MKLPEELCTVVYVDDEGNRKSKPNVIVLEIYVDPETGVVMLRVRDSETGEVSDIPWSRVVYVEPLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DALRAEAEAIVAAQIAAVLADPTVSSATVFATVLSPDKTAWYQEMVILENGKEAERWSAELTL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "STVARGGLAELVAAGLVPESVAEEVRRRGVAEVTIPTPEGDLTVRAFGYRESPDAPVDLARSVTEISKP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MGIKSLEVSRDENGTVTVRCVTDTATIEVDANGLLYIDGELAAGGSPRTAEEILRRLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MVRLTFKNPEAVAALIRLLKLPIEVLPDGSAVVPAELAEALEHMFGAAAREEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MKPLTRETLTALAKAAWAAFPGDAVAAAAAILTTLVAQNLDTGGGHRGLVAAG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MSLAGTEVVDARTGEVLATAESDEELAATLAAEQAAGRSVVLKQNGDIFGGQAAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GVEPGKRVVVVTTAAGRGAAEALAALLAQQYGTTTEVRLAPSAAAARALAEELSKVPGVHVVLWVTAES",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GGLVISEVLARAAREGDKAVYRVRLSDGSITYVSTDIADDAAGAAALTGKTL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SVIESVDVETREEDGQVVATATATARNGVTGTGTAVADPSDAEQAKANATLWAGNEVARKL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VEELRARPPGPHLRETLQRIAALATEKIASTKTSRTDGEWTPEQKAWAALALEATREMLAHLAETA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LKILKRLRPDSGAETNAAVVAAGERIRIANGEITLEEARERITRETGVEVELE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DELRARADAILAAQIAAVLADPTVSSASVFAVVLSPDRRAFVQKQVILENGKVSEEWEAELVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LEVPAEISPLAAAYVLAAAATCPGEEAEAAAKAAGLAALRAAAPFASEEEEVAAAIAVAQAILKANGKW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MLRLTLRCIASGAVANQEQVVTVEAPSEAEALDAATRAARAAAVVDPENPLLQPLVGHKVLAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GSCAVNALRIRALAAQAARLADPELRARLLALAKAEIDRLAAEGCPAAELAAARALVAAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VEAEELRVEELPDGVRATAVAATPEEAARAAIRAVEEAGAVPIGLSATTAPDGRGVAIVLGIKRELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PAAVRELYITRPTREEALATGLALARALAPGLPITVTDAGVLNAQGDALALLRVLLDADGRPVAVEVTVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VHGAALLAAYLMGVRGWSEEEAERYLVEEVGLDPETAREAVALARPLAERLREAEALRA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTPEEIAEVAARAVAAARAVLGADRRFRVEAVTVVSEDVAYVLLVEDTPEKRRVAVRVVGKDLVGVSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "APWIALGSVVVDGQVIATTLAAAPTPEAARAAATAALRAEAEALGVADRARIEVRLLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MAVCADTTATAATLVAPRPFAAGQRVLVTDALGELVEATVLSGSGNTVTVDAGDKIAGGMAVELRPLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "LEELTLEREFPSEADALSYLGQNLTKESIARLPGGEEVAARVPDNSFAVVTDVERIGPTRFRLHLAVVPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SGIKPGTTVEATVLRPVPGRPADVWWAVAYLNGQYELAVVRVEGGAVVAPGATVRGVVLSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AAAAAAAAAALRAGDALAALLEFQKCAAAVGQGACLEALAALGVDPAAFTAAVLAGLAAAG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PPEPSPLTIEKAAKLARIVQEALNSGLPLEECEARIKRRALEELGITVPLTCTTVPACLAHLISIGVGE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MQRAVWAELGVELHEHPLGYYLTEEGLRKAIAAAEANPEQARRIREAISGAGVLGS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VEVTVDGDFIAVRAEAATPAAAWAAANAAAAAAAAARGVPVSSLRLAGGSIGNRDGSPTVLVELTYTVG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MLPTVYLGGFRAEEAGEFTIELRHDRNIHRVSVFRDNVLLKTEDVPSVKSATVTFEAEPGWYSVLAEVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VEDVGPASPATALLGARDPAFARRIAAWRARPGEIAGYLTTGLLTGDEALIARGIALMREAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DGTALIPVTYRTPDGTVINTNVWAENVEAALEKLAKELGIKPEELTLLPSGI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAVAAGEAATGARVGDLVRVTLKDGTVEELVLGGVTEDGSYLVAPLSGLHAPRLIPASEIASVERLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SSAVVEAVGASGEEAAAKARAICAARGLEVASLSVRSIKDANGNELYKAIAYCRRPED",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PEPSPEELAARYAPLFEGCDHQAIGPVEGRWNAIGTREGDRVRVELVDVSAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AHDARAVRTVATFLAMGKTPEEAAAAAAAAFAAEGLPAPTADEVAAAAALAAAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MLDALKAAGYEVVSRKVDPEKNTETVDLVHADDPAVKLEVVFDLNSGILVGGRLSS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "TVTVTTADVRALRRAGAEGVLVDGRPAEEAAARALALLLREGPLGDPAAAAEATDPFVVAAIEAVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GVVVRVLDERTALVRCSCGSEALVSDTGLGHCPVCKTLVIADLARPGERLRVGQRATDIPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAEAAARAARCAALSEALRARDAEKLAALRPDMSLEEAKALCASSNAPLLADQYAQWSALYAQYAAYL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AIHPVAARVAASSPLVAPEQTQDWRLAGGYVDAQGTIHATFEALGPAAVPFAVGTATP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "PVLVVEVRKDAVEAAIAAARAVPGVLSVAARPIPDTDRAEVLVVTEDEAAAAAARAALLAVPGVLGVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SEAIDAQIAEYLAANRDAPIAEVIAEIKKIGPNNSYAIYIIGWLEQCRAYGCTTVGECFDTEKVLAAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "KPLEELTPEELYRYAVETRGLDPAEARQLAALLEYARRYLPPELRERALQPFADAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GPLSDEEVRALLAENGLADLEETAIAAREEIGAANLTDPQALRQLVAATALRLNPERW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AEPKALLPLERLEDGRPTGEVILAELYEDGSLRDAATGEPVAAEDVVGSVAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MVTTITSDDEKEAIEKAAKLAKELGPNSTFGVSYENGKWVGIVHTLPAPG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ATAYFLFMHAAQLLAQAGRLEEAAAALAKAQEALAAYEAGQPDALLAEARALLAEV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VLVLVAPGLEDRTPEAEAALLAALGDRVVRAERDGNRVRVVVRSDANPSGMALGPGVIASPEELERTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GAALNAAVLQAALDACSEPEVRAAVLALAKTEDVAVAARTGLARQQALARAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PIMLRLTDPNAKYPVSILGLGQASDGGVPNPTGTAVLSPEALAALKAAYPDVEASNVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LEVPPEISPLAAAHVEAAAATVPGAEAEAAARAEGLARLAAAAPFASPEAEVAAAVEVARAILKAAGKW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ELPRAVFYAENAAESLENLVRWLERTQDYERLAEPFPTEYEGKPAVAVPLRDRRTGREFLLVVVDSK",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MERHIEADTVEEGVRRARELARELSRTHPRVTVVVDAKENGKTVRLTFVTDPTGEVRLVDSKVVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ATRVVRFEEVDDHTVVAEGEGPNLEDAKAAARRAVEGYAQSRGRRVTAEEAEALGPNRVRVVATYEA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SKEENKAILLEAGLSEEDAEEVAELAEAEGLGPIEAAERLALEGRLEHPVFANLRHPNP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ATAVTELRELDDTTLEAVGTGPNAADAETAARRAVEGYAISRGKRVTAVRSEQLGPTTVRTTATYEA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MEEKAKEGAAATAKAIFGEDAKIKSVEVLSIEGDRALVRVTLEKDGKTIEVIVETRNGEPVSGATVTVS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GLIVQQEVRDGHLVTVYTNNGTEPATITGPDGSPLTIAPGESLTLDTGVAVDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LDFVGPPPQPGESVAVVDADGNLALAMRSAPGDSAPTTAGGVLFKSLEAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTFEEVTCPECGETLLVARGAKLSEHFAGDSGAVAVNPETEDVVVISLGKGLGCARRLAAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "KDLDELTPEELYRHAVEVLGVDPAEAEQLAALNRWAKEHLPPELRRLALQPLADAY",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTIVAPTEEEARAAAARLIALRPEYRDLPVTVRRDPVSGLWACDIGGPYEDVITVEDLERAF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "IHGAANIAAYLMGVKGWSPEEARRYLVEELGLSPEEAQAAVDLAKPLAERLRAAEAARA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "SQLAFLCKGMILSALSCNGITLEELAKLTPEEAKKIIEEALKKNNIEVPAKDIEVSKEGDRVVIKVTV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_23_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "EGEALLLRQRVDGAVSLALGTNLSQEEIAQLCGFASAEELNRAFKERYGVTLSEFR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "TDAELAELKAELTALVESLGGSAEVYGTALVGYAIHPDGLKVNFCVDAKNAECLKAAVEAAKSLA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GRGILSHLVDTTDEEEAIAEIKARYGEDFVRVLHVHRLDDGKTLVRYEIDREI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MTPEQIAAAEARAIAAARAVLGEDRRFRVEAVTVVSEDVALVSLVELNPARRRVSVKIVGDDLVGVSV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LSPELQAAIQRCIALLQAALAANVPAPVPSCMAGFADLPEMAPLVAAAAALNAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "EAAIDAQIEAYLEANRDAPIDDVIAAIGAIGPNSSYATYVRAVLERARALGLKTVGEVFDTAAVLAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AALSDAEIAALLEANGLAAFLDTAKAAKAAIGAAGLTDPEALRQLVAATARHLNPEAF",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DDLKKAAELLIEAARALPGADEALIEEAVRKMEEEGDWEGALILAEAAVQEAFARQPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GSAVPLVRRRVPGARPDQAIYWRATATDANGTTVLLGRAVRSDVVAVPANPTSLEVRLVPAD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AAVTLTLRVRPDAPPDSPALRALRAAGLPTEPGAVYTLEGLGAEVAAAYAAHYALLGGLEVVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MIETVSVTVPRSASAEEVAARLAAASGAEVAPEVPAAIAEGLKAYPNVAEKTVTARVRDGRIVDVGVQPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "ATPVYLGVGSALDAEGRVLDSAVAVADTEEEARAKAEALAARLAALDPEAAGTRVEVRELG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DSGYKTLATELAAAAAQAAALGDAALLALVRAAAEASPSPECRAAALAAIAAVT",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GSLTEEEARALFKEKGLMAKYGSDDVEEVFAKAAEAVQLGVDATQEDAEAVATYLG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "EQLAFLCKGMILSALSCNGISLEELAKLSPEERLKIIEEALKKNGIEVPAKRIIVSREGDKVIIEVEV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SRAELLTTTHDTEAAARAALAALVAEHGLENVMGGSIYRSDGKWVVSVAILRP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MEEKAKAGAAAEAKRLFGPDAKIKSVEVLSIEGDRALVKVTLEKDGKLIQVNVLCEKGEPASGASVTVS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GVLTQYRVEDGHLVRVVQNLGPEPATVTAPDGTPVTIAAGQSRSLDTGVAVDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VEAKSLEVEELPTGVIATAVAEDEEKAARAAIKAVEEAGAVPIGLSAYTAPDGSGVAIALGIYRELL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LDFEGPPPGPGESLLLVDPLGNLALPMRNAPGDPAATTAGGILFRSRELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_4_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ATPVYLGVGSALDAAGRVLASGVAIATTEAEATAKAQALAARAAALDPEAAGTEVRVYRLG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_2_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MAVCAATTATSATLVAPKPFEAGQKVVVTNNLGEKVEATVLSGEGNTVVVDAGAEINAGQAVDLEAAE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MTVPGRVLEVGEDTVVVEVEVDGKRYRLVCTARGEVGVRVGDKFVRVPADPRVHKPGDVVECEVD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MALPEEVATLVYVDDEGNVKSRPNVIVLETRVNPEDGREVLVVRDTKTGEVSEVPWSRVVYVEPLP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VHLLRTAAELGLTDAEMLDPGTLRLPTAAQARALADALRARGVPAVVTSDTTVTVLGQG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SQRAFLCRGQILAALSCNGITLEELAKLSPEEALEVIKAALAKNKIEVPAKEIKVSREGDEVVIEVEV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MKAREYALEKDAEGNPILNVWSELRRTPDGSLVLVESVSYLVDGKEETYRHETPVPPGS",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VPRFLSTAQIASVWGKTPSQIDPSGFDSVTLREEDGYWLATLTAGEARATVRVPLD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "HMAPTPRAEILAAARRALAAGYPESLVLALILSMDPSLSPEEARALLAEARA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "LSPELQAAIDACLAMYKAALAAGQPAPVPSCMAGFADLPELKEAVAAMDALNKA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "IKVGDVVEADGIKVELLELMGESDTHKVFVGRDEEGRPVVVSYNKETGELRAVVME",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "EEAEMEVLAESIRRNGDGTYEALVVVRHPEKGEQAASGRGATPEEARAAALAVAQAKI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SRATLETSTHDTEEAALATLAELVARHGLENVMGGSIYRENGKWVVRVATLTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "KPSGKRSVLRLESPVPGGDGVAVAWLEETSSGPVRVGGISGPKELVERVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "RVLAREERPIKNPADGSELLRVVVRVETAAVVVLDTVVDTKTGVILGGTVYTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_1_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DTGHIVLATEASAAARLAALLGDDALLALVRAEAEASPSPACRAAILAAIAAVT",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ALAALNAAAKAASGATFRGGSLYGKTPDPATEAELLARLAELLAAEAARIAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GVSLSATTEDGVTTLEARFVDGRGMDLRRLPGGRTAVAYYAGDSVLTVLLDADGRPLAI",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MGRVGVAAKYGKAGETVTLTFTPPVSGKYRVLELPSGKVTEEELEAEAGKEVTVTTTATEDGLVELVRV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "KPTGKRRVLELRDPVPGGDGVALVWEEETSSGPTRIGGISGPAALVAAVL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GPLSDEEVAALLAENGLEALLEAVKAARAEIGAAGLTDPQALRQLVAATARRLTPEAW",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MPRTIVAAKYAKAGETVTLTFTPPVSGWFRVLELPSGKITEERLFAEAGKEVTVTHTATETGLVELARE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DGTALWPVSYVTPDGTLVNRNVRAADVEAALKKLAEELGVAPEELTLLAAGR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SFISSVEVEEREEDGKVVAVATATSTEGVTGTGRAVADPSDAEIAKANATLWAQNEVARKL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AGLTPEERAAVLAAAAAAVGVTRDELLALSRAPRSSEDVARVARAWGAFQLAD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ASLAGTQIVDAATGETLATAASDEELAAAVAALAAAGKSVVLTQNGDIFSGQAAVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "GAAENRAIALEAGLSEADAARIAALAEAEGWSAIEAAVRLALEGRLDHPVFANLRRPNP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VHKEIEADTVEEGEKQAIALAKELAKTHPRVSVTVRAKENGKTVVMTYVTDPTGEVRLVDTKEEE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "STVDVGGLADLVAAGKVPQSVADLVRARGVARVTIETPDGPLIVTARGYRASPDAPVDLAKTVVEISKE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MEAREENGRTIVTVPRDAPPEEIEALIDDALANGLRVGMSWDPETETLVITLSPRP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MVGDLVKQYGDAAVRTAGLRRLLAETRDPAVAALIDAAPAELLARAAQIEAAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "PTLLRATDAAAEHPVAIFGVGQATTGGVPNPNGSATLSAAALAALKAAYPNVTYSNVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_10_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GAARYRAMAERCRALAAALAARDAELLHALRPDMSLEEARAWCAGSNVALEAAQYDLWAEQYAQYAAYL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SVTVTSADLRKLRLAGAQGVKVDGKNFAEAAAIAEALLRQRGPIGDPTVSAEVTDPLVVAAIKQVR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MKPTYVVRVEGDARAVAPDLYSGNTGGTNYLTAATREEAEALKAKLEAKGLKATVEELR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_17_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LTLLERLVPHSGADTRAAVEAARERILIAQGRITREEAEARITRNTGVRVRLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTVEEVVDPETGERLAVYRGAKLSEHFAGDSGAVAVDPETEDVVVVDLGRGLGAARRLAAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MYRAVVQVVAKKDGKVVAISWGVGFGETPEEALAKAREAALAALPKEEGVTYEVLDSIVVDWD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_4_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MKNDILQRLIAPHSTVTVTVKGPPGATVKVYLNGELVATQTTDANGTVKVTLTNPTDERALATITIDD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "ATTHRLVVTTADGRVLTLLDEDVGVADGSKATDEELIARARRAMAAIGLEVKSIEVIEL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MKPLTAETLRALAAEAWAAYPGDEVAAAAYILETLVANNYDTAGSHLGLVAAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APWIAYYSVVVDGQVVATGLAAAPTAEAAEAAARAAGEAEAERMGIADRAEIRVLLAP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "PEAREENGATIVTLPADTPPEVIEAIIDEALANGLRVGMSYDPATETLVITLSPTP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_19_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GVVVEVVDERTARVRCSCGTLALVSDSGLGHCPVCKTMVVADVERPGEPLRVGQRATDIPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "TVIEVTAPEGKTAEDCMAALAKVPGFLNGTIVSDTTARALVEDEGKAAAVAALKALGATVTV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VEPESRLVDIDLKDGSRTNALVENVGDISDPETRAAAVAEALAKTGVPESEVARVTIAGAEPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_8_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SLADAAYSAVEKYVDADGRQAIAIGYGPDAETAAAAAQAAAKAKVAASDFSAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_9_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DLERGAAIAGSEVPATAPTAVRLAAENAGRALLNADPNTTDAAIRAAARAAAAAAL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_13_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SAVRELVGHSGLSADQLAVLLGIDSTLSLEEIQAEVERRTGLKAVRDPETGTFRVLPG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_12_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ASKEIEICAHKARTTITASPGATVSWISPVTIKVSGAPGKYTLTITINISGAGPTITLTLEVTLE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DDLRKAAELGIEAAERLPGADEELIARARRAAEEEGDWERALILVNAAIQEAFARQPP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "APRILRCDQSPLPESLFPGKNAVIRSISEDAETELAEVVDQDTNEVHYLLVPAGTIRPFLKAYREE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_7_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "TMIIAGGALAYATAPPAEKAAAAAALRAALTPPPGCRLEVVAAPDGSLSVYFLCPA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "VEVKVDGDFISVRAEAATPAAALAAAEAAARAAAAALGVDPAKLRLAGGSIGNVGGSPTVVVELTYDVG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DAAATIAANIARFAGWAANELVAAGVPLDEALARAKALAAALAAASTDLASLAAAVAAASAALDAELA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_22_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AATAYVGVTSAPDLAASEAAAAALVARLEAEGWTVLEVDVGAGGARILIAEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_16_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MHLVRTAAELGLTEARMIDPGTLELPTREQAEALAAALRARGVDARVVSDTTVTVLGEG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "AEPVALQPVERLENGKPTGEVILLDLYEDGSLRNHETGEPVAAEDVIGSYCA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "MIHIREVTHTLVAAGLALEIETLHGGTAKISPAEDPDQSILEATAGPRRP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "TWRAYVRLEATLNGKIIDIAFGVGFGATPEEAAAAARAAALAALPQLPGAEVRVLDELVVDWD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_4_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "RFERAAALIGMQSGVKDVEVDPEAKTITVTLGEGNRELVLAAIEAVKAEYPDITFEVVE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_26_model_2_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "GTRVVDFERLDEHTVAAVGEGPDWESAKEAALRAVEGYAISLARRVTAVRVEQLGENRVRVVATYEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_3_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MVITVTHADEAEAIAAVAALAKELGPNARFGVSYENGVYVGTVVVLPAPL",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_24_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "SEEIDAKIAAYLEENRDAPIEEVIAAIKEIGPNNSYATYIIAVLQQALHYGCRTVGEVFDTEAVLAAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_29_model_3_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "AGLTPEEWAAVWAAAAAAVGLTLEELRALAAAPRTSEEIARVTRAWGAIELAR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_27_model_0_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "VKVGDTVEADGIKVKLLELMGSSDEYDVFVGRTEEGKAATVSYNKETGELRARLTE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_5_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MRFRVTITSLAGPPFLQSGNILAASREEALAQAQALAAELAAQHNLSALEVRVEELPE",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_11_model_3_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "SKEANRQIALEGGLSEEDAERIAALAEAEGLGAIDAAVRLALAGELTHPVFANLRAPDP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_6_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "DEANANAYVDYLKSRGIDASHLLKLPGAAAAETALRAVVHQVVHGVPTPLAA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "ELAARLGAKVGDTVTLAVHASNAPVVVAALSRTHEVELLEATDDAVVVRLVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_15_model_0_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VTPHSVQVDIDLKDGSRANALVENVGDISDPATRAAAVATALAKTGIPASEVASVTIEGAAPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_28_model_0_b0_d0__monomer",
+    "components": [
+      {
+        "seq": "MTAAEAALACGGVAYNKAIQAVIDKYGVEAWCGAEGEERKALEAEVIATTEAIC",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_14_model_1_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "DIRTVRVTVPRSASAADVVAALAAASGAEVAPSVPAAVAEGLKAYPNVAEKSVTARVRDGRIVDVGVQPV",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_0_model_1_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "AAVTLTLRVRADADPNSPALRALRAAGLPTEPGARYVLEGMGAEAAAAYAAHYALEGGLEVVP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_1_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "LAERLAALARAEGRFDEERAKALIAEAFGVPPEKVTILDAHYSDGAVVVRFELKENGESGTLVVYHAEP",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_25_model_4_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "GSLVPLVPRRIPGVRPDETVYWRATHTDENGTQILLGSARRSDTVAVPENPTSLEVRLVPAD",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_20_model_3_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "VEALRAEPPGEHLRESLLRRASLATERIASTKTSSTDGEWTPEQKAWAALALEATREMLAHLEETR",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_21_model_2_b2_d0__monomer",
+    "components": [
+      {
+        "seq": "DRQALEAAIREALAARSGVTPSVHIAPDGTLRVRGEPSLELAREVAAEVGWTGPVVGG",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  },
+  {
+    "name": "designs_dq8-binder-complex_18_model_2_b1_d0__monomer",
+    "components": [
+      {
+        "seq": "MLAARLGARPGDVVTIAAHASNAPQVVAALSRDAEVELLEATEDRIVVRIVA",
+        "chain_id": "A",
+        "chain_type": "polypeptide(L)"
+      }
+    ]
+  }
+]

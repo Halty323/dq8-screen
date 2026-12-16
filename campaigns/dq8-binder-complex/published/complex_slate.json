@@ -1,0 +1,536 @@
+{
+  "slate": {
+    "campaign_id": "dq8-binder-complex-b0aec2ef71bd",
+    "eligible": 299,
+    "backbones_passing_geometry": 0,
+    "survivors": [],
+    "best": [
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.6128,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.5439,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.5705,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 0.5613,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 1.0769,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 0.9302,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 0.9802,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 0.7131,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b2_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 1.0724,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.4363,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.5344,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.4345,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.563,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.6315,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b2_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.5865,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      }
+    ],
+    "random": [
+      {
+        "design": "designs_dq8-binder-complex_9_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_1",
+        "self_consistency_rmsd_A": 0.4802,
+        "specificity": 0.9649,
+        "coverage_A2": 745.5,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_26_model_4_b1_d0",
+        "backbone": "designs_dq8-binder-complex_26_model_4",
+        "self_consistency_rmsd_A": 0.612,
+        "specificity": 0.9175,
+        "coverage_A2": 904.2,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_7_model_0_b0_d0",
+        "backbone": "designs_dq8-binder-complex_7_model_0",
+        "self_consistency_rmsd_A": 0.5801,
+        "specificity": 0.8827,
+        "coverage_A2": 887.8,
+        "clashes_full_structure": 4,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_8_model_4_b1_d0",
+        "backbone": "designs_dq8-binder-complex_8_model_4",
+        "self_consistency_rmsd_A": 0.7347,
+        "specificity": 0.8186,
+        "coverage_A2": 916.9,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_29_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_29_model_3",
+        "self_consistency_rmsd_A": 0.9591,
+        "specificity": 0.9601,
+        "coverage_A2": 894.4,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_7_model_0_b1_d0",
+        "backbone": "designs_dq8-binder-complex_7_model_0",
+        "self_consistency_rmsd_A": 0.7161,
+        "specificity": 0.8827,
+        "coverage_A2": 887.8,
+        "clashes_full_structure": 4,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_8_model_0_b2_d0",
+        "backbone": "designs_dq8-binder-complex_8_model_0",
+        "self_consistency_rmsd_A": 1.4537,
+        "specificity": 0.8975,
+        "coverage_A2": 987.6,
+        "clashes_full_structure": 3,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_16_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_16_model_1",
+        "self_consistency_rmsd_A": 1.5796,
+        "specificity": 0.9334,
+        "coverage_A2": 838.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_4_b2_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_4",
+        "self_consistency_rmsd_A": 0.9586,
+        "specificity": 0.9363,
+        "coverage_A2": 750.2,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_4_b2_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_4",
+        "self_consistency_rmsd_A": 0.4961,
+        "specificity": 0.9602,
+        "coverage_A2": 853.0,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      }
+    ],
+    "order": [
+      "designs_dq8-binder-complex_0_model_3_b0_d0",
+      "designs_dq8-binder-complex_0_model_3_b1_d0",
+      "designs_dq8-binder-complex_0_model_3_b2_d0",
+      "designs_dq8-binder-complex_21_model_3_b0_d0",
+      "designs_dq8-binder-complex_21_model_3_b1_d0",
+      "designs_dq8-binder-complex_21_model_3_b2_d0",
+      "designs_dq8-binder-complex_2_model_1_b0_d0",
+      "designs_dq8-binder-complex_2_model_1_b1_d0",
+      "designs_dq8-binder-complex_2_model_1_b2_d0",
+      "designs_dq8-binder-complex_9_model_3_b0_d0",
+      "designs_dq8-binder-complex_9_model_3_b1_d0",
+      "designs_dq8-binder-complex_9_model_3_b2_d0",
+      "designs_dq8-binder-complex_11_model_1_b0_d0",
+      "designs_dq8-binder-complex_11_model_1_b1_d0",
+      "designs_dq8-binder-complex_11_model_1_b2_d0",
+      "designs_dq8-binder-complex_9_model_1_b1_d0",
+      "designs_dq8-binder-complex_26_model_4_b1_d0",
+      "designs_dq8-binder-complex_7_model_0_b0_d0",
+      "designs_dq8-binder-complex_8_model_4_b1_d0",
+      "designs_dq8-binder-complex_29_model_3_b0_d0",
+      "designs_dq8-binder-complex_7_model_0_b1_d0",
+      "designs_dq8-binder-complex_8_model_0_b2_d0",
+      "designs_dq8-binder-complex_16_model_1_b0_d0",
+      "designs_dq8-binder-complex_9_model_4_b2_d0",
+      "designs_dq8-binder-complex_0_model_4_b2_d0"
+    ],
+    "ranking": "specificity, descending, ties broken by design name",
+    "registered_best": 15,
+    "registered_random": 10,
+    "short_of_the_registered_best": 0,
+    "short_of_the_registered_random": 0,
+    "random_slate_is_empty": false
+  },
+  "cut": {
+    "fits": true,
+    "survivors": [],
+    "best": [
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.6128,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.5439,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_3",
+        "self_consistency_rmsd_A": 0.5705,
+        "specificity": 0.9794,
+        "coverage_A2": 838.2,
+        "clashes_full_structure": 8,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 0.5613,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 1.0769,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_21_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_21_model_3",
+        "self_consistency_rmsd_A": 0.9302,
+        "specificity": 0.9717,
+        "coverage_A2": 793.8,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 0.9802,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 0.7131,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_2_model_1_b2_d0",
+        "backbone": "designs_dq8-binder-complex_2_model_1",
+        "self_consistency_rmsd_A": 1.0724,
+        "specificity": 0.969,
+        "coverage_A2": 780.1,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.4363,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b1_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.5344,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_3_b2_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_3",
+        "self_consistency_rmsd_A": 0.4345,
+        "specificity": 0.9682,
+        "coverage_A2": 758.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.563,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.6315,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_11_model_1_b2_d0",
+        "backbone": "designs_dq8-binder-complex_11_model_1",
+        "self_consistency_rmsd_A": 0.5865,
+        "specificity": 0.9679,
+        "coverage_A2": 859.3,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      }
+    ],
+    "random": [
+      {
+        "design": "designs_dq8-binder-complex_9_model_1_b1_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_1",
+        "self_consistency_rmsd_A": 0.4802,
+        "specificity": 0.9649,
+        "coverage_A2": 745.5,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_26_model_4_b1_d0",
+        "backbone": "designs_dq8-binder-complex_26_model_4",
+        "self_consistency_rmsd_A": 0.612,
+        "specificity": 0.9175,
+        "coverage_A2": 904.2,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_7_model_0_b0_d0",
+        "backbone": "designs_dq8-binder-complex_7_model_0",
+        "self_consistency_rmsd_A": 0.5801,
+        "specificity": 0.8827,
+        "coverage_A2": 887.8,
+        "clashes_full_structure": 4,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_8_model_4_b1_d0",
+        "backbone": "designs_dq8-binder-complex_8_model_4",
+        "self_consistency_rmsd_A": 0.7347,
+        "specificity": 0.8186,
+        "coverage_A2": 916.9,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_29_model_3_b0_d0",
+        "backbone": "designs_dq8-binder-complex_29_model_3",
+        "self_consistency_rmsd_A": 0.9591,
+        "specificity": 0.9601,
+        "coverage_A2": 894.4,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_7_model_0_b1_d0",
+        "backbone": "designs_dq8-binder-complex_7_model_0",
+        "self_consistency_rmsd_A": 0.7161,
+        "specificity": 0.8827,
+        "coverage_A2": 887.8,
+        "clashes_full_structure": 4,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_8_model_0_b2_d0",
+        "backbone": "designs_dq8-binder-complex_8_model_0",
+        "self_consistency_rmsd_A": 1.4537,
+        "specificity": 0.8975,
+        "coverage_A2": 987.6,
+        "clashes_full_structure": 3,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_16_model_1_b0_d0",
+        "backbone": "designs_dq8-binder-complex_16_model_1",
+        "self_consistency_rmsd_A": 1.5796,
+        "specificity": 0.9334,
+        "coverage_A2": 838.8,
+        "clashes_full_structure": 1,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_9_model_4_b2_d0",
+        "backbone": "designs_dq8-binder-complex_9_model_4",
+        "self_consistency_rmsd_A": 0.9586,
+        "specificity": 0.9363,
+        "coverage_A2": 750.2,
+        "clashes_full_structure": 2,
+        "passes_geometry": false
+      },
+      {
+        "design": "designs_dq8-binder-complex_0_model_4_b2_d0",
+        "backbone": "designs_dq8-binder-complex_0_model_4",
+        "self_consistency_rmsd_A": 0.4961,
+        "specificity": 0.9602,
+        "coverage_A2": 853.0,
+        "clashes_full_structure": 0,
+        "passes_geometry": false
+      }
+    ],
+    "budget": 25,
+    "order": [
+      "designs_dq8-binder-complex_0_model_3_b0_d0",
+      "designs_dq8-binder-complex_0_model_3_b1_d0",
+      "designs_dq8-binder-complex_0_model_3_b2_d0",
+      "designs_dq8-binder-complex_21_model_3_b0_d0",
+      "designs_dq8-binder-complex_21_model_3_b1_d0",
+      "designs_dq8-binder-complex_21_model_3_b2_d0",
+      "designs_dq8-binder-complex_2_model_1_b0_d0",
+      "designs_dq8-binder-complex_2_model_1_b1_d0",
+      "designs_dq8-binder-complex_2_model_1_b2_d0",
+      "designs_dq8-binder-complex_9_model_3_b0_d0",
+      "designs_dq8-binder-complex_9_model_3_b1_d0",
+      "designs_dq8-binder-complex_9_model_3_b2_d0",
+      "designs_dq8-binder-complex_11_model_1_b0_d0",
+      "designs_dq8-binder-complex_11_model_1_b1_d0",
+      "designs_dq8-binder-complex_11_model_1_b2_d0",
+      "designs_dq8-binder-complex_9_model_1_b1_d0",
+      "designs_dq8-binder-complex_26_model_4_b1_d0",
+      "designs_dq8-binder-complex_7_model_0_b0_d0",
+      "designs_dq8-binder-complex_8_model_4_b1_d0",
+      "designs_dq8-binder-complex_29_model_3_b0_d0",
+      "designs_dq8-binder-complex_7_model_0_b1_d0",
+      "designs_dq8-binder-complex_8_model_0_b2_d0",
+      "designs_dq8-binder-complex_16_model_1_b0_d0",
+      "designs_dq8-binder-complex_9_model_4_b2_d0",
+      "designs_dq8-binder-complex_0_model_4_b2_d0"
+    ],
+    "cut_best": 0,
+    "cut_random": 0,
+    "verdict": "within budget"
+  },
+  "minutes_left": 238.8,
+  "room_for": 143250
+}

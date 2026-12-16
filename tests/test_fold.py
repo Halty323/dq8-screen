@@ -653,15 +653,20 @@ def _complex_spec(tmp_path: Path, **crit) -> Path:
 
 
 def _write_complex_prediction(fold_dir: Path, example_id: str,
-                              binder_origin, confidences: dict) -> None:
+                              binder_origin, confidences: dict,
+                              target_shift_A: float = 0.0) -> None:
     """RF3's complex output: the binder plus the three target chains.
 
     Written in a rotated, translated frame, because RF3 predicts in its own
     frame and the scorer has to recover the reference frame by sequence rather
     than be handed it.
     """
+    # target_shift_A displaces ONE target chain, which is what a predicted
+    # target looks like: every chain is there and recognisable, and no rigid
+    # transform brings them all onto the reference at once. The real run saw
+    # 1.3 to 9.2 A this way.
     lines = (_chain("B", TARGET_SEQ, (0, 0, 0), serial=1)
-             + _chain("C", TARGET_SEQ, (0, 10, 0), serial=200)
+             + _chain("C", TARGET_SEQ, (0, 10 + target_shift_A, 0), serial=200)
              + _chain("D", TARGET_SEQ[:14], (0, 20, 0), serial=400)
              + _chain("A", BINDER_SEQ, binder_origin, serial=600))
     moved = S.apply_transform(S.parse_pdb(_pdb(lines)), _rotation(1.1),
@@ -688,16 +693,20 @@ def _conf(iptm: float, pae: float, plddt: float = 0.91) -> dict:
                                [4.0, 4.0, 3.0, None]]}
 
 
-def _complex_run(tmp_path: Path, cases: dict, **crit) -> dict:
+def _complex_run(tmp_path: Path, cases: dict, *, target_shift_A: float = 0.0,
+                 names=None, extra_sequences=(), **crit) -> dict:
     seqs = tmp_path / "seqs"
     seqs.mkdir(exist_ok=True)
     folds = tmp_path / "folds_complex"
     folds.mkdir(exist_ok=True)
     spec = _complex_spec(tmp_path, **crit)
+    for name in extra_sequences:
+        _mpnn_design(seqs, name, BINDER_SEQ)
     for name, (origin, conf) in cases.items():
         _mpnn_design(seqs, name, BINDER_SEQ)
-        _write_complex_prediction(folds, f"{name}__complex", origin, conf)
-    return FO.score_folds(spec, seqs, folds, mode="complex",
+        _write_complex_prediction(folds, f"{name}__complex", origin, conf,
+                                  target_shift_A=target_shift_A)
+    return FO.score_folds(spec, seqs, folds, mode="complex", names=names,
                           cache=tmp_path / "structures")
 
 
@@ -1363,3 +1372,101 @@ def test_fold_inputs_reports_a_slate_name_it_cannot_find(tmp_path):
                          cache=tmp_path / "structures")
     assert got["written"] == 1
     assert got["missing_from_slate"] == ["nope_b0_d0"]
+
+
+# ---------------------------------------------- a predicted target moves
+# Campaign 5 folded 25 complexes and scored none of them. The predictions were
+# all there; map_design refused them, because the registered
+# method.max_frame_rmsd_A of 1.0 A was written for the arms where RFdiffusion3
+# COPIES the target coordinates (0.04 A in practice) and a PREDICTED target is
+# never that close - the binder-free control was 1.224 A. The refusal threw
+# away the whole row, including ipTM, the interface PAE and the pLDDT, none of
+# which are measured in the reference frame at all.
+
+def test_a_predicted_complex_whose_target_moved_still_reports_confidence(
+        tmp_path):
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))},
+        target_shift_A=6.0)
+    assert report["predictions_scored"] == 1, (
+        "a complex whose target moved was dropped from the report entirely, "
+        "which is what happened to all 25 of campaign 5's")
+    row = report["predictions"][0]
+    assert row["predicted_frame_rmsd_A"] > 1.0
+    assert row["frame_recovered"] is False
+    # The criteria that do not need the frame are applied.
+    assert row["iptm_ok"] is True
+    assert row["interface_pae_ok"] is True
+    assert row["confident_interface"] is True
+    assert row["overall_plddt"] == 0.91
+    assert row["self_consistency_rmsd_A"] is not None
+    # The ones that do are NOT APPLIED - None, not False.
+    assert row["predicted_complex_clears_geometry"] is None
+    assert row["predicted_coverage_A2"] is None
+    assert row["predicted_specificity"] is None
+    assert "over the registered method.max_frame_rmsd_A" in \
+        row["geometry_not_applied"]
+    # And an unapplied criterion is not a cleared one.
+    assert row["folds"] is False
+    assert report["folding"] == 0
+
+
+def test_the_report_separates_not_applied_from_not_cleared(tmp_path):
+    """"0 cleared geometry" and "geometry was never applied" are different
+    statements and the project's rule is to refuse an arm, not caveat it."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0)),
+        "0_model_0_b0_d1": (ON_THE_PATCH, _conf(0.20, 6.0))},
+        target_shift_A=6.0)
+    assert report["geometry_not_applied"] == 2
+    assert report["frame_recovered"] == 0
+    assert report["clearing_iptm"] == 1
+    assert report["clearing_interface_pae"] == 2
+    assert report["confident_interface"] == 1
+    assert report["predicted_frame_rmsd_A_median"] > 1.0
+
+
+def test_a_recovered_frame_is_still_scored_on_geometry(tmp_path):
+    """The fix must not quietly stop applying the criterion when it can be."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))})
+    row = report["predictions"][0]
+    assert row["frame_recovered"] is True
+    assert "geometry_not_applied" not in row
+    assert row["predicted_complex_clears_geometry"] is True
+    assert row["folds"] is True
+    assert report["geometry_not_applied"] == 0
+
+
+def test_an_arm_is_scored_against_its_own_slate(tmp_path):
+    """The complex arm folds a slate of 25 out of 450 sequences. Enumerating
+    all 450 reported 425 "no output directory" failures for predictions nobody
+    asked for, which is how 25 real ones went unnoticed."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))},
+        names=["0_model_0_b0_d0"],
+        extra_sequences=["0_model_0_b0_d7", "0_model_0_b0_d8"])
+    assert report["predictions_scored"] == 1
+    assert report["predictions_missing"] == 0, (
+        f"phantom failures: {report['failures']}")
+    assert report["queued"] == 1
+    assert report["queued_without_a_sequence"] == []
+
+
+def test_without_a_slate_every_sequence_is_still_expected(tmp_path):
+    """The monomer arm folds everything, and a missing prediction there is a
+    real failure that must keep being reported."""
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))},
+        extra_sequences=["0_model_0_b0_d7"])
+    assert report["predictions_scored"] == 1
+    assert report["predictions_missing"] == 1
+    assert "queued" not in report
+
+
+def test_a_slate_naming_a_design_with_no_sequence_says_so(tmp_path):
+    report = _complex_run(tmp_path, {
+        "0_model_0_b0_d0": (ON_THE_PATCH, _conf(0.80, 6.0))},
+        names=["0_model_0_b0_d0", "0_model_0_b9_d9"])
+    assert report["queued"] == 2
+    assert report["queued_without_a_sequence"] == ["0_model_0_b9_d9"]

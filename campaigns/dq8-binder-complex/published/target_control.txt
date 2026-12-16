@@ -1,0 +1,12 @@
+target (with alignments) vs 1JK8: CA RMSD 1.229 A over 191 residues
+  overall pLDDT 0.8756 (0-1 scale), pTM 0.9166181683540344, ipTM 0.9025696516036987
+target (alignments withheld) vs 1JK8: CA RMSD 18.289 A over 191 residues
+  overall pLDDT 0.6386 (0-1 scale), pTM 0.26271697878837585, ipTM 0.17383484542369843
+PASS: with alignments, at or under the registered 3.0 A. The complex arm is interpretable.
+
+H3: predicted the alignments bring the target inside 3.0 A, from 18.525 A single-sequence
+  measured 1.229 A with alignments (+17.296 A against the pinned value)
+  H3 SUPPORTED at the registered threshold
+
+MSA DELIVERY CONTROL: the two target folds differ by 18.240 A and 0.2370 pLDDT
+  DELIVERED: over the registered 1.0 A or 0.02 pLDDT. The alignments reached the model.
