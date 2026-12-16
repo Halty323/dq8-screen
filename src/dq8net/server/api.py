@@ -162,7 +162,19 @@ class Api:
         worker = self._worker(b, headers)
         units = self.store.lease(worker, int(b.get("max_units", 1)),
                                  b.get("campaign_id"))
-        return {"units": units, "backoff_seconds": 30 if not units else 0}
+        out = {"units": units, "backoff_seconds": 30 if not units else 0}
+        if not units:
+            # Say which kind of empty this is. "No work queued" while the
+            # dashboard shows units waiting reads as a contradiction, and the
+            # usual reason is that the only units left are ones this machine
+            # has already answered and must not answer twice.
+            held = self.store.awaiting_replica(b.get("campaign_id"))
+            out["idle_reason"] = (
+                f"{held} unit(s) are answered once and are waiting for a "
+                "second, different volunteer. This machine cannot check its "
+                "own answer." if held else "no work queued")
+            out["awaiting_replica"] = held
+        return out
 
     def submit(self, *, body, headers, **kw):
         b = self._body(body)

@@ -177,8 +177,10 @@ class Engine:
         with self.lock:
             if self.client.worker_id:
                 return
+            existing = self.client.identity_path.is_file()
             self.identity = self.client.load_or_register()
-            self.say("info", f"registered as {self.identity['worker_id']}")
+            self.say("info", f"{'donating as' if existing else 'registered as'}"
+                             f" {self.identity['worker_id']}")
 
     def _loop(self, slot: int) -> None:
         idle_backoff, error_backoff = 5.0, 5.0
@@ -221,7 +223,11 @@ class Engine:
             if not units:
                 wait = float(lease.get("backoff_seconds") or idle_backoff)
                 with self.lock:
-                    self.connection["detail"] = "no work queued"
+                    # The server says which kind of empty this is: a genuinely
+                    # drained queue, or units this machine has already
+                    # answered and is not allowed to check for itself.
+                    self.connection["detail"] = str(
+                        lease.get("idle_reason") or "no work queued")
                 self._wait(min(max(wait, 5.0), 120.0))
                 continue
             for unit in units:
