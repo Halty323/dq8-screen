@@ -322,78 +322,6 @@ python3 -c 'import lightning' || die "lightning cannot be imported; see the trac
 
 # <<< SHARED PROLOGUE
 
-# ------------------------------------------------------------ 1b. alignments
-# Before anything else, and cheap: 3.5 MB from openfold.s3.amazonaws.com,
-# verified against the sha256 pinned in data/msa_sources.json. If
-# fetch_msas.py was run on a cheaper box, the files are already in
-# $ASSETS/dq8-msas and only the crop runs here.
-say "1b. alignments for the three target chains"
-cd "$SRC"
-MSA_DIR="$CAMPAIGN/_work/msas"
-if [ -n "${ASSETS:-}" ] && [ -d "$ASSETS/dq8-msas" ]; then
-  echo "using prefetched alignments in $ASSETS/dq8-msas"
-  python3 scripts/fetch_msas.py "$CAMPAIGN" --assets "$ASSETS" \
-    || die "cropping the prefetched alignments failed"
-else
-  python3 scripts/fetch_msas.py "$CAMPAIGN" --assets "$WORK" \
-    || die "could not fetch the alignments. The complex arm cannot run without
-them: folding the target single-sequence is exactly what campaign 4 did, and
-its own control refused the arm at 18.5 A."
-fi
-for chain in A B C; do
-  [ -f "$MSA_DIR/$chain.a3m" ] || die "$MSA_DIR/$chain.a3m is missing.
-A target chain with no alignment is folded single-sequence with NO error
-raised, which is the silent wrong answer this step exists to prevent."
-done
-
-# ------------------------------- 2. the gate: can RF3 fold DQ8 WITH alignments?
-# FIRST, not last. This control decides whether the complex arm means anything
-# at all, and campaign 4 ran it after spending its fold budget on an arm that
-# was already dead. Two folds: with the alignments and with them withheld. The
-# second is the MSA-delivery control, and both together are the first
-# measurement anyone here has of what a complex fold costs.
-say "2. target control, with and without alignments"
-python3 scripts/fold_controls.py target-input "$CAMPAIGN" \
-  "$WORK/fold_inputs_target.json" --msa-dir "$MSA_DIR" \
-  || die "writing the target control failed"
-TARGET_T0=$(date +%s)
-heartbeat_start "folding the target twice"
-rf3 fold \
-  inputs="$WORK/fold_inputs_target.json" \
-  out_dir="$WORK/folds_target" \
-  ckpt_path="$RF3_CKPT" \
-  seed=$SEED n_recycles=10 num_steps=50 diffusion_batch_size=5 \
-  skip_existing=true \
-  || { heartbeat_stop; echo "note: the target control did not run"; }
-heartbeat_stop
-TARGET_ELAPSED=$(( $(date +%s) - TARGET_T0 ))
-N_TARGET=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' | wc -l)
-PER_COMPLEX=$(python3 -c "print(round($TARGET_ELAPSED / max($N_TARGET, 1), 1))")
-printf 'two target folds in %dm%02ds: %s s a complex fold (%d predicted)\n' \
-  $((TARGET_ELAPSED / 60)) $((TARGET_ELAPSED % 60)) "$PER_COMPLEX" "$N_TARGET"
-
-python3 scripts/fold_controls.py target-check "$CAMPAIGN" "$WORK/folds_target" \
-  | tee "$WORK/target_control.txt"
-
-# The gate, read back out of the control's own output rather than re-derived,
-# so the script and the control cannot disagree about what it said.
-COMPLEX_OK=1
-if grep -q "UNINTERPRETABLE" "$WORK/target_control.txt"; then
-  COMPLEX_OK=0
-  echo
-  echo "THE COMPLEX ARM IS REFUSED BY ITS OWN CONTROL, as in campaign 4."
-  echo "Its criteria will NOT be applied. The monomer arm still runs and is"
-  echo "still worth running, and H1, H2 and the decoy do not depend on this."
-fi
-if grep -q "NOT DELIVERED" "$WORK/target_control.txt"; then
-  COMPLEX_OK=0
-  echo
-  echo "THE ALIGNMENTS DID NOT REACH THE MODEL. Do not report this run as"
-  echo "'alignments did not help': the campaign's central change never"
-  echo "happened. The complex arm is uninterpretable for a different reason"
-  echo "than campaign 4's and the cause is in this pipeline, not in RF3."
-fi
-
 say "4. checkpoints (~5.7 GB, from files.ipd.uw.edu)"
 mkdir -p "$CKPT_DIR"
 export FOUNDRY_CHECKPOINT_DIRS="$CKPT_DIR"
@@ -437,12 +365,91 @@ for f in "$RFD3_CKPT" "$MPNN_CKPT" "$RF3_CKPT"; do
   [ -f "$f" ] || die "$f is missing after the download step"
 done
 
+# The registered seed, set once: the target control at 4c and the design step at
+# 5 both read it, and two literals could drift apart.
+SEED=20261216
+
+# ------------------------------------------------------------ 4b. alignments
+# Before anything else, and cheap: 3.5 MB from openfold.s3.amazonaws.com,
+# verified against the sha256 pinned in data/msa_sources.json. If
+# fetch_msas.py was run on a cheaper box, the files are already in
+# $ASSETS/dq8-msas and only the crop runs here.
+say "4b. alignments for the three target chains"
+cd "$SRC"
+MSA_DIR="$CAMPAIGN/_work/msas"
+if [ -n "${ASSETS:-}" ] && [ -d "$ASSETS/dq8-msas" ]; then
+  echo "using prefetched alignments in $ASSETS/dq8-msas"
+  python3 scripts/fetch_msas.py "$CAMPAIGN" --assets "$ASSETS" \
+    || die "cropping the prefetched alignments failed"
+else
+  python3 scripts/fetch_msas.py "$CAMPAIGN" --assets "$WORK" \
+    || die "could not fetch the alignments. The complex arm cannot run without
+them: folding the target single-sequence is exactly what campaign 4 did, and
+its own control refused the arm at 18.5 A."
+fi
+for chain in A B C; do
+  [ -f "$MSA_DIR/$chain.a3m" ] || die "$MSA_DIR/$chain.a3m is missing.
+A target chain with no alignment is folded single-sequence with NO error
+raised, which is the silent wrong answer this step exists to prevent."
+done
+
+# ------------------------------ 4c. the gate: can RF3 fold DQ8 WITH alignments?
+# BEFORE ANY DESIGN, not last. This control decides whether the complex arm means
+# anything at all, and campaign 4 ran it after spending its fold budget on an arm
+# that was already dead. It cannot run before step 4, because it needs the RF3
+# checkpoint and the registered seed - putting it above that step is exactly the
+# `RF3_CKPT: unbound variable` this script died on at 01:30 UTC on 16 Dec, on a
+# billing pod, before a single backbone. Two folds: with the alignments and the
+# other with them withheld. The
+# second is the MSA-delivery control, and both together are the first
+# measurement anyone here has of what a complex fold costs.
+say "4c. target control, with and without alignments"
+python3 scripts/fold_controls.py target-input "$CAMPAIGN" \
+  "$WORK/fold_inputs_target.json" --msa-dir "$MSA_DIR" \
+  || die "writing the target control failed"
+TARGET_T0=$(date +%s)
+heartbeat_start "folding the target twice"
+rf3 fold \
+  inputs="$WORK/fold_inputs_target.json" \
+  out_dir="$WORK/folds_target" \
+  ckpt_path="$RF3_CKPT" \
+  seed=$SEED n_recycles=10 num_steps=50 diffusion_batch_size=5 \
+  skip_existing=true \
+  || { heartbeat_stop; echo "note: the target control did not run"; }
+heartbeat_stop
+TARGET_ELAPSED=$(( $(date +%s) - TARGET_T0 ))
+N_TARGET=$(find "$WORK/folds_target" -maxdepth 2 -name '*_model.cif*' | wc -l)
+PER_COMPLEX=$(python3 -c "print(round($TARGET_ELAPSED / max($N_TARGET, 1), 1))")
+printf 'two target folds in %dm%02ds: %s s a complex fold (%d predicted)\n' \
+  $((TARGET_ELAPSED / 60)) $((TARGET_ELAPSED % 60)) "$PER_COMPLEX" "$N_TARGET"
+
+python3 scripts/fold_controls.py target-check "$CAMPAIGN" "$WORK/folds_target" \
+  | tee "$WORK/target_control.txt"
+
+# The gate, read back out of the control's own output rather than re-derived,
+# so the script and the control cannot disagree about what it said.
+COMPLEX_OK=1
+if grep -q "UNINTERPRETABLE" "$WORK/target_control.txt"; then
+  COMPLEX_OK=0
+  echo
+  echo "THE COMPLEX ARM IS REFUSED BY ITS OWN CONTROL, as in campaign 4."
+  echo "Its criteria will NOT be applied. The monomer arm still runs and is"
+  echo "still worth running, and H1, H2 and the decoy do not depend on this."
+fi
+if grep -q "NOT DELIVERED" "$WORK/target_control.txt"; then
+  COMPLEX_OK=0
+  echo
+  echo "THE ALIGNMENTS DID NOT REACH THE MODEL. Do not report this run as"
+  echo "'alignments did not help': the campaign's central change never"
+  echo "happened. The complex arm is uninterpretable for a different reason"
+  echo "than campaign 4's and the cause is in this pipeline, not in RF3."
+fi
+
 # ------------------------------------------------------- 5. 150 backbones
 # 30 batches x 5 = 150, matching campaign.yaml, with the registered seed.
 # Fifty more than campaign 4 because geometry is where the failure is and a
 # backbone measured at 12.4 s on an A40 is the cheap axis; the fold is not.
-say "5. design 150 backbones (50-70 aa), seed 20261216"
-SEED=20261216
+say "5. design 150 backbones (50-70 aa), seed $SEED"
 mkdir -p "$WORK/designs"
 N_BEFORE=$(find "$WORK/designs" -name '*.cif*' 2>/dev/null | wc -l)
 DESIGN_T0=$(date +%s)
