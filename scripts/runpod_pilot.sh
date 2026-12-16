@@ -21,6 +21,15 @@
 #   (on a CPU pod)  bash fetch_assets.sh /workspace
 #   (on the GPU)    bash runpod_pilot.sh
 #
+# RUN IT INSIDE tmux. The pod web terminal and an ssh session both SIGHUP
+# their children when the connection drops, and the design step goes with
+# them. `apt-get install -y tmux` if the image has none.
+#   tmux new -s run      # then start this script; Ctrl-b then d detaches
+#   tmux attach -t run   # after a dropped wi-fi, from any new terminal
+# Resuming is cheap either way: every rfd3 and rf3 call passes
+# skip_existing=true, so backbones, sequences and predictions already on
+# disk are reused rather than redone.
+#
 # Override if you want to: WORK=/some/dir, CKPT_DIR=/some/dir (checkpoints are
 # 2.7 GB, so pointing this at a volume you keep saves re-downloading them),
 # DQ8_ASSETS=/path/to/dq8-assets, DQ8_REPO=/path/to/checkout, REPO=<git url>.

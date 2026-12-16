@@ -469,10 +469,14 @@ def test_the_complex_script_runs_the_target_control_before_designing():
     """Campaign 4 ran it last and spent a fold budget on an arm already dead."""
     text = COMPLEX_SCRIPT.read_text()
     gate = text.index("4c. target control, with and without alignments")
-    design = text.index("5. design 150 backbones")
+    design = text.index("5. design $WANT_BACKBONES backbones")
     assert gate < design, (
         "the target control must run before any design: it is the gate on the "
         "arm this campaign exists for")
+    # The count is a variable now, so pin what it works out to: 30 x 5 = 150,
+    # which is what campaign.yaml registered.
+    assert "N_BATCHES=30" in text and "BATCH_SIZE=5" in text
+    assert "WANT_BACKBONES=$(( N_BATCHES * BATCH_SIZE ))" in text
 
 
 def test_the_complex_script_fetches_the_alignments_before_the_target_fold():
@@ -634,3 +638,284 @@ def test_the_ordering_check_does_not_object_to_a_default():
     can never be unbound. Flagging it would make the check unusable."""
     fine = 'echo "${FOLD_BUDGET_MIN:-180}"\nFOLD_BUDGET_MIN=240\n'
     assert _first_set_and_use(fine) == []
+
+
+# --------------------------------------------------------------- resuming
+# A dropped wi-fi closes the terminal, the shell SIGHUPs its children, and the
+# design step dies. The files survive, and rfd3's skip_existing=True means a
+# re-run reuses them -- but step 5 used to abort on "no new backbones", so a
+# run that had finished designing could not be resumed at all. These tests
+# execute the real guard, sliced out of the real script, rather than grepping
+# for words in it.
+
+def _design_guard(path):
+    """The step-5 branch, taken verbatim from the script."""
+    text = path.read_text()
+    start = text.index('if [ "$N_NEW" -gt 0 ]; then')
+    end = text.index("\nfi\n", start) + len("\nfi\n")
+    return text[start:end]
+
+
+def _run_guard(tmp_path, path, n_new, n_after, want):
+    harness = tmp_path / "guard.sh"
+    harness.write_text(
+        "set -euo pipefail\n"
+        'die() { printf "FATAL: %s\\n" "$*" >&2; exit 9; }\n'
+        f"N_NEW={n_new}\nN_AFTER={n_after}\nWANT_BACKBONES={want}\n"
+        "DESIGN_ELAPSED=1860\n"
+        + _design_guard(path)
+        + 'printf "MEASURED=%s\\nNOTE=%s\\n" "$DESIGN_MEASURED" '
+          '"$PER_BACKBONE_NOTE"\n'
+    )
+    return subprocess.run(
+        ["bash", str(harness)], capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_design_step_that_did_work_reports_its_cost(tmp_path, script, want):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=want, n_after=want, want=want)
+    assert done.returncode == 0, done.stderr
+    assert "MEASURED=1" in done.stdout
+    # 1860 s over 150 backbones is 12.4 s each, which is what campaign 4
+    # measured on an A40. The note has to carry the number, not just a word.
+    assert f"NOTE={round(1860 / want, 1)} s a backbone" in done.stdout
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_full_directory_resumes_and_refuses_the_timing(tmp_path, script,
+                                                         want):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=0, n_after=want, want=want)
+    assert done.returncode == 0, (
+        f"{script} aborts instead of resuming when every backbone is already "
+        f"on disk, which costs a billing pod the whole design step:\n"
+        f"{done.stderr}")
+    assert "RESUMING" in done.stdout
+    assert "MEASURED=0" in done.stdout
+    assert "not measured" in done.stdout
+
+
+@pytest.mark.parametrize("script,want", [("runpod_fold.sh", 100),
+                                         ("runpod_complex.sh", 150)])
+def test_a_short_directory_still_dies(tmp_path, script, want):
+    """The guard must keep catching the case it was written for: rfd3 skipped
+    what was there and made nothing new, so it failed rather than finished.
+    Carrying on would change every count in the campaign silently."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    done = _run_guard(tmp_path, path, n_new=0, n_after=want - 113 % want,
+                      want=want)
+    assert done.returncode == 9
+    assert str(want) in done.stderr
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_the_pod_scripts_tell_you_to_use_tmux(script):
+    """The handoff route is a pasted script in a browser terminal, which is
+    exactly where a dropped connection kills the run."""
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    head = path.read_text().split("set -euo pipefail")[0]
+    assert "tmux new" in head and "tmux attach" in head
+
+
+def test_the_fold_script_keeps_an_earlier_design_timing():
+    """Discarding the whole record because design was skipped would throw away
+    the fold timings the run really did measure."""
+    text = FOLD_SCRIPT.read_text()
+    assert "design_timing_from_an_earlier_run" in text
+    block = text[text.index("prior.get('timing_measured')"):]
+    block = block[:block.index('" || echo')]
+    assert "record[key] = prior.get(key)" in block
+    # The write must not sit under an else: that is what dropped the record.
+    assert "else:\n    out.parent.mkdir" not in block
+
+
+# The complex script carries each step separately, because a resumed run can
+# have measured the folds and not the design, or the other way about. That is
+# worth executing rather than reading: run the real block with the counters
+# stubbed and look at the JSON it writes.
+
+TIMING_STUBS = {
+    "SEED": "20261216", "N_NEW": "150", "DESIGN_ELAPSED": "1860",
+    "SEQ_ELAPSED": "1500", "N_SEQ": "450", "PROBE_ELAPSED": "45",
+    "N_PROBED": "5", "PER_FOLD": "9", "N_TOFOLD": "445",
+    "PROJECTED_MIN": "66", "FOLD_BUDGET_MIN": "240", "TARGET_ELAPSED": "79",
+    "N_TARGET": "2", "PER_COMPLEX": "39.5", "COMPLEX_OK": "1",
+    "FOLD_ELAPSED": "4005", "N_FOLDED": "445",
+    "DESIGN_MEASURED": "1", "SEQ_MEASURED": "1", "FOLD_MEASURED": "1",
+    "COMPLEX_MEASURED": "1",
+}
+
+
+def _run_timing_block(tmp_path, prior=None, **overrides):
+    text = COMPLEX_SCRIPT.read_text()
+    # Anchored on step 15: the resume branch in step 9 opens with the same
+    # import, and taking that one would extract shell as if it were python.
+    start = text.index("import json, pathlib", text.index('say "15. package"'))
+    block = text[start:]
+    block = block[:block.index('" || echo "note: could not write timing.json"')]
+    out = tmp_path / "published" / "timing.json"
+    if prior is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(prior))
+    stubs = dict(TIMING_STUBS, **{k: str(v) for k, v in overrides.items()})
+    block = re.sub(r"\$\(nvidia-smi[^)]*\)", "A40", block)
+    block = block.replace("$CAMPAIGN", str(tmp_path))
+    block = re.sub(r"\$([A-Z_]+)", lambda m: stubs[m.group(1)], block)
+    script = tmp_path / "timing.py"
+    script.write_text(block)
+    done = subprocess.run([sys.executable, "-I", str(script)],
+                          capture_output=True, text=True, cwd=tmp_path)
+    assert done.returncode == 0, done.stderr
+    return json.loads(out.read_text()), done.stdout
+
+
+def test_a_run_that_measured_everything_records_everything(tmp_path):
+    record, _ = _run_timing_block(tmp_path)
+    assert record["timing_measured"] is True
+    assert record["design_seconds_per_backbone"] == 12.4
+    assert record["fold_seconds_per_prediction"] == 9
+    assert "carried_from_an_earlier_run" not in record
+
+
+def test_a_resumed_run_keeps_the_timings_it_did_not_remeasure(tmp_path):
+    """The case that actually happened: the connection dropped during the
+    folds, so a re-run skips design and sequences and measures only folds."""
+    prior = {"backbones_generated_this_run": 150, "design_seconds": 1860,
+             "design_seconds_per_backbone": 12.4, "sequence_seconds": 1500,
+             "fold_seconds_per_prediction": 9, "timing_measured": True}
+    record, out = _run_timing_block(
+        tmp_path, prior=prior, DESIGN_MEASURED=0, SEQ_MEASURED=0,
+        N_NEW=0, DESIGN_ELAPSED=3, SEQ_ELAPSED=2, FOLD_MEASURED=1,
+        PER_FOLD=11, PROBE_ELAPSED=55)
+    # The steps it skipped keep the earlier numbers, not the cost of skipping.
+    assert record["design_seconds"] == 1860
+    assert record["design_seconds_per_backbone"] == 12.4
+    assert record["sequence_seconds"] == 1500
+    # The step it did measure keeps THIS run's number.
+    assert record["fold_seconds_per_prediction"] == 11
+    assert record["steps_measured_this_run"] == {
+        "design": False, "sequences": False, "folds": True, "complex": True}
+    assert record["timing_measured"] is False
+    assert "design_seconds" in record["carried_from_an_earlier_run"]
+    assert "carried over from an earlier run" in out
+
+
+def test_a_resumed_run_keeps_the_complex_fold_cost(tmp_path):
+    """The one number campaign 5 produced that nothing else has: 39.5 s. The
+    old code dropped the whole record when design was skipped, which would
+    have taken this with it."""
+    prior = {"design_seconds": 1860, "timing_measured": True,
+             "complex_fold_seconds_each": 39.5, "target_control_seconds": 79}
+    # Design skipped, the complex still folded: this run's 39.5 stands.
+    record, _ = _run_timing_block(tmp_path, prior=prior, DESIGN_MEASURED=0,
+                                  N_NEW=0, DESIGN_ELAPSED=3)
+    assert record["complex_fold_seconds_each"] == 39.5
+    assert record["target_control_predictions"] == 2
+
+    # And the case that would have destroyed it: a resume where rf3 skipped
+    # both target folds, so the elapsed time is the cost of skipping them.
+    later = tmp_path / "again"
+    later.mkdir()
+    record, _ = _run_timing_block(later, prior=prior, COMPLEX_MEASURED=0,
+                                  PER_COMPLEX=2.5, TARGET_ELAPSED=5)
+    assert record["complex_fold_seconds_each"] == 39.5, (
+        "a resumed run overwrote the only complex-fold measurement this "
+        "project has with the speed of skipping two files")
+    assert record["target_control_seconds"] == 79
+
+
+def test_a_resumed_run_with_nothing_to_carry_still_writes(tmp_path):
+    """No prior file at all: the record must still be written, with the
+    unmeasured steps left as they came out rather than silently dropped."""
+    record, _ = _run_timing_block(tmp_path, DESIGN_MEASURED=0, N_NEW=0,
+                                  DESIGN_ELAPSED=3)
+    assert record["design_seconds_per_backbone"] is None
+    assert record["timing_measured"] is False
+
+
+def test_the_fold_probe_counts_only_new_predictions():
+    """With 445 predictions already in the directory, counting all of them as
+    the probe measures a fold at zero seconds and writes that into the
+    campaign's own cost record."""
+    text = COMPLEX_SCRIPT.read_text()
+    before = text.index("N_FOLDED_BEFORE=")
+    after = text.index("N_PROBE_AFTER=")
+    probe = text.index('inputs="$WORK/fold_probe.json"')
+    assert before < probe < after, (
+        "the before-count has to be taken before the probe runs and the "
+        "after-count after it")
+    assert "N_PROBED=$(( N_PROBE_AFTER - N_FOLDED_BEFORE ))" in text
+
+
+def test_the_sequence_step_reuses_sequences_already_on_disk():
+    """mpnn has no skip_existing. Re-deriving 450 sequences is 25 minutes of
+    billing GPU for answers the registered seed makes identical."""
+    text = COMPLEX_SCRIPT.read_text()
+    loop = text.index('for cif in "$WORK"/designs/*.cif')
+    call = text.index("if mpnn --model_type protein_mpnn", loop)
+    guard = text.index("SEQ_SKIPPED=$(( SEQ_SKIPPED + 1 ))", loop)
+    assert loop < guard < call, (
+        "the skip has to come before the mpnn call, not after it")
+    # And a run where everything was reused must not read as a failure.
+    assert "[ $(( SEQ_OK + SEQ_SKIPPED )) -gt 0 ] || die" in text
+
+
+# Campaign 4's published output is the authority on what mpnn names its
+# files, and the skip is only safe if it matches those names exactly.
+MPNN_NAMES = Path(__file__).resolve().parents[1] / (
+    "campaigns/dq8-binder-fold/published/sequences")
+
+
+@pytest.mark.skipif(not MPNN_NAMES.is_dir(), reason="artefacts not present")
+def test_the_skip_marker_matches_what_mpnn_really_wrote(tmp_path):
+    """X.cif.gz in gives X.cif.fa and X.cif_b{N}_d0.cif.gz out. Read off a real
+    run rather than taken from memory, which had it as <name>.cif.fa for every
+    input and would have been wrong about the .gz."""
+    fastas = sorted(MPNN_NAMES.glob("*.fa"))
+    assert fastas, "campaign 4 published no FASTA to check against"
+    stem = fastas[0].name[: -len(".fa")]
+    assert stem.endswith(".cif")
+    batches = sorted(MPNN_NAMES.glob(stem + "_b*_d0.cif.gz"))
+    assert len(batches) >= 3, (
+        "the skip requires three structures a backbone; campaign 4 wrote "
+        f"{len(batches)} for {stem}")
+
+    # The exact-match requirement, on the real names: backbone 1 finished must
+    # not mark backbone 10 as done, nor the other way about.
+    seqs = tmp_path / "sequences"
+    seqs.mkdir()
+    # A collision pair in the real shape: campaign 5 names a backbone
+    # designs_<campaign>_<batch>_model_<n>.cif, and batch 1 is a prefix of
+    # batch 10. Both names are built from the real one so the test moves with
+    # the naming rather than hard-coding it.
+    pending = stem.replace("_0_model_", "_1_model_", 1)
+    done = stem.replace("_0_model_", "_10_model_", 1)
+    assert pending != stem and done != pending
+    # A naive skip globbing the batch stem WOULD collide; matching the whole
+    # base, which is what the script does, cannot.
+    batch_stem = pending[: pending.index("_model_")]
+    assert done.startswith(batch_stem)
+    assert not done.startswith(pending[: -len(".cif")])
+    (seqs / f"{done}.fa").write_text(">x\nMKV\n")
+    for b in range(3):
+        (seqs / f"{done}_b{b}_d0.cif.gz").write_bytes(b"x")
+    script = tmp_path / "skip.sh"
+    script.write_text(
+        "set -euo pipefail\n"
+        f'WORK="{tmp_path}"\n'
+        f'for SEQ_BASE in "{done}" "{pending}"; do\n'
+        '  SEQ_WRITTEN=$(find "$WORK/sequences" -maxdepth 1 '
+        '-name "${SEQ_BASE}_b*_d0.cif.gz" -size +0c 2>/dev/null | wc -l)\n'
+        '  if [ -s "$WORK/sequences/$SEQ_BASE.fa" ] '
+        '&& [ "$SEQ_WRITTEN" -ge 3 ]; then echo "SKIP $SEQ_BASE";'
+        ' else echo "RUN $SEQ_BASE"; fi\n'
+        "done\n")
+    out = subprocess.run(["bash", str(script)], capture_output=True,
+                         text=True).stdout
+    assert f"SKIP {done}" in out
+    assert f"RUN {pending}" in out, (
+        "an unfinished backbone was marked done by a finished one whose name "
+        "it is a prefix of")
