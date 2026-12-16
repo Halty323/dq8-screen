@@ -1,13 +1,14 @@
-"""ThreadingHTTPServer glue: routes under /api/v1, the dashboard everywhere else."""
+"""HTTP glue: routes under /api/v1, the dashboard everywhere else."""
 
 from __future__ import annotations
 
 import mimetypes
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from ..netutil import DISCONNECTED, TolerantHTTPServer
 from .api import Api
 
 WEB = Path(__file__).parent / "web"
@@ -27,18 +28,29 @@ def make_handler(api: Api, web_root: Path = WEB, quiet: bool = False):
         def _headers(self) -> dict:
             return {k.lower(): v for k, v in self.headers.items()}
 
-        def _send(self, status: int, headers: dict, body: bytes) -> None:
-            self.send_response(status)
-            for k, v in headers.items():
-                self.send_header(k, v)
-            self.send_header("Content-Length", str(len(body)))
-            # The dashboard may be served from somewhere other than the API.
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers",
-                             "Content-Type, Authorization, X-Worker-Id")
-            self.end_headers()
-            if self.command != "HEAD":
-                self.wfile.write(body)
+        def _send(self, status: int, headers: dict, body: bytes) -> bool:
+            """Write a response, and shrug if the client has already gone.
+
+            The dashboard polls; a closed tab leaves a dead socket behind. The
+            work itself is already recorded by the time anything is written
+            back, so a failed write costs nothing but must not print a trace.
+            """
+            try:
+                self.send_response(status)
+                for k, v in headers.items():
+                    self.send_header(k, v)
+                self.send_header("Content-Length", str(len(body)))
+                # The dashboard may be served from somewhere other than the API.
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.send_header("Access-Control-Allow-Headers",
+                                 "Content-Type, Authorization, X-Worker-Id")
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(body)
+                return True
+            except DISCONNECTED:
+                self.close_connection = True
+                return False
 
         def _read_body(self) -> bytes:
             length = int(self.headers.get("Content-Length") or 0)
@@ -97,11 +109,10 @@ def make_handler(api: Api, web_root: Path = WEB, quiet: bool = False):
 
 def serve(api: Api, host: str = "0.0.0.0", port: int = 8080,
           web_root: Path = WEB, quiet: bool = False
-          ) -> tuple[ThreadingHTTPServer, threading.Thread]:
+          ) -> tuple[TolerantHTTPServer, threading.Thread]:
     """Start the server in a background thread and return it."""
-    httpd = ThreadingHTTPServer((host, port),
-                                make_handler(api, web_root, quiet))
-    httpd.daemon_threads = True
+    httpd = TolerantHTTPServer((host, port),
+                               make_handler(api, web_root, quiet))
     thread = threading.Thread(target=httpd.serve_forever, daemon=True,
                               name="dq8net-server")
     thread.start()

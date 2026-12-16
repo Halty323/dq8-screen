@@ -160,6 +160,16 @@ process. That is a deliberate trade — this has to be maintainable by one
 person, and every dependency is a thing that breaks on someone else's machine
 at three in the morning.
 
+### Stopping, and a browser that goes away
+
+Stop gives up between candidates, not between units: it takes about as long as
+one candidate and the unit is handed back to the queue, so nothing is lost and
+nobody waits. That matters for more than patience — when Stop blocked for
+twenty seconds it invited more clicking, and every abandoned request left a
+dead socket behind. Both servers here now treat a client hanging up as an
+event rather than an error, because a volunteer closing a tab should not
+produce a stack trace (`dq8net/netutil.py`).
+
 ### Why the desktop app is a browser window
 
 Three desktops, one person maintaining them. Tk looks like 1998 and bundling a

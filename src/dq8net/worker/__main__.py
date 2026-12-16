@@ -80,16 +80,19 @@ def main(argv: list[str] | None = None) -> int:
 
     seen = 0
     try:
-        while not stop and (engine.is_running() or not engine._stop.is_set()):
+        while not stop:
             time.sleep(0.5)
-            if args.headless or args.once:
+            if httpd is None:
+                # Headless, or a single unit: the program's life is the work's.
                 entries = list(engine.log)
                 new = len(entries) - seen
                 for entry in reversed(entries[:new]) if new > 0 else []:
                     print(f"  [{entry['level']}] {entry['text']}", flush=True)
                 seen = len(entries)
-            if not engine.is_running():
-                break
+                if not engine.is_running():
+                    break
+            # With a panel open, Stop means stop donating, not quit: the page
+            # offers a Start button and it has to work. Ctrl-C quits.
     finally:
         engine.stop()
         if httpd is not None:

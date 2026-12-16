@@ -28,6 +28,16 @@ from ..runners import RunnerError, run_unit
 from .client import Client, ClientError
 
 
+class Stopping(RuntimeError):
+    """Raised inside a running unit when the volunteer has asked to stop.
+
+    Without it a worker only notices between units, so stopping took as long
+    as a unit had left -- minutes on a slow machine. The control panel's Stop
+    button then blocked for twenty seconds and reported "stopped" while the
+    thread was still working, which is what made the panel look broken.
+    """
+
+
 class Engine:
     def __init__(self, client: Client, *, threads: int = 1,
                  campaign_id: str | None = None, max_units: int = 0):
@@ -68,6 +78,7 @@ class Engine:
                             "python": platform.python_version(),
                             "threads": self.threads},
                 "running": self.is_running(),
+                "stopping": self._stop.is_set() and self.is_running(),
                 "paused": self._pause.is_set(),
                 "uptime_seconds": round(up, 1),
                 "connection": dict(self.connection),
@@ -122,10 +133,21 @@ class Engine:
         return {"paused": False}
 
     def stop(self, timeout: float = 20.0) -> dict:
+        """Ask every worker to stop, and tell the truth about whether they did.
+
+        Workers now give up mid-unit, so this returns in about the time one
+        candidate takes. A thread that is somehow still alive stays in
+        _workers: reporting "stopped" while one ran meant the panel offered a
+        Start button that would have added a second set of threads.
+        """
         self._stop.set()
         for t in self._workers:
             t.join(timeout=timeout)
-        self._workers = []
+        self._workers = [t for t in self._workers if t.is_alive()]
+        if self._workers:
+            self.say("info", f"{len(self._workers)} thread(s) still finishing; "
+                             "they will stop on their own")
+            return {"running": True, "stopping": True}
         self.say("info", "stopped")
         return {"running": False}
 
@@ -230,6 +252,10 @@ class Engine:
                 "items_done": 0, "started_at": started, "best_coverage": None}
 
         def progress(done: int, total: int, last: dict) -> None:
+            # Checked between candidates, so stopping costs at most one of
+            # them. The unit is handed back, not thrown away.
+            if self._stop.is_set():
+                raise Stopping(f"stopped after {done} of {total}")
             with self.lock:
                 a = self.active.get(key)
                 if a:
@@ -243,6 +269,12 @@ class Engine:
             paths = self.client.fetch_inputs(unit)
             result = run_unit(unit["kind"], unit["payload"], paths,
                               progress=progress)
+        except Stopping as exc:
+            with self.lock:
+                self.active.pop(key, None)
+            self.say("info", f"unit {unit['unit_id']}: {exc}; handing it back")
+            self._give_back(unit, str(exc))
+            return
         except (ClientError, RunnerError, ProtocolError) as exc:
             with self.lock:
                 self.active.pop(key, None)

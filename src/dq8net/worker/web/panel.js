@@ -2,12 +2,29 @@
 const T = window.PANEL_TOKEN;
 const $ = (id) => document.getElementById(id);
 
-const post = (path, body) =>
-  fetch(path + "?t=" + encodeURIComponent(T), {
+// One control request at a time. A click that takes a few seconds used to
+// invite more clicks, and every one of those left a request in flight that
+// broke when the tab was closed.
+let busy = false;
+function post(path, body) {
+  if (busy) return Promise.resolve({ busy: true });
+  busy = true;
+  setButtons(false);
+  return fetch(path + "?t=" + encodeURIComponent(T), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body || {}),
-  }).then((r) => r.json());
+  })
+    .then((r) => r.json())
+    .catch((e) => ({ error: String(e.message || e) }))
+    .finally(() => {
+      busy = false;
+      setButtons(true);
+    });
+}
+function setButtons(on) {
+  for (const id of ["primary", "stop", "threads"]) $(id).disabled = !on;
+}
 
 function duration(s) {
   s = Math.round(s || 0);
@@ -44,6 +61,9 @@ function render(data) {
   if (unreachable) {
     state = "Cannot reach the server";
     detail = conn.detail || "";
+  } else if (w.stopping) {
+    state = "Stopping";
+    detail = "Finishing the candidate in hand; the unit goes back to the queue.";
   } else if (!w.running) {
     state = "Stopped";
     detail = "This machine is not donating compute.";
@@ -67,7 +87,9 @@ function render(data) {
   );
 
   const primary = $("primary");
-  if (!w.running) {
+  if (busy) {
+    // leave the labels alone while a control request is in flight
+  } else if (!w.running) {
     primary.textContent = "Start donating";
     primary.onclick = () => post("/api/start").then(tick);
   } else if (w.paused) {
@@ -78,7 +100,7 @@ function render(data) {
     primary.onclick = () => post("/api/pause").then(tick);
   }
   $("stop").onclick = () => post("/api/stop").then(tick);
-  if (document.activeElement !== $("threads"))
+  if (document.activeElement !== $("threads") && !busy)
     $("threads").value = w.machine.threads;
 
   // --- totals ------------------------------------------------------------
