@@ -39,6 +39,7 @@ from dq8screen import msa as M  # noqa: E402
 
 COMPLEX_CAMPAIGN = ROOT / "campaigns" / "dq8-binder-complex" / "campaign.yaml"
 FOLD_CAMPAIGN = ROOT / "campaigns" / "dq8-binder-fold" / "campaign.yaml"
+EXPOSED_CAMPAIGN = ROOT / "campaigns" / "dq8-binder-exposed" / "campaign.yaml"
 
 # key in pass_criteria -> (module, source text that must apply it)
 APPLIED_BY = {
@@ -54,11 +55,31 @@ APPLIED_BY = {
     "max_target_frame_rmsd_A": (FC, '"max_target_frame_rmsd_A"'),
     "max_abs_confounder_correlation": (
         D, 'crit["max_abs_confounder_correlation"]'),
+    # dq8-binder-exposed: which half of the interface pair decides. Registered
+    # because campaign 5's decoy showed ipTM does not discriminate here, and a
+    # change of criterion that is not in the hash is not a change of criterion.
+    "interface_criterion": (FO, 'crit.get("interface_criterion"'),
+}
+
+# Thresholds registered under `method` rather than `pass_criteria`. The same
+# rule applies to them, and campaign 5 proved why: max_frame_rmsd_A lives here,
+# it decided whether 25 predicted complexes were scored at all, and nothing
+# treated it as a criterion.
+METHOD_APPLIED_BY = {
+    "max_frame_rmsd_A": (D, 'max_rmsd_A=float(meth["max_frame_rmsd_A"])'),
+    "max_predicted_frame_rmsd_A": (FO, "predicted_frame_tolerance"),
+    "probe_radius_A": (D, 'meth["probe_radius_A"]'),
+    "sasa_points_per_atom": (D, 'meth["sasa_points_per_atom"]'),
+    "clash_distance_A": (D, 'meth["clash_distance_A"]'),
 }
 
 # A note is prose for the reader, not a threshold, and has nothing to apply.
 NOTES = {"plddt_scale_note", "interface_pae_note", "expected_passing_note",
-         "confounders"}
+         "confounders", "interface_criterion_note"}
+
+# Prose under `method`, same idea.
+METHOD_NOTES = {"self_consistency_atoms", "scoring_target",
+                "frame_tolerance_note"}
 
 HYPOTHESIS_CODE = {
     "H1_shorter_binders_spill_less": (D, "H1_shorter_binders_spill_less"),
@@ -67,6 +88,14 @@ HYPOTHESIS_CODE = {
         FC, "H3_alignments_make_the_target_interpretable"),
     "H4_most_complexes_are_not_confident": (
         FO, "H4_most_complexes_are_not_confident"),
+    "H1_exposed_conditioning_reduces_targeted_spill": (
+        D, "H1_exposed_conditioning_reduces_targeted_spill"),
+    "H2_exposed_conditioning_raises_specificity": (
+        D, "H2_exposed_conditioning_raises_specificity"),
+    "H3_exposed_conditioning_costs_coverage": (
+        D, "H3_exposed_conditioning_costs_coverage"),
+    "H4_the_spill_is_moved_not_removed": (
+        D, "H4_the_spill_is_moved_not_removed"),
 }
 
 CONTROL_CODE = {
@@ -84,6 +113,18 @@ CONTROL_CODE = {
                                "scramble_complex"),
     "random_pose_null_conjunction": (ROOT / "scripts" / "null_conjunction.py",
                                      "clearing_both"),
+    # dq8-binder-exposed carries campaign 5's null conjunction forward as
+    # published rather than re-running it, under a shorter name.
+    "null_conjunction": (ROOT / "scripts" / "null_conjunction.py",
+                         "clearing_both"),
+    "spill_source_integrity": (ROOT / "src" / "dq8screen" / "design.py",
+                               "spill_residues_from_source"),
+    "exposed_hotspot_disjointness": (ROOT / "src" / "dq8screen" / "design.py",
+                                     "both a hotspot and marked exposed"),
+    "arm_input_difference": (ROOT / "tests" / "test_design.py",
+                             "test_the_two_arm_inputs_differ_only_in_select_exposed"),
+    "ab_interpretability": (ROOT / "src" / "dq8screen" / "design.py",
+                            "ab_interpretability"),
 }
 
 
@@ -91,9 +132,19 @@ def _source(module) -> str:
     return Path(module.__file__).read_text()
 
 
-@pytest.fixture(scope="module")
-def spec() -> dict:
-    return yaml.safe_load(COMPLEX_CAMPAIGN.read_text())
+# Every campaign whose criteria this file checks. One parametrised fixture
+# rather than one hard-coded path, because campaign 6 registers criteria
+# campaign 5 does not and a check that only ever reads one file would miss
+# exactly the kind of gap this file exists to catch.
+CHECKED_CAMPAIGNS = [COMPLEX_CAMPAIGN, EXPOSED_CAMPAIGN]
+
+
+@pytest.fixture(scope="module", params=CHECKED_CAMPAIGNS,
+                ids=lambda p: p.parent.name)
+def spec(request) -> dict:
+    spec = yaml.safe_load(request.param.read_text())
+    spec["_file"] = request.param
+    return spec
 
 
 def test_every_registered_pass_criterion_is_applied_somewhere(spec):
@@ -101,20 +152,52 @@ def test_every_registered_pass_criterion_is_applied_somewhere(spec):
         if key in NOTES:
             continue
         assert key in APPLIED_BY, (
-            f"{key} is registered in {COMPLEX_CAMPAIGN.name} and nothing in "
-            "this map applies it. Either write the code or take the criterion "
-            "out of the campaign - a criterion with no code is not a criterion.")
+            f"{key} is registered in {spec['_file'].parent.name} and nothing "
+            "in this map applies it. Either write the code or take the "
+            "criterion out of the campaign - a criterion with no code is not "
+            "a criterion.")
         module, needle = APPLIED_BY[key]
         assert needle in _source(module), (
             f"{key} is mapped to {module.__name__}, which no longer contains "
             f"{needle!r}")
 
 
-def test_the_map_has_no_entries_the_campaign_does_not_register(spec):
-    """The other direction: a stale entry would hide a criterion that went."""
-    registered = set(spec["pass_criteria"])
+def test_every_registered_method_threshold_is_applied_somewhere(spec):
+    """The same rule for `method`, where campaign 5's unreachable tolerance was.
+
+    max_frame_rmsd_A is not in pass_criteria and it decided whether 25 predicted
+    complexes were scored at all. A number that can refuse an arm is a criterion
+    wherever it is written down.
+    """
+    for key, value in spec["method"].items():
+        if key in METHOD_NOTES or not isinstance(value, (int, float)):
+            continue
+        assert key in METHOD_APPLIED_BY, (
+            f"method.{key} is registered in {spec['_file'].parent.name} and "
+            "nothing in this map applies it")
+        module, needle = METHOD_APPLIED_BY[key]
+        assert needle in _source(module), (
+            f"method.{key} is mapped to {module.__name__}, which no longer "
+            f"contains {needle!r}")
+
+
+def test_the_map_has_no_entries_no_campaign_registers():
+    """The other direction: a stale entry would hide a criterion that went.
+
+    Against the union of the checked campaigns, not one of them, since each
+    registers its own subset.
+    """
+    registered: set[str] = set()
+    method_registered: set[str] = set()
+    for path in CHECKED_CAMPAIGNS:
+        doc = yaml.safe_load(path.read_text())
+        registered |= set(doc["pass_criteria"])
+        method_registered |= set(doc["method"])
     stale = set(APPLIED_BY) - registered
     assert not stale, f"mapped but not registered: {sorted(stale)}"
+    stale_method = set(METHOD_APPLIED_BY) - method_registered
+    assert not stale_method, (
+        f"mapped under method but not registered: {sorted(stale_method)}")
 
 
 def test_every_registered_confounder_is_computed(spec):
@@ -161,13 +244,36 @@ def test_the_registered_msa_depths_are_checked(spec):
     assert "registered_depths" in _source(M)
 
 
+# Keys a complex_slate may carry, against the code that reads each one. The
+# flat set check this replaced passed campaign 6 while `per_arm` was registered
+# and unread, so the slate came back pooled - the same fault class as a
+# criterion with no code, and spelled correctly enough that nothing saw it.
+SLATE_KEYS = {
+    "best": 'slate_spec["best"]',
+    "random": 'slate_spec["random"]',
+    "survivors": '"survivors": survivor_rows',
+    "ranking": 'slate_spec.get("ranking")',
+    "per_arm": 'slate_spec.get("per_arm")',
+    "eligible": None,            # prose: what makes a design eligible
+    "selection_note": None,      # prose: how the slates must be reported
+}
+
+
 def test_the_complex_slate_rule_is_implemented(spec):
     slate = spec["fold"]["complex_slate"]
     assert {"best", "random", "survivors", "ranking"} <= set(slate)
     source = _source(FO)
-    for needle in ('slate_spec["best"]', 'slate_spec["random"]',
-                   '"survivors": survivor_rows'):
-        assert needle in source, needle
+    unknown = sorted(set(slate) - set(SLATE_KEYS))
+    assert not unknown, (
+        f"{spec['_file'].parent.name} registers complex_slate keys nothing is "
+        f"known to read: {unknown}")
+    for key in slate:
+        needle = SLATE_KEYS[key]
+        if needle is None:
+            continue
+        assert needle in source, (
+            f"complex_slate.{key} is registered in "
+            f"{spec['_file'].parent.name} and {needle!r} is not in fold.py")
 
 
 def test_the_budget_cut_order_is_implemented(spec):

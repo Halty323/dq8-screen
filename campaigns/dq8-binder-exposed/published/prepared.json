@@ -1,0 +1,96 @@
+{
+  "campaign_id": "dq8-binder-exposed-11ec8647fdeb",
+  "definition_sha256": "11ec8647fdebb617ed143f7496f3b8d4fd41e03c40bea2296afee0e1d2451f29",
+  "reference_pdb": "1JK8",
+  "reference_sha256": "15ef365cfd53b02c1e91498b449fbdb684ab2ebc19bb72430eddeddd251820d7",
+  "target_pdb_sha256": "6018bdda3a536fca9cf1858cbe64093924022dbb4aacb07a1dfea73c8a267ef4",
+  "target_residues": {
+    "A": 84,
+    "B": 93,
+    "C": 14
+  },
+  "target_residue_total": 191,
+  "tokens_at_max_binder": 261,
+  "contig": "50-70,/0,A1-84,/0,B1-93,/0,C1-14",
+  "hotspots": [
+    "A55",
+    "A57",
+    "A58",
+    "A61",
+    "A62",
+    "A64",
+    "A65",
+    "A68",
+    "B58",
+    "B62",
+    "B64",
+    "B65",
+    "B67",
+    "B68",
+    "B71",
+    "B74",
+    "B75",
+    "B79",
+    "C1",
+    "C2",
+    "C5",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "footprint_campaign_id": "dq8-tcr-footprint-74695f935a19",
+  "thresholds": {
+    "min_coverage_A2": 867.7,
+    "min_specificity": 0.973,
+    "max_hard_clashes": 0,
+    "max_self_consistency_rmsd_A": 2.0,
+    "min_overall_plddt": 0.8,
+    "plddt_scale_note": "RF3 reports pLDDT on 0-1, not 0-100: confidence_loss.yaml sets plddt.max_value to 1.0. A threshold written as 80 would reject every design ever produced.\n",
+    "max_interface_pae_A": 10.0,
+    "min_iptm": 0.5,
+    "interface_criterion": "interface_pae",
+    "interface_criterion_note": "Campaign 5 ran the first complex decoy this project has ever had - five composition-preserving shuffles folded WITH the target, same path, same alignments - and it answered this. All 25 designed complexes AND all 5 shuffles cleared ipTM >= 0.50, over ranges that overlap completely (0.608-0.865 against 0.622-0.798). Interface PAE separated them: 2 of 25 designs cleared <= 10 A and 0 of 5 shuffles did, and the shuffles' best (21.03) was worse than the designs' median (19.84). ipTM is the fifth confidence metric in this project that a composition-preserving shuffle has walked straight through. So interface PAE is the criterion a complex is judged on here and ipTM is a REPORTED COLUMN: it is still measured, still printed and still compared with the decoy, and it no longer decides anything. `confident_interface` means interface PAE alone. This is a change made BECAUSE of a registered control's result, before the next run, which is the only time a criterion may be changed at all.\n",
+    "predicted_complex_must_clear_geometry": true,
+    "max_target_frame_rmsd_A": 3.0,
+    "max_abs_confounder_correlation": 0.5,
+    "confounders": [
+      "r(coverage, binder length)",
+      "r(self-consistency RMSD, binder length)",
+      "r(overall pLDDT, binder length)",
+      "r(specificity, total buried area)"
+    ],
+    "expected_passing_note": "Zero is the expected result; nought to six would be consistent with the published precedent's 4 per 100 against a weaker filter. More than fifteen passing is a suspected bug until proven otherwise.\n"
+  },
+  "arms": [
+    {
+      "id": "baseline",
+      "backbones": 75,
+      "seed": 20261220,
+      "n_batches": 15,
+      "select_exposed": null,
+      "inputs_file": "designs.baseline.json",
+      "design_name": "dq8-binder-exposed-baseline"
+    },
+    {
+      "id": "exposed",
+      "backbones": 75,
+      "seed": 20261221,
+      "n_batches": 15,
+      "select_exposed": [
+        "C4",
+        "C14",
+        "C9",
+        "B72",
+        "B63",
+        "B61",
+        "A67",
+        "C3"
+      ],
+      "inputs_file": "designs.exposed.json",
+      "design_name": "dq8-binder-exposed-exposed"
+    }
+  ]
+}

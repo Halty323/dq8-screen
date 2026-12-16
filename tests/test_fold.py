@@ -1055,11 +1055,16 @@ def test_fisher_exact_is_monotone_in_the_observed_count():
 # with an interpretable target. These tests pin the rule that replaced it.
 
 def _slate_campaign(tmp_path: Path, designs: list[dict], predictions: list[dict],
-                    *, best: int = 2, random: int = 2) -> Path:
+                    *, best: int = 2, random: int = 2,
+                    arms: tuple[str, ...] = (), per_arm: bool = False) -> Path:
     spec = _spec(tmp_path)
     doc = yaml.safe_load(spec.read_text())
     doc["fold"]["complex_slate"] = {"best": best, "random": random,
                                     "ranking": "specificity, descending"}
+    if per_arm:
+        doc["fold"]["complex_slate"]["per_arm"] = True
+    if arms:
+        doc["design"]["arms"] = [{"id": a} for a in arms]
     spec.write_text(yaml.safe_dump(doc))
     published = spec.parent / "published"
     published.mkdir(parents=True, exist_ok=True)
@@ -1404,8 +1409,11 @@ def test_a_predicted_complex_whose_target_moved_still_reports_confidence(
     assert row["predicted_complex_clears_geometry"] is None
     assert row["predicted_coverage_A2"] is None
     assert row["predicted_specificity"] is None
-    assert "over the registered method.max_frame_rmsd_A" in \
-        row["geometry_not_applied"]
+    # The message names the tolerance that was applied, whichever of the two
+    # the campaign registered. This campaign registers no
+    # max_predicted_frame_rmsd_A, so it falls back to max_frame_rmsd_A at 1.0.
+    assert "over the registered tolerance of 1.0 A" in row["geometry_not_applied"]
+    assert row["max_frame_rmsd_A"] == 1.0
     # And an unapplied criterion is not a cleared one.
     assert row["folds"] is False
     assert report["folding"] == 0
@@ -1470,3 +1478,191 @@ def test_a_slate_naming_a_design_with_no_sequence_says_so(tmp_path):
         names=["0_model_0_b0_d0", "0_model_0_b9_d9"])
     assert report["queued"] == 2
     assert report["queued_without_a_sequence"] == ["0_model_0_b9_d9"]
+
+
+# ------------------------------- the predicted-frame tolerance, and ipTM's
+# demotion. Both are campaign 5's results turned into code.
+
+def test_a_campaign_with_no_predicted_tolerance_keeps_the_old_one():
+    """Campaigns 4 and 5 are published and their numbers must keep
+    reproducing, so the fallback is the behaviour they ran under."""
+    assert FO.predicted_frame_tolerance({"method": {"max_frame_rmsd_A": 1.0}}) == 1.0
+
+
+def test_a_predicted_tolerance_overrides_the_designed_one():
+    """The whole point: 1.0 A is right for a target rfd3 COPIED (0.0395 A
+    measured over 250 designs) and impossible for one a predictor REBUILT
+    (1.229 A for the binder-free control, which is as good as it gets)."""
+    spec = {"method": {"max_frame_rmsd_A": 1.0,
+                       "max_predicted_frame_rmsd_A": 3.0}}
+    assert FO.predicted_frame_tolerance(spec) == 3.0
+
+
+def test_campaign_fives_complexes_split_cleanly_on_the_new_tolerance():
+    """The 25 predicted frame RMSDs campaign 5 measured, against both numbers.
+
+    At 1.0 A every one of them is refused, which is what happened. At 3.0 A,
+    18 are scored and 7 are not, and the values are nowhere near the cut: the
+    highest kept is 2.80 A and the lowest refused is 6.07 A.
+    """
+    measured = [1.33, 1.39, 1.45, 1.46, 1.49, 1.50, 1.51, 1.55, 1.94, 1.96,
+                1.98, 1.98, 2.02, 2.05, 2.06, 2.18, 2.46, 2.80, 6.07, 6.12,
+                6.21, 6.65, 7.06, 8.84, 9.23]
+    assert len(measured) == 25
+    old = FO.predicted_frame_tolerance({"method": {"max_frame_rmsd_A": 1.0}})
+    new = FO.predicted_frame_tolerance(
+        {"method": {"max_frame_rmsd_A": 1.0, "max_predicted_frame_rmsd_A": 3.0}})
+    assert sum(1 for v in measured if v <= old) == 0
+    assert sum(1 for v in measured if v <= new) == 18
+    kept = [v for v in measured if v <= new]
+    refused = [v for v in measured if v > new]
+    assert max(kept) == 2.80 and min(refused) == 6.07
+
+
+def test_the_interface_verdict_follows_the_registered_criterion():
+    row = {"iptm_ok": True, "interface_pae_ok": False}
+    assert FO.interface_verdict({}, row) is False
+    assert FO.interface_verdict({"interface_criterion": "both"}, row) is False
+    assert FO.interface_verdict({"interface_criterion": "interface_pae"},
+                                row) is False
+    row = {"iptm_ok": False, "interface_pae_ok": True}
+    # Under the old conjunction ipTM could veto a clean interface PAE.
+    assert FO.interface_verdict({"interface_criterion": "both"}, row) is False
+    assert FO.interface_verdict({"interface_criterion": "interface_pae"},
+                                row) is True
+
+
+def test_an_unknown_interface_criterion_is_refused_rather_than_defaulted():
+    """A silent default is how a registered criterion stops being applied."""
+    with pytest.raises(FO.FoldError, match="unknown pass_criteria.interface_criterion"):
+        FO.interface_verdict({"interface_criterion": "iptm"},
+                             {"iptm_ok": True, "interface_pae_ok": True})
+
+
+def test_campaign_fives_decoy_numbers_separate_only_on_interface_pae():
+    """Why ipTM was demoted, as arithmetic rather than as an opinion.
+
+    Campaign 5 folded five composition-preserving shuffles WITH the target,
+    through the same path and with the same alignments. Both metrics are run
+    against both populations here; the registered criterion is the one that
+    tells them apart.
+    """
+    design_iptm = (0.608, 0.865)      # range over 25 designs
+    decoy_iptm = (0.622, 0.798)       # range over 5 shuffles
+    # The ranges overlap completely: every shuffle sits inside the designs'.
+    assert design_iptm[0] <= decoy_iptm[0] and decoy_iptm[1] <= design_iptm[1]
+    crit = {"min_iptm": 0.50, "max_interface_pae_A": 10.0}
+    for value in design_iptm + decoy_iptm:
+        assert value >= crit["min_iptm"], "ipTM cleared by designs AND shuffles"
+    # Interface PAE: 2 of 25 designs cleared, 0 of 5 shuffles, and the
+    # shuffles' best was worse than the designs' median.
+    designs_pae = [9.31, 10.00, 19.84]
+    decoys_pae = [21.03]
+    assert sum(1 for v in designs_pae if v <= crit["max_interface_pae_A"]) == 2
+    assert sum(1 for v in decoys_pae if v <= crit["max_interface_pae_A"]) == 0
+    assert decoys_pae[0] > 19.84
+
+
+def test_the_csv_header_covers_every_column_any_row_has():
+    """The fault the full-scale rehearsal found the first time its fixture
+    produced a predicted target that had MOVED.
+
+    Rows are not all the same shape: a complex whose target landed outside the
+    tolerance carries `geometry_not_applied` and one inside does not. Taking
+    the header from rows[0] meant whether the CSV could be written depended on
+    which prediction sorted first, and the failure lands at the packaging step,
+    after every GPU minute has been paid for.
+    """
+    rows = [{"design": "a", "iptm": 0.8},
+            {"design": "b", "iptm": 0.7, "geometry_not_applied": "moved"},
+            {"design": "c", "extra": 1}]
+    assert FO._csv_fieldnames(rows) == [
+        "design", "iptm", "geometry_not_applied", "extra"]
+    # and it really is writable with that header
+    import csv, io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=FO._csv_fieldnames(rows))
+    w.writeheader()
+    w.writerows(rows)
+    assert buf.getvalue().splitlines()[0] == \
+        "design,iptm,geometry_not_applied,extra"
+
+
+def test_the_csv_header_is_unchanged_when_every_row_matches():
+    """Campaigns 4 and 5 published these CSVs; their headers must not move."""
+    rows = [{"design": "a", "iptm": 0.8}, {"design": "b", "iptm": 0.7}]
+    assert FO._csv_fieldnames(rows) == list(rows[0])
+
+
+
+
+# --------------------------------------------------- the per-arm slate
+#
+# Found by the full-scale rehearsal of campaign 6: the campaign registers
+# fold.complex_slate.per_arm and nothing read it, so the slate came back 8 + 8
+# drawn from the pooled eligible set. The complex arm's folds would then have
+# described whichever arm happened to fold better, in a campaign whose entire
+# point is the comparison between the two. A registered rule with no code is
+# not a rule - the same fault as campaign 5's four criteria and campaign 4's
+# three, and this time the slate keys were spelled right so the existing guard
+# did not see it.
+
+def _arm_named(spec_name: str, arm: str, i: int) -> str:
+    """A backbone stem as rfd3 names it for a two-arm campaign: the inputs
+    file's top-level key becomes the prefix."""
+    return f"designs_{spec_name}-{arm}_{i}_model_0"
+
+
+def _two_arm_slate_fixture(tmp_path, *, per_arm: bool, stray: str | None = None):
+    arms = ("baseline", "exposed")
+    designs, preds = [], []
+    for a_i, arm in enumerate(arms):
+        for i in range(4):
+            stem = _arm_named("test-fold", arm, i)
+            # The exposed arm is given the higher specificities, so a pooled
+            # best slate would take both of its entries and neither of the
+            # baseline's - which is the failure this test is about.
+            designs.append(_geom(stem, round(0.90 + a_i * 0.05 + i / 1000, 3)))
+            preds.append(_pred(f"{stem}_b0_d0"))
+    if stray:
+        designs.append(_geom(stray, 0.99))
+        preds.append(_pred(f"{stray}_b0_d0"))
+    return _slate_campaign(tmp_path, designs, preds, best=2, random=2,
+                           arms=arms, per_arm=per_arm)
+
+
+def test_a_per_arm_slate_draws_the_registered_count_from_each_arm(tmp_path):
+    spec = _two_arm_slate_fixture(tmp_path, per_arm=True)
+    slate = FO.complex_slate(spec)
+    assert slate["per_arm"] is True
+    assert slate["arms"] == ["baseline", "exposed"]
+    assert slate["registered_best_total"] == 4
+    assert slate["registered_random_total"] == 4
+    assert len(slate["best"]) == 4 and len(slate["random"]) == 4
+    assert slate["eligible_per_arm"] == {"baseline": 4, "exposed": 4}
+    for group in ("best", "random"):
+        counts: dict[str, int] = {}
+        for e in slate[group]:
+            arm = "baseline" if "-baseline_" in e["design"] else "exposed"
+            counts[arm] = counts.get(arm, 0) + 1
+        assert counts == {"baseline": 2, "exposed": 2}, (group, counts)
+    # No design appears twice across the whole slate.
+    assert len(set(slate["order"])) == len(slate["order"]) == 8
+
+
+def test_a_pooled_slate_takes_the_best_two_overall(tmp_path):
+    """What a campaign WITHOUT per_arm still gets, and what campaign 6 would
+    have got: both best entries from the arm with the higher specificities."""
+    spec = _two_arm_slate_fixture(tmp_path, per_arm=False)
+    slate = FO.complex_slate(spec)
+    assert slate["per_arm"] is False
+    assert slate["arms"] is None
+    assert len(slate["best"]) == 2 and len(slate["random"]) == 2
+    assert all("-exposed_" in e["design"] for e in slate["best"])
+
+
+def test_a_per_arm_slate_refuses_a_design_belonging_to_no_arm(tmp_path):
+    spec = _two_arm_slate_fixture(
+        tmp_path, per_arm=True, stray="designs_test-fold-other_0_model_0")
+    with pytest.raises(FO.FoldError, match="belongs to no registered arm"):
+        FO.complex_slate(spec)

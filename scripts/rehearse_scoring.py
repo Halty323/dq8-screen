@@ -149,6 +149,13 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
                 .sum(axis=2)).min() for r in tcr]))
 
     lo, hi = spec["design"]["binder_length_range"]
+    # A two-arm campaign's designs carry the arm in their file name, because
+    # that is how rfd3 names its output: the inputs file's top-level key
+    # becomes the prefix. score_designs attributes each design to an arm from
+    # that prefix and REJECTS one that matches none, so a rehearsal that wrote
+    # campaign 5's flat names would reject every design and still look like it
+    # had run.
+    arm_ids = [a["id"] for a in (spec["design"].get("arms") or [])]
     rng = np.random.default_rng(seed)
     designs = work / "designs"
     seqs = work / "sequences"
@@ -170,7 +177,8 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
             tcr[start:start + length], rotation(rng.normal(size=3),
                                                 rng.normal(0, 8.0)),
             rng.normal(0, 1.5, size=3), centre))
-        stem = f"{i}_model_0"
+        stem = (f"designs_{spec['name']}-{arm_ids[i % len(arm_ids)]}_"
+                f"{i // len(arm_ids)}_model_0" if arm_ids else f"{i}_model_0")
         (designs / f"{stem}.cif.gz").write_bytes(gzip.compress(cif_text(
             [("A", binder)] + list(zip("BCD", kept_renum)), stem).encode()))
 
@@ -195,22 +203,17 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
                 # Campaign 5's second decoy: a shuffled binder folded WITH the
                 # target. It costs a complex fold each, so it is built at the
                 # registered count and no more.
-                turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
-                zero = np.zeros(3)
-                chains = [("A", moved(noisy, turn, None, zero))]
-                chains += [(c, moved(rs, turn, None, zero))
-                           for c, rs in zip("BCD", kept_renum)]
+                chains = complex_chains(
+                    noisy, kept_renum, rng,
+                    target_noise=target_noise(n_scramble_complex))
                 write_prediction(
                     folds_scramble_complex / f"{name}__scramble_complex",
                     f"{name}__scramble_complex", chains, rng)
                 n_scramble_complex += 1
             if n_complex < n_complexes and j == 0:
                 # In RF3's own frame, so the scorer has to recover ours.
-                turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
-                zero = np.zeros(3)
-                chains = [("A", moved(noisy, turn, None, zero))]
-                chains += [(c, moved(rs, turn, None, zero))
-                           for c, rs in zip("BCD", kept_renum)]
+                chains = complex_chains(noisy, kept_renum, rng,
+                                        target_noise=target_noise(n_complex))
                 write_prediction(folds_complex / f"{name}__complex",
                                  f"{name}__complex", chains, rng)
                 n_complex += 1
@@ -225,6 +228,39 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
             "_shapes": shapes, "_kept_renum": kept_renum,
             "_target_chains": [(letter, rs)
                                for letter, rs in zip("ABC", kept_renum)]}
+
+
+def target_noise(index: int) -> float:
+    """How far this rehearsal puts a predicted target from the reference.
+
+    THE REHEARSAL USED TO PUT IT EXACTLY THERE, and that is why it could not
+    see campaign 5's worst fault. Its synthetic complexes COPIED the target and
+    the scorer recovered the frame to 0.0004 A, so a registered tolerance of
+    1.0 A looked met - while on the real hardware every one of 25 predicted
+    complexes came back between 1.333 and 9.228 A and had its geometry refused.
+    A rehearsal that only ever feeds a perfect target cannot rehearse the
+    decision about an imperfect one.
+
+    So one complex in three is displaced well past any plausible tolerance and
+    the rest sit near where a real prediction sits. Deterministic in the index
+    rather than drawn, so the rehearsal exercises both branches every time
+    instead of usually.
+    """
+    return 9.0 if index % 3 == 2 else 1.2
+
+
+def complex_chains(binder, kept_renum, rng, *, target_noise: float = 0.0):
+    """A predicted complex: the whole thing in RF3's own frame, with the target
+    displaced by `target_noise` so the frame check has something to decide."""
+    turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
+    zero = np.zeros(3)
+    chains = [("A", moved(binder, turn, None, zero))]
+    for c, rs in zip("BCD", kept_renum):
+        placed = moved(rs, turn, None, zero)
+        if target_noise:
+            placed = moved(placed, noise=target_noise, rng=rng)
+        chains.append((c, renumbered(placed)))
+    return chains
 
 
 def write_slate_complexes(work: Path, built: dict, names: list[str],
@@ -244,11 +280,8 @@ def write_slate_complexes(work: Path, built: dict, names: list[str],
         if shape is None:
             print(f"  the slate names {name}, which the fixture never built")
             continue
-        turn = rotation([0, 0, 1], float(rng.uniform(0, 360)))
-        zero = np.zeros(3)
-        chains = [("A", moved(shape, turn, None, zero))]
-        chains += [(c, moved(rs, turn, None, zero))
-                   for c, rs in zip("BCD", built["_kept_renum"])]
+        chains = complex_chains(shape, built["_kept_renum"], rng,
+                                target_noise=target_noise(written))
         write_prediction(out / f"{name}__complex", f"{name}__complex",
                          chains, rng)
         written += 1
@@ -390,7 +423,7 @@ def main(argv: list[str]) -> int:
     if decoy_complex:
         d = decoy_complex["decoy"]
         print(f"complex decoy: {d['scrambles_clearing_the_filter']} of "
-              f"{d['scrambles_scored']} cleared ipTM and interface PAE "
+              f"{d['scrambles_scored']} cleared {d['measures']} "
               f"(discriminates: {d['filter_discriminates']})")
     if slate:
         print(f"slate:    {len(slate['survivors'])} survivor(s), "
@@ -405,7 +438,8 @@ def main(argv: list[str]) -> int:
         for key in ("best", "random"):
             a = arm[key]
             print(f"  {a['slate']:34s} {a['scored']:3d} scored, "
-                  f"{a['clearing_iptm_and_interface_pae']} confident, "
+                  f"{a['clearing_the_interface_criterion']} confident "
+                  f"({a['interface_criterion']}), "
                   f"{a['passing_every_criterion']} passing")
         h4 = arm.get("H4_most_complexes_are_not_confident")
         if h4:
