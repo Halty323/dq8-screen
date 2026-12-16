@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -99,3 +100,152 @@ def test_an_unreachable_server_is_reported_not_crashed(tmp_path):
     assert snap["connection"]["state"] == "unreachable"
     assert snap["totals"]["units"] == 0
     assert any(entry["level"] == "error" for entry in snap["log"])
+
+
+# --------------------------------------------------- a client that goes away
+#
+# Reported from a real run on 16 Dec 2026: a successful session (52 units,
+# 2,002 candidates, no lost work) printed hundreds of BrokenPipeError
+# tracebacks from the control panel. Two faults, both pinned below.
+
+def _slow_panel(tmp_path, seconds=1.5):
+    client = Client("http://127.0.0.1:1", state_dir=tmp_path / "w")
+    engine = Engine(client, threads=1)
+    engine.stop = lambda *a, **k: (time.sleep(seconds), {"running": False})[1]
+    httpd, _, _ = serve_panel(engine, port=0, token="tok")
+    return engine, httpd, httpd.server_address[1]
+
+
+def test_a_client_that_hangs_up_mid_request_prints_nothing(tmp_path, capfd):
+    """Closing the tab during a slow action is an event, not an error."""
+    import socket
+    engine, httpd, port = _slow_panel(tmp_path)
+    try:
+        s = socket.create_connection(("127.0.0.1", port), timeout=5)
+        s.sendall(b"POST /api/stop?t=tok HTTP/1.1\r\nHost: x\r\n"
+                  b"Content-Length: 2\r\nContent-Type: application/json\r\n"
+                  b"\r\n{}")
+        time.sleep(0.2)
+        s.close()
+        time.sleep(2.5)
+    finally:
+        httpd.shutdown()
+    err = capfd.readouterr().err
+    assert "BrokenPipeError" not in err, err
+    assert "Traceback" not in err, err
+
+
+def test_an_unparseable_body_is_answered_not_raised(tmp_path):
+    import urllib.error
+    import urllib.request
+    engine, httpd, port = _slow_panel(tmp_path, seconds=0)
+    try:
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/threads?t=tok", data=b"{not json",
+            method="POST")
+        with pytest.raises(urllib.error.HTTPError) as exc:
+            urllib.request.urlopen(req, timeout=5)
+        assert exc.value.code == 400
+    finally:
+        httpd.shutdown()
+
+
+def test_a_bad_token_still_reads_the_body(tmp_path):
+    """An unread body on a keep-alive connection desynchronises the next one."""
+    import socket
+    engine, httpd, port = _slow_panel(tmp_path, seconds=0)
+    try:
+        s = socket.create_connection(("127.0.0.1", port), timeout=5)
+        s.sendall(b"POST /api/pause?t=wrong HTTP/1.1\r\nHost: x\r\n"
+                  b"Content-Length: 14\r\n\r\n{\"threads\": 2}")
+        s.sendall(b"GET /api/state?t=tok HTTP/1.1\r\nHost: x\r\n\r\n")
+        data = b""
+        s.settimeout(5)
+        for _ in range(20):
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+            if data.count(b"HTTP/1.0 ") + data.count(b"HTTP/1.1 ") >= 2:
+                break
+        s.close()
+        assert b"403" in data and b"200" in data, data[:300]
+    finally:
+        httpd.shutdown()
+
+
+# ----------------------------------------------- stopping, promptly and truly
+
+class _Stub(Client):
+    """Hands out one long unit, for ever."""
+
+    def load_or_register(self):
+        self.worker_id, self.token = "w_test", "t"
+        return {"worker_id": "w_test"}
+
+    def lease(self, *a, **k):
+        return {"units": [{"lease_id": "l1", "unit_id": 1, "campaign_id": "c",
+                           "kind": "cover-score", "label": "", "inputs": [],
+                           "payload": {"items": [{"id": i} for i in range(40)]},
+                           "payload_sha256": "x"}]}
+
+    def fetch_inputs(self, unit):
+        return {}
+
+    def abandon(self, *a, **k):
+        self.abandoned = True
+        return {}
+
+    submitted = 0
+
+    def submit(self, *a, **k):
+        type(self).submitted += 1
+        return {"status": "accepted", "credit_awarded": 1.0}
+
+
+def test_stop_gives_up_mid_unit_and_hands_the_unit_back(tmp_path, monkeypatch):
+    """Before the fix this took as long as the unit had left -- minutes."""
+    from dq8net.worker import engine as engine_module
+
+    def slow_run(kind, payload, inputs, progress=None):
+        for i in range(40):
+            time.sleep(0.25)
+            if progress:
+                progress(i + 1, 40, {"coverage_A2": 1.0})
+        raise AssertionError("the unit should have been abandoned")
+
+    monkeypatch.setattr(engine_module, "run_unit", slow_run)
+    client = _Stub("http://127.0.0.1:1", state_dir=tmp_path / "w")
+    engine = Engine(client, threads=1)
+    engine.start()
+    time.sleep(1.0)
+    began = time.time()
+    out = engine.stop()
+    took = time.time() - began
+    assert took < 3.0, f"stopping took {took:.1f}s"
+    assert out == {"running": False}
+    assert getattr(client, "abandoned", False), "the lease must be handed back"
+    assert client.submitted == 0, "a unit given up on must not be submitted"
+    assert engine.snapshot()["totals"]["errors"] == 0, \
+        "a deliberate stop is not an error"
+
+
+def test_stop_does_not_claim_to_have_stopped_a_thread_that_is_still_running(
+        tmp_path, monkeypatch):
+    """Claiming it had stopped offered a Start button that doubled the threads."""
+    from dq8net.worker import engine as engine_module
+
+    def stuck_run(kind, payload, inputs, progress=None):
+        time.sleep(3.0)      # never calls progress, so never sees the stop
+        return {"n_items": 1, "max_coverage_A2": 1.0, "max_specificity": 1.0,
+                "passing": 0}
+
+    monkeypatch.setattr(engine_module, "run_unit", stuck_run)
+    client = _Stub("http://127.0.0.1:1", state_dir=tmp_path / "w")
+    engine = Engine(client, threads=1)
+    engine.start()
+    time.sleep(0.5)
+    out = engine.stop(timeout=0.5)
+    assert out["running"] is True and out["stopping"] is True
+    assert engine.is_running(), "it is still running, and must say so"
+    engine.stop(timeout=10)
