@@ -53,6 +53,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("seed", help="register the two DQ8 campaigns")
     p.add_argument("--poses", type=int, default=2000)
     p.add_argument("--poses-per-unit", type=int, default=40)
+    p.add_argument("--replication", type=float, default=0.1,
+                   help="fraction of units answered twice and compared. On a "
+                        "network with one machine, pass 0: nobody can check "
+                        "their own answer, so replicated units never finish.")
+
+    p = sub.add_parser(
+        "waive-replication",
+        help="accept the single answer on units that are waiting for a second "
+             "volunteer who is never going to arrive")
+    p.add_argument("campaign")
 
     p = sub.add_parser("designs", help="queue designs from a GPU run")
     p.add_argument("directory",
@@ -76,7 +86,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "seed":
         null = build_null_campaign(store, Path(args.cache), poses=args.poses,
-                                   poses_per_unit=args.poses_per_unit)
+                                   poses_per_unit=args.poses_per_unit,
+                                   replication_fraction=args.replication)
         design = build_design_campaign(store, Path(args.cache))
         print(json.dumps({"calibration": null, "binder_scoring": design},
                          indent=2))
@@ -101,6 +112,14 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         out = add_designs(store, cid, paths, designs_per_unit=args.per_unit)
         print(json.dumps({**out, "designs": len(paths)}, indent=2))
+        return 0
+
+    if args.cmd == "waive-replication":
+        out = store.waive_replication(args.campaign)
+        print(json.dumps(out, indent=2))
+        if out["units_closed"]:
+            print("\nRecorded on the campaign: these units carry one answer, "
+                  "not two.\nThe published record says so.")
         return 0
 
     if args.cmd == "state":
@@ -136,6 +155,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  best coverage {best['coverage_A2']} A^2 at "
                       f"specificity {best['specificity']} (unit "
                       f"{best['unit_id']})")
+            held = c["units"].get("awaiting_replica", 0)
+            if held:
+                print(f"  {held} unit(s) answered once, waiting for a second "
+                      f"volunteer (dq8net-admin waive-replication {c['campaign_id']}"
+                      " accepts them as they are)")
             n = len(c["units_with_a_pass"])
             print(f"  units containing a candidate that passed every "
                   f"criterion: {n}")

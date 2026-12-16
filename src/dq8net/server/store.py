@@ -597,7 +597,61 @@ class Store:
                                 (unit_id,)).fetchone()["state"]
         return {"state": fresh, "replicas_wanted": wanted}
 
+    def waive_replication(self, cid: str) -> dict:
+        """Accept the single answer on units that can never get a second.
+
+        For a network with one machine. This is a weakening of the trust
+        layer, so it is recorded rather than quietly applied: the unit's
+        consensus says `redundancy_waived`, and the campaign carries an event
+        saying how many units were closed this way and when. A reader of the
+        published record can tell these apart from units two volunteers
+        agreed on.
+        """
+        self.campaign(cid)
+        rows = self.db.execute(
+            "SELECT u.id FROM units u WHERE u.campaign_id=? AND u.state='ready'"
+            " AND EXISTS (SELECT 1 FROM results r WHERE r.unit_id=u.id "
+            "AND r.status='accepted')", (cid,)).fetchall()
+        closed = 0
+        for row in rows:
+            results = [json.loads(r["result"]) for r in self._accepted(row["id"])]
+            if not results:
+                continue
+            con = {"state": "single", "groups": 1,
+                   "group_sizes": [len(results)], "winning_indices": [0],
+                   "disagreeing_indices": [], "value": results[0],
+                   "redundancy_waived": True,
+                   "note": "one answer, accepted without a second opinion "
+                           "because the operator waived replication"}
+            self.db.execute(
+                "UPDATE units SET state='done', consensus=?, finished_at=?, "
+                "replicas_wanted=1 WHERE id=?",
+                (P.canonical(con), _now(), row["id"]))
+            closed += 1
+        if closed:
+            self.event("campaign.replication_waived", campaign_id=cid,
+                       units=closed)
+        return {"campaign_id": cid, "units_closed": closed}
+
     # --------------------------------------------------------------- views
+
+    def awaiting_replica(self, cid: str | None = None) -> int:
+        """Units that are answered once and are holding out for a second view.
+
+        They look identical to unstarted work in a queue count, and they are
+        not: no volunteer who has already answered one can be given it again,
+        so on a network with a single machine these never complete. Counting
+        them separately is what lets the dashboard and the client say which
+        kind of waiting is going on.
+        """
+        q = ("SELECT COUNT(*) c FROM units u WHERE u.state='ready' "
+             "AND EXISTS (SELECT 1 FROM results r WHERE r.unit_id=u.id "
+             "AND r.status='accepted')")
+        args: list[Any] = []
+        if cid:
+            q += " AND u.campaign_id=?"
+            args.append(cid)
+        return self.db.execute(q, args).fetchone()["c"]
 
     def stats(self) -> dict:
         u = self.db.execute(
@@ -614,6 +668,7 @@ class Store:
             (_now() - 600,)).fetchone()["c"]
         return {
             "units": {"ready": by_state.get("ready", 0),
+                      "awaiting_replica": self.awaiting_replica(),
                       "leased": by_state.get("leased", 0),
                       "done": by_state.get("done", 0),
                       "failed": by_state.get("failed", 0),
@@ -658,6 +713,7 @@ class Store:
             },
             "units": {**{k: by_state.get(k, 0)
                          for k in ("ready", "leased", "done", "failed")},
+                      "awaiting_replica": self.awaiting_replica(cid),
                       "total": total},
             "progress": round(done / total, 4) if total else 0.0,
             "results_accepted": agg["n"],

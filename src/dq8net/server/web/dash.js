@@ -20,7 +20,8 @@ function stats(s) {
   const u = s.units || {};
   const cards = [
     [num(u.done), "work units completed"],
-    [num(u.ready + u.leased), "units waiting or out"],
+    [num(u.ready - (u.awaiting_replica || 0) + u.leased),
+      "units waiting or out"],
     [duration(s.compute_seconds), "volunteer compute"],
     [
       `${(s.workers || {}).active_10min}/${(s.workers || {}).registered}`,
@@ -100,11 +101,21 @@ function campaignCard(c, results) {
     </div>
     <p class="campQ">${esc(c.question)}</p>
     <div class="bar"><span style="width:${pct}%"></span></div>
+    ${u.awaiting_replica
+      ? `<p class="prose dim" style="margin-top:10px">${u.awaiting_replica}
+         unit(s) have one answer and are held for a second, different
+         volunteer: nobody is allowed to check their own work. On a network
+         with one machine these wait indefinitely, and the operator can accept
+         them as they are with <code>dq8net-admin waive-replication</code>,
+         which records that they carry one answer rather than two.</p>`
+      : ""}
     <div class="campStats">
       <div><span>candidates scored</span><b>${num(scored)}</b></div>
       <div><span>passing all criteria</span><b>${num(passing)}</b></div>
       <div><span>units out now</span><b>${num(u.leased)}</b></div>
       <div><span>unresolved</span><b>${num(u.failed)}</b></div>
+      <div><span>awaiting a 2nd volunteer</span><b>${num(
+        u.awaiting_replica || 0)}</b></div>
       <div><span>mean unit</span><b>${c.mean_unit_seconds}s</b></div>
       <div><span>compute</span><b>${duration(c.compute_seconds)}</b></div>
     </div>

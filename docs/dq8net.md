@@ -82,6 +82,24 @@ Two answers that agree close the unit; two that disagree buy a third opinion,
 and the majority wins. A unit nobody can agree on is marked `failed` and
 reported as unresolved — never averaged into a result.
 
+No machine is ever given a unit it has already answered, so **on a network
+with one volunteer the replicated tenth never completes**: the queue stops at
+about 90% with those units answered once and waiting for a second opinion that
+cannot arrive. That is the trust layer working, not a fault, and nothing is
+lost. The dashboard counts them separately as *awaiting a 2nd volunteer*, the
+client says so instead of "no work queued", and the operator has two ways out:
+
+```bash
+dq8net-admin seed --replication 0            # a one-machine run, declared up front
+dq8net-admin waive-replication <campaign>    # accept what is already in hand
+```
+
+The second is a weakening of the trust layer, so it is recorded rather than
+quietly applied: those units' consensus reads `single` with
+`redundancy_waived`, and the campaign carries an event saying how many were
+closed that way. A reader of the published record can tell them from units two
+volunteers agreed on.
+
 **Spiked known-answer units.** Indistinguishable from real work: a client
 cannot tell which unit is the control, and the expected answer never leaves the
 server. The control is the real T1D3 receptor in its crystallographic pose,

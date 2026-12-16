@@ -291,3 +291,90 @@ def test_a_spike_without_an_expected_answer_is_refused(store):
     cid, sha = campaign(store)
     with pytest.raises(ServerError):
         store.add_units(cid, [unit(sha, spike=True)])
+
+
+# ------------------------------- the queue that looked empty and was not
+#
+# Reported 16 Dec 2026: a dashboard showing 47 of 52 units done and "5 units
+# waiting", next to a client saying "no work queued". Nothing was lost -- the
+# five were sampled for redundancy and were waiting for a second volunteer who
+# did not exist, because the only machine on the network had answered them.
+
+def test_a_single_machine_cannot_finish_a_replicated_unit(store):
+    cid, sha = campaign(store)
+    store.add_units(cid, [unit(sha), unit(sha, replicas_wanted=2)])
+    solo, _ = worker(store, "the only machine")
+    for leased in store.lease(solo, 2):
+        store.submit(solo, leased["lease_id"], result())
+    assert store.lease(solo) == [], "it must not check its own answer"
+    view = store.campaign_view(cid)
+    assert view["units"]["done"] == 1
+    assert view["units"]["ready"] == 1
+    assert view["units"]["awaiting_replica"] == 1, \
+        "the stalled unit must be distinguishable from unstarted work"
+    assert store.stats()["units"]["awaiting_replica"] == 1
+
+
+def test_a_second_machine_finishes_it(store):
+    cid, sha = campaign(store)
+    store.add_units(cid, [unit(sha, replicas_wanted=2)])
+    a, _ = worker(store, "a")
+    b, _ = worker(store, "b")
+    store.submit(a, store.lease(a)[0]["lease_id"], result())
+    assert store.awaiting_replica(cid) == 1
+    store.submit(b, store.lease(b)[0]["lease_id"], result())
+    assert store.awaiting_replica(cid) == 0
+    assert store.campaign_view(cid)["units"]["done"] == 1
+
+
+def test_waiving_replication_closes_them_and_says_so_in_the_record(store):
+    cid, sha = campaign(store)
+    store.add_units(cid, [unit(sha, replicas_wanted=2)])
+    solo, _ = worker(store, "solo")
+    store.submit(solo, store.lease(solo)[0]["lease_id"], result())
+
+    out = store.waive_replication(cid)
+    assert out["units_closed"] == 1
+    assert store.campaign_view(cid)["units"]["done"] == 1
+    assert store.awaiting_replica(cid) == 0
+
+    record = store.results_view(cid)[0]
+    assert record["agreement"] == "single", \
+        "a waived unit must not read as one two volunteers agreed on"
+    kinds = [e["kind"] for e in store.recent_events()]
+    assert "campaign.replication_waived" in kinds, \
+        "weakening the trust layer has to be on the record"
+
+
+def test_waiving_leaves_untouched_units_alone(store):
+    cid, sha = campaign(store)
+    store.add_units(cid, [unit(sha), unit(sha, replicas_wanted=2)])
+    solo, _ = worker(store, "solo")
+    store.submit(solo, store.lease(solo)[0]["lease_id"], result())
+    before = store.campaign_view(cid)["units"]
+    out = store.waive_replication(cid)
+    after = store.campaign_view(cid)["units"]
+    assert out["units_closed"] <= 1
+    assert after["ready"] + after["done"] == before["ready"] + before["done"]
+    assert after["total"] == before["total"]
+
+
+def test_the_lease_reply_explains_which_kind_of_empty_it_is(store):
+    """'No work queued' next to a dashboard showing units waiting is a lie."""
+    import json as _json
+
+    from dq8net.server.api import Api
+    cid, sha = campaign(store)
+    store.add_units(cid, [unit(sha, replicas_wanted=2)])
+    ident = store.register_worker("solo", capabilities=["cover-score"])
+    solo = store.authenticate(ident["worker_id"], ident["token"])
+    store.submit(solo, store.lease(solo)[0]["lease_id"], result())
+
+    api = Api(store, "admin")
+    body = _json.dumps({"worker_id": ident["worker_id"],
+                        "token": ident["token"]}).encode()
+    status, _, out = api.dispatch("POST", "/api/v1/work/lease", {}, body, {})
+    reply = _json.loads(out)
+    assert status == 200 and reply["units"] == []
+    assert reply["awaiting_replica"] == 1
+    assert "second, different volunteer" in reply["idle_reason"]
