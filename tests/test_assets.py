@@ -468,7 +468,7 @@ def test_the_prediction_counter_does_not_count_per_sample_models(tmp_path):
 def test_the_complex_script_runs_the_target_control_before_designing():
     """Campaign 4 ran it last and spent a fold budget on an arm already dead."""
     text = COMPLEX_SCRIPT.read_text()
-    gate = text.index("2. target control, with and without alignments")
+    gate = text.index("4c. target control, with and without alignments")
     design = text.index("5. design 150 backbones")
     assert gate < design, (
         "the target control must run before any design: it is the gate on the "
@@ -477,7 +477,7 @@ def test_the_complex_script_runs_the_target_control_before_designing():
 
 def test_the_complex_script_fetches_the_alignments_before_the_target_fold():
     text = COMPLEX_SCRIPT.read_text()
-    assert text.index("1b. alignments") < text.index("2. target control")
+    assert text.index("4b. alignments") < text.index("4c. target control")
     assert "--msa-dir" in text, (
         "the target control must be folded WITH the alignments; without them "
         "it is campaign 4's control again")
@@ -526,3 +526,111 @@ def test_fetch_assets_also_brings_the_alignments():
         "the prefetch box has no campaign to crop against, and a crop one "
         "column out is worse than no crop")
     assert "--msas" in text and "--no-msas" in text
+
+
+# ------------------- every variable is assigned before the line that reads it
+# WHY THIS EXISTS. runpod_complex.sh died at 01:30 UTC on 16 December 2026 with
+# `RF3_CKPT: unbound variable`, on a billing GPU pod, before a single backbone
+# was designed. The cause was an ordering mistake in this repository: the target
+# control was deliberately moved to run before the design step, and it was moved
+# above the step that downloads the checkpoints and defines $RF3_CKPT.
+#
+# Nothing caught it. `bash -n` parses without executing, so `set -u` never
+# fires; the campaign tests check the ORDER of the steps and were satisfied,
+# because the control really did come before the design. A step can be in the
+# right place relative to another step and still read a variable nothing has
+# set yet.
+#
+# So: for every variable a pod script assigns itself, the first assignment must
+# come before the first line that reads it. This is a static check over the
+# text, which is the only kind available - the scripts cannot be run here.
+
+VAR_USE = re.compile(r'\$\{([A-Z_][A-Z0-9_]*)([:}+\-=?])|\$([A-Z_][A-Z0-9_]*)')
+# An assignment can follow `if`, `while`, `;`, `&&` or `(`, not only a line
+# start: `if SRC="$(find_checkout)"` assigns SRC. Requiring a line start missed
+# that and reported the next line's read of $SRC as unbound.
+VAR_SET = re.compile(
+    r'(?:^|[\s;&|(])(?:export\s+|local\s+)?([A-Z_][A-Z0-9_]*)=', re.M)
+# `${VAR:-x}` `${VAR:+x}` `${VAR:=x}` `${VAR:?x}` and `${VAR+x}` cannot be
+# unbound - that is what the expansion is for, and the pod scripts use it for
+# every override. The WHOLE expansion is blanked, body included: in
+# `${WORK:+"$WORK"}` the inner `$WORK` only expands when the outer one is set,
+# so reading it as a bare use reports the script's own override idiom as a bug.
+GUARDED = re.compile(r'\$\{[A-Z_][A-Z0-9_]*[:+\-=?][^{}]*\}')
+# Set by the environment, by the prologue's functions, or by the shell itself.
+# A use of one of these says nothing about ordering in the script's own text.
+FROM_ELSEWHERE = {
+    "PATH", "HOME", "PWD", "PYTHONPATH", "LD_LIBRARY_PATH", "IFS", "BASH",
+    "BASH_SOURCE", "PS1", "TMPDIR", "CUDA_VISIBLE_DEVICES", "HF_HOME",
+    "FOUNDRY_CHECKPOINT_DIRS", "VIRTUAL_ENV",
+}
+
+
+def _strip_comments(text: str) -> str:
+    """Blank out comment bodies, keeping every byte offset and newline.
+
+    These scripts are two thirds comment and the comments name the variables
+    they explain, so reading them as code reports a use before every
+    assignment.
+    """
+    out = []
+    for line in text.split("\n"):
+        if line.lstrip().startswith("#"):
+            out.append(" " * len(line))
+        else:
+            out.append(line)
+    return GUARDED.sub(lambda m: " " * len(m.group(0)), "\n".join(out))
+
+
+def _first_set_and_use(text: str) -> list[str]:
+    """Names read before anything assigns them. Empty is the passing answer."""
+    text = _strip_comments(text)
+    assigned: dict[str, int] = {}
+    for match in VAR_SET.finditer(text):
+        assigned.setdefault(match.group(1), match.start())
+
+    offenders = []
+    for match in VAR_USE.finditer(text):
+        name = match.group(1) or match.group(3)
+        if name in FROM_ELSEWHERE:
+            continue
+        if name not in assigned:
+            continue          # from the environment or the prologue, not ours
+        if match.start() < assigned[name]:
+            line = text[:match.start()].count("\n") + 1
+            offenders.append(
+                f"${name} is read on line {line}, before it is assigned on "
+                f"line {text[:assigned[name]].count(chr(10)) + 1}")
+    return offenders
+
+
+@pytest.mark.parametrize("script", [p.name for p in POD_SCRIPTS])
+def test_pod_scripts_assign_every_variable_before_reading_it(script):
+    path = next(p for p in POD_SCRIPTS if p.name == script)
+    offenders = _first_set_and_use(path.read_text())
+    assert not offenders, (
+        f"{script} reads a variable it has not set yet, which under `set -u` "
+        "kills the run on a billing GPU:\n  " + "\n  ".join(offenders))
+
+
+def test_the_ordering_check_catches_the_fault_it_was_written_for():
+    """The real failure, reconstructed: a step moved above the step that sets
+    the variable it reads. A guard that cannot fail is not a guard."""
+    broken = (
+        'say "2. target control"\n'
+        'rf3 fold ckpt_path="$RF3_CKPT" seed=$SEED\n'
+        'say "4. checkpoints"\n'
+        'RF3_CKPT="$CKPT_DIR/rf3.ckpt"\n'
+        'SEED=20261216\n'
+    )
+    offenders = _first_set_and_use(broken)
+    assert len(offenders) == 2
+    assert any("$RF3_CKPT is read on line 2" in o for o in offenders)
+    assert any("$SEED is read on line 2" in o for o in offenders)
+
+
+def test_the_ordering_check_does_not_object_to_a_default():
+    """`${FOLD_BUDGET_MIN:-...}` is how the scripts take an override, and it
+    can never be unbound. Flagging it would make the check unusable."""
+    fine = 'echo "${FOLD_BUDGET_MIN:-180}"\nFOLD_BUDGET_MIN=240\n'
+    assert _first_set_and_use(fine) == []
