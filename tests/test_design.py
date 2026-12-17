@@ -884,3 +884,71 @@ def test_the_ab_control_refuses_a_pin_that_has_changed(tmp_path):
     with pytest.raises(D.DesignError, match="does not match the sha256"):
         D.score_designs(spec_path, tmp_path / "designs",
                         cache=tmp_path / "structures", publish=False)
+
+
+# ---------------------------------------------------------------------------
+# Which arm a design belongs to.
+#
+# 17 Dec 2026, 01:19 UTC: the pod script's per-arm count said `arm baseline has
+# 0 of 75 backbones` and refused to go on, with all 150 backbones sitting on
+# disk, 75 to each arm. rfd3 names an output
+# `<input file stem>_<key>_<batch>_model_<k>` and campaign 6 gives it one input
+# file per arm, so the stem carries the arm name too. Both the script and this
+# scorer were matching `designs_<key>_` as a prefix and matching nothing.
+#
+# These are the real names, copied off that run's own directory listing, not
+# assembled from what the inputs were called.
+
+REAL_DESIGN_NAMES = {
+    "designs.baseline_dq8-binder-exposed-baseline_0_model_0.cif.gz":
+        "baseline",
+    "designs.baseline_dq8-binder-exposed-baseline_12_model_3.cif.gz":
+        "baseline",
+    "designs.exposed_dq8-binder-exposed-exposed_0_model_0.cif.gz":
+        "exposed",
+    "designs.exposed_dq8-binder-exposed-exposed_14_model_4.cif.gz":
+        "exposed",
+}
+
+
+def _exposed_spec():
+    return yaml.safe_load((EXPOSED_ROOT / "campaign.yaml").read_text())
+
+
+def test_every_real_design_name_lands_in_its_own_arm():
+    markers = D.arm_markers(_exposed_spec())
+    assert len(markers) == 2
+    for name, want in REAL_DESIGN_NAMES.items():
+        assert D.arm_of(name, markers) == want, name
+
+
+def test_the_prefix_match_this_replaced_really_did_fail():
+    """Without this the test above could pass for the wrong reason. The form
+    that cost a billing pod its design step has to be shown to match nothing."""
+    spec = _exposed_spec()
+    old = [f"designs_{spec['name']}-{a['id']}_"
+           for a in spec["design"]["arms"]]
+    for name in REAL_DESIGN_NAMES:
+        assert not any(name.startswith(p) for p in old), (
+            f"{name} does start with one of {old}, so the bug this guards "
+            f"against is not the bug that happened")
+
+
+def test_a_design_from_another_campaign_belongs_to_no_arm():
+    markers = D.arm_markers(_exposed_spec())
+    # campaign 5's real naming, from its own published output
+    assert D.arm_of(
+        "designs_dq8-binder-complex_29_model_4.cif.gz", markers) is None
+
+
+def test_an_arm_name_is_matched_whole_not_as_a_fragment():
+    """`-exposed` and `-baseline` must not be able to match each other, and a
+    key must not match a longer key it is a fragment of."""
+    markers = D.arm_markers(_exposed_spec())
+    assert D.arm_of(
+        "designs.exposed_dq8-binder-exposed-exposed_3_model_1.cif.gz",
+        markers) == "exposed"
+    # a hypothetical longer arm id must not be read as the shorter one
+    assert D.arm_of(
+        "designs.x_dq8-binder-exposed-baseline2_3_model_1.cif.gz",
+        markers) is None

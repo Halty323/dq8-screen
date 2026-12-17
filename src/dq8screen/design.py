@@ -618,6 +618,33 @@ def _comparison_values(hypothesis: dict, field: str) -> tuple[list[float], dict]
                     "field": column, "n": len(values)}
 
 
+def arm_markers(spec: dict) -> dict:
+    """Map the marker that identifies an arm inside a design's file name to
+    the arm id.
+
+    RFdiffusion3 names an output `<input file stem>_<key>_<batch>_model_<k>`.
+    Campaign 6 hands it ONE INPUT FILE PER ARM, so the stem differs between
+    arms as well as the key: a baseline design is really called
+    `designs.baseline_dq8-binder-exposed-baseline_12_model_3.cif.gz`.
+
+    This matched `designs_<key>_` as a PREFIX until 17 Dec 2026, which matched
+    nothing at all: the pod script's own per-arm count reported `0 of 75` and
+    refused to go on, and had it not, every design would have been thrown out
+    here as belonging to no arm - after the GPU had been paid for. The key is
+    now matched as a whole underscore-delimited segment, which is the part of
+    the name rfd3 actually fixes. Read off a real run's output, not
+    constructed from what the inputs were called.
+    """
+    return {f"_{spec['name']}-{a['id']}_": a["id"]
+            for a in (spec["design"].get("arms") or [])}
+
+
+def arm_of(name: str, markers: dict):
+    """The arm a design belongs to, or None if no marker or several match."""
+    hits = sorted({arm for mark, arm in markers.items() if mark in name})
+    return hits[0] if len(hits) == 1 else None
+
+
 def score_designs(spec_path: str | Path, design_dir: str | Path, *,
                   cache: str | Path | None = None, publish: bool = True) -> dict:
     """Score every design in a directory against the registered objective.
@@ -686,8 +713,7 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
                 [i for i in range(len(ref_complex)) if i not in held],
         }
 
-    arm_prefixes = {f"designs_{spec['name']}-{a['id']}_": a["id"]
-                    for a in (spec["design"].get("arms") or [])}
+    arm_prefixes = arm_markers(spec)
 
     # RFdiffusion3 writes gzipped mmCIF, one model per file, so globbing for
     # *.pdb alone finds nothing at all - and would do so only after the design
@@ -737,13 +763,12 @@ def score_designs(spec_path: str | Path, design_dir: str | Path, *,
             for key in watch:
                 row[key] = sc[key]
         if arm_prefixes:
-            arm = next((a for pre, a in arm_prefixes.items()
-                        if p.name.startswith(pre)), None)
+            arm = arm_of(p.name, arm_prefixes)
             if arm is None:
                 errors.append({
                     "design": p.name,
-                    "error": "belongs to no registered arm; its name does not "
-                             "start with any of "
+                    "error": "belongs to no registered arm; its name carries "
+                             "none of, or more than one of, "
                              f"{sorted(arm_prefixes)}"})
                 continue
             row["arm"] = arm

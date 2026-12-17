@@ -177,8 +177,23 @@ def build(campaign: Path, work: Path, n_backbones: int, per_backbone: int,
             tcr[start:start + length], rotation(rng.normal(size=3),
                                                 rng.normal(0, 8.0)),
             rng.normal(0, 1.5, size=3), centre))
-        stem = (f"designs_{spec['name']}-{arm_ids[i % len(arm_ids)]}_"
-                f"{i // len(arm_ids)}_model_0" if arm_ids else f"{i}_model_0")
+        # THE REAL NAME rfd3 WRITES, copied off the pod's own directory
+        # listing on 17 Dec 2026: `<input file stem>_<key>_<batch>_model_<k>`,
+        # and with one input file per arm the stem carries the arm as well, so
+        # a baseline design is really
+        # `designs.baseline_dq8-binder-exposed-baseline_12_model_3.cif.gz`.
+        # This fixture used to write `designs_<key>_...`, the same shape the
+        # scorer was looking for, so the rehearsal agreed with the scorer and
+        # neither agreed with rfd3. A fixture that invents the names it is
+        # testing cannot find a naming fault - the same way the complex
+        # fixture could not find campaign 5's frame tolerance while it placed
+        # every predicted target exactly on the reference.
+        if arm_ids:
+            arm = arm_ids[i % len(arm_ids)]
+            stem = (f"designs.{arm}_{spec['name']}-{arm}_"
+                    f"{i // len(arm_ids)}_model_0")
+        else:
+            stem = f"{i}_model_0"
         (designs / f"{stem}.cif.gz").write_bytes(gzip.compress(cif_text(
             [("A", binder)] + list(zip("BCD", kept_renum)), stem).encode()))
 

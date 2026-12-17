@@ -1040,7 +1040,7 @@ def complex_slate(spec_path: str | Path, *, mode: str = "monomer") -> dict:
     if per_arm:
         for e in eligible:
             arm = next((a for a in arms
-                        if e["design"].startswith(f"designs_{spec['name']}-{a}_")), None)
+                        if f"_{spec['name']}-{a}_" in e["design"]), None)
             if arm is None:
                 raise FoldError(
                     f"{e['design']} belongs to no registered arm, so a per-arm "

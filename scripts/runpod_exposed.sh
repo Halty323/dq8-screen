@@ -633,8 +633,21 @@ fi
 # its file name and rejects one that matches neither, so a wrong prefix here
 # would be caught too - but it would be caught after the GPU had been paid for.
 for ARM in $ARMS; do
-  N_ARM=$(count_files "$WORK/designs" -maxdepth 1 -name "designs_dq8-binder-exposed-$ARM""_*.cif*")
-  printf '  arm %-9s %3d backbones on disk\n' "$ARM" "$N_ARM"
+  # The name is READ OFF the file rfd3 was handed, not built from what this
+  # script thinks the arm is called. rfd3 writes
+  # `<input file stem>_<key>_<batch>_model_<k>`, and with one input file per
+  # arm the stem carries the arm too, so a real baseline design is
+  # `designs.baseline_dq8-binder-exposed-baseline_12_model_3.cif.gz`. Matching
+  # `designs_<key>_` found 0 of 75 on a billing pod at 01:19 on 17 Dec with
+  # all 150 backbones sitting on disk. The key is matched as a whole
+  # underscore-delimited segment, which is what the name guarantees.
+  ARM_NAME=$(python3 -c "
+import json, sys
+(name, _), = json.load(open(sys.argv[1])).items()
+print(name)" "$WORK/designs.$ARM.json") \
+    || die "cannot read the design name out of $WORK/designs.$ARM.json"
+  N_ARM=$(count_files "$WORK/designs" -maxdepth 1 -name "*_${ARM_NAME}_*.cif*")
+  printf '  arm %-9s %3d backbones on disk (%s)\n' "$ARM" "$N_ARM" "$ARM_NAME"
   [ "$N_ARM" -ge "$PER_ARM" ] || die "arm $ARM has $N_ARM of $PER_ARM backbones.
 A two-arm comparison with an unequal or short arm is not the campaign that was
 registered. Do not go on."
